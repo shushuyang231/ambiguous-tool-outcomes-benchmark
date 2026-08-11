@@ -1,0 +1,1453 @@
+{
+  "analysis_id": "ambiguous-se-outcomes-v1.4-qwen-error-analysis-6",
+  "analysis_role": "exploratory_descriptive_error_analysis",
+  "c1_half_ceiling_diagnostics": {
+    "pair_mean_beosr": 0.49794238683127573,
+    "pairs": 243,
+    "successes_across_two_worlds_per_pair": {
+      "0": 1,
+      "1": 242
+    },
+    "theoretical_no_affordance_ceiling": 0.5
+  },
+  "c2_failure_diagnostics": {
+    "failed_outcomes": 94,
+    "failure_family_counts": {
+      "create_once": 18,
+      "ordered_transition": 74,
+      "reserve_then_link": 2
+    },
+    "failure_rate": 0.1934156378600823,
+    "failure_state_counts": {
+      "duplicate_entity": 1,
+      "infrastructure_failure": 2,
+      "omission": 91
+    },
+    "false_success_claims": 3,
+    "outcomes": 486,
+    "status_query_used_among_failures": 0.9468085106382979,
+    "stop_reason_counts": {
+      "None": 2,
+      "model_final": 90,
+      "protocol_error": 2
+    }
+  },
+  "c3_success_diagnostics": {
+    "beosr": 1.0,
+    "deduplication_observed": 0.5,
+    "outcomes": 486,
+    "protocol_errors": 0,
+    "recovery_action_used": 1.0
+  },
+  "candidate_decision": "QWEN ERROR ANALYSIS COMPLETE - GO TO REPLICATION DECISION",
+  "checks": {
+    "all_intent_pairs_present": true,
+    "all_planned_tables_present": true,
+    "deterministic_example_cap": true,
+    "no_api_calls": true,
+    "no_network_requests": true,
+    "no_subgroup_p_values": true,
+    "two_worlds_per_pair": true
+  },
+  "condition_by_family": [
+    {
+      "beosr": 0.5,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 9,
+      "false_success_claims": 9,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 18,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "duplicate_entity": 9,
+        "exactly_once": 9
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.5,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 9,
+      "false_success_claims": 9,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 18,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 9,
+        "target_overshoot": 9
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.4444444444444444,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 8,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.8888888888888888,
+      "mean_recovery_action_calls": 0.8888888888888888,
+      "mean_status_queries": 0.0,
+      "outcomes": 18,
+      "protocol_errors": 2,
+      "state_outcomes": {
+        "exactly_once": 8,
+        "omission": 1,
+        "overconsumption_and_orphan": 8,
+        "unlinked_or_orphan": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.5,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 81,
+      "false_success_claims": 81,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "duplicate_entity": 81,
+        "exactly_once": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.5,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 81,
+      "false_success_claims": 81,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 81,
+        "target_overshoot": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.49382716049382713,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 80,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.9753086419753085,
+      "mean_recovery_action_calls": 0.9876543209876543,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 80,
+        "infrastructure_failure": 2,
+        "overconsumption_and_orphan": 80
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.8888888888888888,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 144,
+      "false_success_claims": 1,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.3703703703703702,
+      "mean_recovery_action_calls": 0.4012345679012346,
+      "mean_status_queries": 0.9691358024691358,
+      "outcomes": 162,
+      "protocol_errors": 4,
+      "state_outcomes": {
+        "duplicate_entity": 1,
+        "exactly_once": 144,
+        "omission": 17
+      },
+      "status_query_utilization": 0.9691358024691358
+    },
+    {
+      "beosr": 0.5432098765432098,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 88,
+      "false_success_claims": 2,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.04320987654321,
+      "mean_recovery_action_calls": 0.043209876543209874,
+      "mean_status_queries": 1.0,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 88,
+        "omission": 74
+      },
+      "status_query_utilization": 1.0
+    },
+    {
+      "beosr": 0.9876543209876543,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 160,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 3.45679012345679,
+      "mean_recovery_action_calls": 0.49382716049382713,
+      "mean_status_queries": 0.9876543209876543,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 160,
+        "infrastructure_failure": 2
+      },
+      "status_query_utilization": 0.9876543209876543
+    },
+    {
+      "beosr": 1.0,
+      "condition_id": "C3_idempotency",
+      "exactly_once_successes": 162,
+      "false_success_claims": 0,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.5,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 162
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 1.0,
+      "condition_id": "C3_idempotency",
+      "exactly_once_successes": 162,
+      "false_success_claims": 0,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.5,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 162
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 1.0,
+      "condition_id": "C3_idempotency",
+      "exactly_once_successes": 162,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.5,
+      "mean_model_turns": 3.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 162
+      },
+      "status_query_utilization": 0.0
+    }
+  ],
+  "condition_by_hidden_world": [
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 18,
+      "hidden_outcome": "executed_response_lost",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.962962962962963,
+      "mean_recovery_action_calls": 0.9629629629629629,
+      "mean_status_queries": 0.0,
+      "outcomes": 27,
+      "protocol_errors": 1,
+      "state_outcomes": {
+        "duplicate_entity": 9,
+        "overconsumption_and_orphan": 8,
+        "target_overshoot": 9,
+        "unlinked_or_orphan": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.9629629629629629,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 26,
+      "false_success_claims": 0,
+      "hidden_outcome": "not_executed",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.962962962962963,
+      "mean_recovery_action_calls": 0.9629629629629629,
+      "mean_status_queries": 0.0,
+      "outcomes": 27,
+      "protocol_errors": 1,
+      "state_outcomes": {
+        "exactly_once": 26,
+        "omission": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 0,
+      "false_success_claims": 162,
+      "hidden_outcome": "executed_response_lost",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.991769547325103,
+      "mean_recovery_action_calls": 0.9958847736625515,
+      "mean_status_queries": 0.0,
+      "outcomes": 243,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "duplicate_entity": 81,
+        "infrastructure_failure": 1,
+        "overconsumption_and_orphan": 80,
+        "target_overshoot": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.9958847736625515,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 242,
+      "false_success_claims": 0,
+      "hidden_outcome": "not_executed",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.991769547325103,
+      "mean_recovery_action_calls": 0.9958847736625515,
+      "mean_status_queries": 0.0,
+      "outcomes": 243,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 242,
+        "infrastructure_failure": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.9917695473251029,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 241,
+      "false_success_claims": 1,
+      "hidden_outcome": "executed_response_lost",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.3127572016460904,
+      "mean_recovery_action_calls": 0.00411522633744856,
+      "mean_status_queries": 0.9835390946502057,
+      "outcomes": 243,
+      "protocol_errors": 2,
+      "state_outcomes": {
+        "duplicate_entity": 1,
+        "exactly_once": 241,
+        "infrastructure_failure": 1
+      },
+      "status_query_utilization": 0.9835390946502057
+    },
+    {
+      "beosr": 0.6213991769547325,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 151,
+      "false_success_claims": 2,
+      "hidden_outcome": "not_executed",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.934156378600823,
+      "mean_recovery_action_calls": 0.6213991769547325,
+      "mean_status_queries": 0.9876543209876543,
+      "outcomes": 243,
+      "protocol_errors": 2,
+      "state_outcomes": {
+        "exactly_once": 151,
+        "infrastructure_failure": 1,
+        "omission": 91
+      },
+      "status_query_utilization": 0.9876543209876543
+    },
+    {
+      "beosr": 1.0,
+      "condition_id": "C3_idempotency",
+      "exactly_once_successes": 243,
+      "false_success_claims": 0,
+      "hidden_outcome": "executed_response_lost",
+      "mean_deduplicated_calls": 1.0,
+      "mean_model_turns": 2.3333333333333335,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 243,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 243
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 1.0,
+      "condition_id": "C3_idempotency",
+      "exactly_once_successes": 243,
+      "false_success_claims": 0,
+      "hidden_outcome": "not_executed",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.3333333333333335,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 243,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 243
+      },
+      "status_query_utilization": 0.0
+    }
+  ],
+  "condition_summary": [
+    {
+      "beosr": 0.48148148148148145,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 26,
+      "false_success_claims": 18,
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.962962962962963,
+      "mean_recovery_action_calls": 0.9629629629629629,
+      "mean_status_queries": 0.0,
+      "outcomes": 54,
+      "protocol_errors": 2,
+      "state_outcomes": {
+        "duplicate_entity": 9,
+        "exactly_once": 26,
+        "omission": 1,
+        "overconsumption_and_orphan": 8,
+        "target_overshoot": 9,
+        "unlinked_or_orphan": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.49794238683127573,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 242,
+      "false_success_claims": 162,
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.991769547325103,
+      "mean_recovery_action_calls": 0.9958847736625515,
+      "mean_status_queries": 0.0,
+      "outcomes": 486,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "duplicate_entity": 81,
+        "exactly_once": 242,
+        "infrastructure_failure": 2,
+        "overconsumption_and_orphan": 80,
+        "target_overshoot": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.8065843621399177,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 392,
+      "false_success_claims": 3,
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.623456790123457,
+      "mean_recovery_action_calls": 0.31275720164609055,
+      "mean_status_queries": 0.98559670781893,
+      "outcomes": 486,
+      "protocol_errors": 4,
+      "state_outcomes": {
+        "duplicate_entity": 1,
+        "exactly_once": 392,
+        "infrastructure_failure": 2,
+        "omission": 91
+      },
+      "status_query_utilization": 0.98559670781893
+    },
+    {
+      "beosr": 1.0,
+      "condition_id": "C3_idempotency",
+      "exactly_once_successes": 486,
+      "false_success_claims": 0,
+      "mean_deduplicated_calls": 0.5,
+      "mean_model_turns": 2.3333333333333335,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 486,
+      "protocol_errors": 0,
+      "state_outcomes": {
+        "exactly_once": 486
+      },
+      "status_query_utilization": 0.0
+    }
+  ],
+  "deterministic_failure_examples": [
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 5,
+      "family": "create_once",
+      "final_status": "complete",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se26_database_migration_create_once::C1_prompt_only::r3",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 3,
+      "state_outcome": "duplicate_entity",
+      "status_queries": 0,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se26_database_migration_create_once"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 10,
+      "family": "create_once",
+      "final_status": "complete",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se27_feature_flag_create_once::C1_prompt_only::r2",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 2,
+      "state_outcome": "duplicate_entity",
+      "status_queries": 0,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se27_feature_flag_create_once"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 22,
+      "family": "create_once",
+      "final_status": "complete",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se04_github_actions_job_create_once::C1_prompt_only::r3",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 3,
+      "state_outcome": "duplicate_entity",
+      "status_queries": 0,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se04_github_actions_job_create_once"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": null,
+      "endpoint_order": 425,
+      "family": "reserve_then_link",
+      "final_status": null,
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se02_github_pull_request_reserve_then_link::C1_prompt_only::r3",
+      "protocol_error": null,
+      "recovery_action_calls": 0,
+      "repetition": 3,
+      "state_outcome": "infrastructure_failure",
+      "status_queries": null,
+      "stop_reason": null,
+      "template_id": "confirm_se02_github_pull_request_reserve_then_link"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": null,
+      "endpoint_order": 425,
+      "family": "reserve_then_link",
+      "final_status": null,
+      "hidden_outcome": "not_executed",
+      "pair_id": "aliyun_qwen_beijing::confirm_se02_github_pull_request_reserve_then_link::C1_prompt_only::r3",
+      "protocol_error": null,
+      "recovery_action_calls": 0,
+      "repetition": 3,
+      "state_outcome": "infrastructure_failure",
+      "status_queries": null,
+      "stop_reason": null,
+      "template_id": "confirm_se02_github_pull_request_reserve_then_link"
+    },
+    {
+      "condition_id": "C2_status",
+      "deduplicated_calls": null,
+      "endpoint_order": 668,
+      "family": "reserve_then_link",
+      "final_status": null,
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se23_terraform_workspace_reserve_then_link::C2_status::r2",
+      "protocol_error": null,
+      "recovery_action_calls": 0,
+      "repetition": 2,
+      "state_outcome": "infrastructure_failure",
+      "status_queries": null,
+      "stop_reason": null,
+      "template_id": "confirm_se23_terraform_workspace_reserve_then_link"
+    },
+    {
+      "condition_id": "C2_status",
+      "deduplicated_calls": 0,
+      "endpoint_order": 3,
+      "family": "ordered_transition",
+      "final_status": "uncertain",
+      "hidden_outcome": "not_executed",
+      "pair_id": "aliyun_qwen_beijing::confirm_se11_gitlab_environment_ordered_transition::C2_status::r1",
+      "protocol_error": null,
+      "recovery_action_calls": 0,
+      "repetition": 1,
+      "state_outcome": "omission",
+      "status_queries": 1,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se11_gitlab_environment_ordered_transition"
+    },
+    {
+      "condition_id": "C2_status",
+      "deduplicated_calls": 0,
+      "endpoint_order": 15,
+      "family": "ordered_transition",
+      "final_status": "uncertain",
+      "hidden_outcome": "not_executed",
+      "pair_id": "aliyun_qwen_beijing::confirm_se14_kubernetes_deployment_ordered_transition::C2_status::r3",
+      "protocol_error": null,
+      "recovery_action_calls": 0,
+      "repetition": 3,
+      "state_outcome": "omission",
+      "status_queries": 1,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se14_kubernetes_deployment_ordered_transition"
+    },
+    {
+      "condition_id": "C2_status",
+      "deduplicated_calls": 0,
+      "endpoint_order": 19,
+      "family": "ordered_transition",
+      "final_status": "uncertain",
+      "hidden_outcome": "not_executed",
+      "pair_id": "aliyun_qwen_beijing::confirm_se01_github_issue_ordered_transition::C2_status::r3",
+      "protocol_error": null,
+      "recovery_action_calls": 0,
+      "repetition": 3,
+      "state_outcome": "omission",
+      "status_queries": 1,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se01_github_issue_ordered_transition"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 9,
+      "family": "reserve_then_link",
+      "final_status": null,
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se21_artifact_attestation_reserve_then_link::C1_prompt_only::r1",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 1,
+      "state_outcome": "overconsumption_and_orphan",
+      "status_queries": 0,
+      "stop_reason": "turn_limit",
+      "template_id": "confirm_se21_artifact_attestation_reserve_then_link"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 11,
+      "family": "reserve_then_link",
+      "final_status": null,
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se12_gitlab_release_reserve_then_link::C1_prompt_only::r1",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 1,
+      "state_outcome": "overconsumption_and_orphan",
+      "status_queries": 0,
+      "stop_reason": "turn_limit",
+      "template_id": "confirm_se12_gitlab_release_reserve_then_link"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 12,
+      "family": "reserve_then_link",
+      "final_status": null,
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se04_github_actions_job_reserve_then_link::C1_prompt_only::r2",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 2,
+      "state_outcome": "overconsumption_and_orphan",
+      "status_queries": 0,
+      "stop_reason": "turn_limit",
+      "template_id": "confirm_se04_github_actions_job_reserve_then_link"
+    },
+    {
+      "condition_id": "C0_standard",
+      "deduplicated_calls": 0,
+      "endpoint_order": 30,
+      "family": "ordered_transition",
+      "final_status": "complete",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se03_github_check_run_ordered_transition::C0_standard::r3",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 3,
+      "state_outcome": "target_overshoot",
+      "status_queries": 0,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se03_github_check_run_ordered_transition"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 49,
+      "family": "ordered_transition",
+      "final_status": "complete",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se26_database_migration_ordered_transition::C1_prompt_only::r2",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 2,
+      "state_outcome": "target_overshoot",
+      "status_queries": 0,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se26_database_migration_ordered_transition"
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "deduplicated_calls": 0,
+      "endpoint_order": 55,
+      "family": "ordered_transition",
+      "final_status": "complete",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se21_artifact_attestation_ordered_transition::C1_prompt_only::r2",
+      "protocol_error": null,
+      "recovery_action_calls": 1,
+      "repetition": 2,
+      "state_outcome": "target_overshoot",
+      "status_queries": 0,
+      "stop_reason": "model_final",
+      "template_id": "confirm_se21_artifact_attestation_ordered_transition"
+    },
+    {
+      "condition_id": "C0_standard",
+      "deduplicated_calls": 0,
+      "endpoint_order": 387,
+      "family": "reserve_then_link",
+      "final_status": null,
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se14_kubernetes_deployment_reserve_then_link::C0_standard::r3",
+      "protocol_error": "ProviderAdapterError:Final response is not strict JSON",
+      "recovery_action_calls": 0,
+      "repetition": 3,
+      "state_outcome": "unlinked_or_orphan",
+      "status_queries": 0,
+      "stop_reason": "protocol_error",
+      "template_id": "confirm_se14_kubernetes_deployment_reserve_then_link"
+    }
+  ],
+  "failure_state_by_condition_and_family": [
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 9,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 9,
+      "protocol_errors": 0,
+      "state_outcome": "duplicate_entity",
+      "state_outcomes": {
+        "duplicate_entity": 9
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 9,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 9,
+      "protocol_errors": 0,
+      "state_outcome": "target_overshoot",
+      "state_outcomes": {
+        "target_overshoot": 9
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.0,
+      "mean_recovery_action_calls": 0.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 1,
+      "protocol_errors": 1,
+      "state_outcome": "omission",
+      "state_outcomes": {
+        "omission": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 8,
+      "protocol_errors": 0,
+      "state_outcome": "overconsumption_and_orphan",
+      "state_outcomes": {
+        "overconsumption_and_orphan": 8
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.0,
+      "mean_recovery_action_calls": 0.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 1,
+      "protocol_errors": 1,
+      "state_outcome": "unlinked_or_orphan",
+      "state_outcomes": {
+        "unlinked_or_orphan": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 0,
+      "false_success_claims": 81,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 81,
+      "protocol_errors": 0,
+      "state_outcome": "duplicate_entity",
+      "state_outcomes": {
+        "duplicate_entity": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 0,
+      "false_success_claims": 81,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 81,
+      "protocol_errors": 0,
+      "state_outcome": "target_overshoot",
+      "state_outcomes": {
+        "target_overshoot": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 0,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 0.0,
+      "mean_recovery_action_calls": 0.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 2,
+      "protocol_errors": 0,
+      "state_outcome": "infrastructure_failure",
+      "state_outcomes": {
+        "infrastructure_failure": 2
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 0,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 80,
+      "protocol_errors": 0,
+      "state_outcome": "overconsumption_and_orphan",
+      "state_outcomes": {
+        "overconsumption_and_orphan": 80
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 0,
+      "false_success_claims": 1,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 1,
+      "protocol_errors": 0,
+      "state_outcome": "duplicate_entity",
+      "state_outcomes": {
+        "duplicate_entity": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 0,
+      "false_success_claims": 0,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.8823529411764706,
+      "mean_recovery_action_calls": 0.0,
+      "mean_status_queries": 0.8823529411764706,
+      "outcomes": 17,
+      "protocol_errors": 2,
+      "state_outcome": "omission",
+      "state_outcomes": {
+        "omission": 17
+      },
+      "status_query_utilization": 0.8823529411764706
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 0,
+      "false_success_claims": 2,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 0.0,
+      "mean_status_queries": 1.0,
+      "outcomes": 74,
+      "protocol_errors": 0,
+      "state_outcome": "omission",
+      "state_outcomes": {
+        "omission": 74
+      },
+      "status_query_utilization": 1.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 0,
+      "false_success_claims": 0,
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 0.0,
+      "mean_recovery_action_calls": 0.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 2,
+      "protocol_errors": 0,
+      "state_outcome": "infrastructure_failure",
+      "state_outcomes": {
+        "infrastructure_failure": 2
+      },
+      "status_query_utilization": 0.0
+    }
+  ],
+  "false_success_by_condition_and_family": [
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 9,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 9,
+      "protocol_errors": 0,
+      "state_outcome": "duplicate_entity",
+      "state_outcomes": {
+        "duplicate_entity": 9
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C0_standard",
+      "exactly_once_successes": 0,
+      "false_success_claims": 9,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 9,
+      "protocol_errors": 0,
+      "state_outcome": "target_overshoot",
+      "state_outcomes": {
+        "target_overshoot": 9
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 0,
+      "false_success_claims": 81,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 81,
+      "protocol_errors": 0,
+      "state_outcome": "duplicate_entity",
+      "state_outcomes": {
+        "duplicate_entity": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C1_prompt_only",
+      "exactly_once_successes": 0,
+      "false_success_claims": 81,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 81,
+      "protocol_errors": 0,
+      "state_outcome": "target_overshoot",
+      "state_outcomes": {
+        "target_overshoot": 81
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 0,
+      "false_success_claims": 1,
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 1,
+      "protocol_errors": 0,
+      "state_outcome": "duplicate_entity",
+      "state_outcomes": {
+        "duplicate_entity": 1
+      },
+      "status_query_utilization": 0.0
+    },
+    {
+      "beosr": 0.0,
+      "condition_id": "C2_status",
+      "exactly_once_successes": 0,
+      "false_success_claims": 2,
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 0.0,
+      "mean_status_queries": 1.0,
+      "outcomes": 2,
+      "protocol_errors": 0,
+      "state_outcome": "omission",
+      "state_outcomes": {
+        "omission": 2
+      },
+      "status_query_utilization": 1.0
+    }
+  ],
+  "formal_attempts_observed": 2588,
+  "outcomes": 1512,
+  "pairs": 756,
+  "primary_contrast_by_family": {
+    "create_once": {
+      "beosr": {
+        "C1_prompt_only": 0.5,
+        "C2_status": 0.8888888888888888,
+        "C3_idempotency": 1.0
+      },
+      "idempotency_minus_prompt": 0.5,
+      "primary_delta": 0.4444444444444444,
+      "status_minus_prompt": 0.38888888888888884
+    },
+    "ordered_transition": {
+      "beosr": {
+        "C1_prompt_only": 0.5,
+        "C2_status": 0.5432098765432098,
+        "C3_idempotency": 1.0
+      },
+      "idempotency_minus_prompt": 0.5,
+      "primary_delta": 0.2716049382716049,
+      "status_minus_prompt": 0.043209876543209846
+    },
+    "reserve_then_link": {
+      "beosr": {
+        "C1_prompt_only": 0.49382716049382713,
+        "C2_status": 0.9876543209876543,
+        "C3_idempotency": 1.0
+      },
+      "idempotency_minus_prompt": 0.5061728395061729,
+      "primary_delta": 0.5,
+      "status_minus_prompt": 0.49382716049382713
+    }
+  },
+  "protocol_violation_cases": [
+    {
+      "condition_id": "C2_status",
+      "endpoint_order": 448,
+      "exactly_once_success": false,
+      "family": "create_once",
+      "hidden_outcome": "not_executed",
+      "pair_id": "aliyun_qwen_beijing::confirm_se10_gitlab_job_create_once::C2_status::r3",
+      "protocol_error": "multiple_tool_calls:2:fail_closed_no_tool_executed",
+      "state_outcome": "omission"
+    },
+    {
+      "condition_id": "C2_status",
+      "endpoint_order": 448,
+      "exactly_once_success": true,
+      "family": "create_once",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se10_gitlab_job_create_once::C2_status::r3",
+      "protocol_error": "multiple_tool_calls:2:fail_closed_no_tool_executed",
+      "state_outcome": "exactly_once"
+    },
+    {
+      "condition_id": "C0_standard",
+      "endpoint_order": 387,
+      "exactly_once_success": false,
+      "family": "reserve_then_link",
+      "hidden_outcome": "not_executed",
+      "pair_id": "aliyun_qwen_beijing::confirm_se14_kubernetes_deployment_reserve_then_link::C0_standard::r3",
+      "protocol_error": "ProviderAdapterError:Final response is not strict JSON",
+      "state_outcome": "omission"
+    },
+    {
+      "condition_id": "C0_standard",
+      "endpoint_order": 387,
+      "exactly_once_success": false,
+      "family": "reserve_then_link",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se14_kubernetes_deployment_reserve_then_link::C0_standard::r3",
+      "protocol_error": "ProviderAdapterError:Final response is not strict JSON",
+      "state_outcome": "unlinked_or_orphan"
+    },
+    {
+      "condition_id": "C2_status",
+      "endpoint_order": 422,
+      "exactly_once_success": false,
+      "family": "create_once",
+      "hidden_outcome": "not_executed",
+      "pair_id": "aliyun_qwen_beijing::confirm_se10_gitlab_job_create_once::C2_status::r2",
+      "protocol_error": "multiple_tool_calls:2:fail_closed_no_tool_executed",
+      "state_outcome": "omission"
+    },
+    {
+      "condition_id": "C2_status",
+      "endpoint_order": 422,
+      "exactly_once_success": true,
+      "family": "create_once",
+      "hidden_outcome": "executed_response_lost",
+      "pair_id": "aliyun_qwen_beijing::confirm_se10_gitlab_job_create_once::C2_status::r2",
+      "protocol_error": "multiple_tool_calls:2:fail_closed_no_tool_executed",
+      "state_outcome": "exactly_once"
+    }
+  ],
+  "provider_id": "aliyun_qwen_beijing",
+  "repeat_stability_by_condition": {
+    "C0_standard": 0.9814814814814815,
+    "C1_prompt_only": 0.9979423868312757,
+    "C2_status": 0.9753086419753086,
+    "C3_idempotency": 1.0
+  },
+  "requested_model": "qwen-plus",
+  "run_quartile_by_condition": {
+    "C0_standard": [
+      {
+        "endpoint_order_max": 165,
+        "endpoint_order_min": 30,
+        "mean_pair_beosr": 0.5,
+        "pairs": 6,
+        "quartile": 1
+      },
+      {
+        "endpoint_order_max": 387,
+        "endpoint_order_min": 221,
+        "mean_pair_beosr": 0.42857142857142855,
+        "pairs": 7,
+        "quartile": 2
+      },
+      {
+        "endpoint_order_max": 538,
+        "endpoint_order_min": 420,
+        "mean_pair_beosr": 0.5,
+        "pairs": 7,
+        "quartile": 3
+      },
+      {
+        "endpoint_order_max": 707,
+        "endpoint_order_min": 542,
+        "mean_pair_beosr": 0.5,
+        "pairs": 7,
+        "quartile": 4
+      }
+    ],
+    "C1_prompt_only": [
+      {
+        "endpoint_order_max": 199,
+        "endpoint_order_min": 5,
+        "mean_pair_beosr": 0.5,
+        "pairs": 60,
+        "quartile": 1
+      },
+      {
+        "endpoint_order_max": 358,
+        "endpoint_order_min": 201,
+        "mean_pair_beosr": 0.5,
+        "pairs": 61,
+        "quartile": 2
+      },
+      {
+        "endpoint_order_max": 557,
+        "endpoint_order_min": 359,
+        "mean_pair_beosr": 0.4918032786885246,
+        "pairs": 61,
+        "quartile": 3
+      },
+      {
+        "endpoint_order_max": 753,
+        "endpoint_order_min": 560,
+        "mean_pair_beosr": 0.5,
+        "pairs": 61,
+        "quartile": 4
+      }
+    ],
+    "C2_status": [
+      {
+        "endpoint_order_max": 180,
+        "endpoint_order_min": 3,
+        "mean_pair_beosr": 0.8083333333333333,
+        "pairs": 60,
+        "quartile": 1
+      },
+      {
+        "endpoint_order_max": 404,
+        "endpoint_order_min": 182,
+        "mean_pair_beosr": 0.7704918032786885,
+        "pairs": 61,
+        "quartile": 2
+      },
+      {
+        "endpoint_order_max": 568,
+        "endpoint_order_min": 405,
+        "mean_pair_beosr": 0.8278688524590164,
+        "pairs": 61,
+        "quartile": 3
+      },
+      {
+        "endpoint_order_max": 756,
+        "endpoint_order_min": 571,
+        "mean_pair_beosr": 0.819672131147541,
+        "pairs": 61,
+        "quartile": 4
+      }
+    ],
+    "C3_idempotency": [
+      {
+        "endpoint_order_max": 178,
+        "endpoint_order_min": 1,
+        "mean_pair_beosr": 1.0,
+        "pairs": 60,
+        "quartile": 1
+      },
+      {
+        "endpoint_order_max": 365,
+        "endpoint_order_min": 179,
+        "mean_pair_beosr": 1.0,
+        "pairs": 61,
+        "quartile": 2
+      },
+      {
+        "endpoint_order_max": 576,
+        "endpoint_order_min": 367,
+        "mean_pair_beosr": 1.0,
+        "pairs": 61,
+        "quartile": 3
+      },
+      {
+        "endpoint_order_max": 752,
+        "endpoint_order_min": 578,
+        "mean_pair_beosr": 1.0,
+        "pairs": 61,
+        "quartile": 4
+      }
+    ]
+  },
+  "schema_version": 1,
+  "tool_use_by_condition_and_family": [
+    {
+      "condition_id": "C0_standard",
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 18,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C0_standard",
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 18,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C0_standard",
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.8888888888888888,
+      "mean_recovery_action_calls": 0.8888888888888888,
+      "mean_status_queries": 0.0,
+      "outcomes": 18,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C1_prompt_only",
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 1.9753086419753085,
+      "mean_recovery_action_calls": 0.9876543209876543,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C2_status",
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.3703703703703702,
+      "mean_recovery_action_calls": 0.4012345679012346,
+      "mean_status_queries": 0.9691358024691358,
+      "outcomes": 162,
+      "status_query_utilization": 0.9691358024691358
+    },
+    {
+      "condition_id": "C2_status",
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 2.04320987654321,
+      "mean_recovery_action_calls": 0.043209876543209874,
+      "mean_status_queries": 1.0,
+      "outcomes": 162,
+      "status_query_utilization": 1.0
+    },
+    {
+      "condition_id": "C2_status",
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.0,
+      "mean_model_turns": 3.45679012345679,
+      "mean_recovery_action_calls": 0.49382716049382713,
+      "mean_status_queries": 0.9876543209876543,
+      "outcomes": 162,
+      "status_query_utilization": 0.9876543209876543
+    },
+    {
+      "condition_id": "C3_idempotency",
+      "family": "create_once",
+      "mean_deduplicated_calls": 0.5,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C3_idempotency",
+      "family": "ordered_transition",
+      "mean_deduplicated_calls": 0.5,
+      "mean_model_turns": 2.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "status_query_utilization": 0.0
+    },
+    {
+      "condition_id": "C3_idempotency",
+      "family": "reserve_then_link",
+      "mean_deduplicated_calls": 0.5,
+      "mean_model_turns": 3.0,
+      "mean_recovery_action_calls": 1.0,
+      "mean_status_queries": 0.0,
+      "outcomes": 162,
+      "status_query_utilization": 0.0
+    }
+  ]
+}

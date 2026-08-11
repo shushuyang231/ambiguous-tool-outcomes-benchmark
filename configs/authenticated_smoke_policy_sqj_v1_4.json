@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "manifest_sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745",
+  "evidence_role": "authentication, exact returned-model identity, non-thinking wire format, function-calling, accounting, persistence, and resume only; never confirmatory evidence",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "template_id": "dev_reserve_test_environment",
+  "condition_id": "C2_status",
+  "repetition": 1,
+  "maximum_http_attempts": 8,
+  "maximum_attempts_per_logical_request": 3,
+  "smoke_total_token_cap": 40000,
+  "list_price_cny_per_million_input": 0.8,
+  "list_price_cny_per_million_output": 2.0,
+  "resource_plan_manual_billing_confirmation_required": true,
+  "official_mapping_checked_at_design": "qwen-plus capability-equivalent to qwen-plus-2025-07-28",
+  "official_documentation_checked_date": "2026-08-08",
+  "official_documentation": [
+    "https://help.aliyun.com/zh/model-studio/qwen-plus",
+    "https://help.aliyun.com/zh/model-studio/savings-plan-and-resource-package",
+    "https://help.aliyun.com/en/model-studio/qwen-api-via-openai-chat-completions"
+  ],
+  "pilot_authorized": false,
+  "formal_authorized": false
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-08-09T04:46:41Z",
+  "network_requests_for_boundary_check": 0,
+  "api_keys_read_for_boundary_check": false,
+  "parent_execution_id": "ambiguous-se-outcomes-v1.4-glm-deepseek-replication-8",
+  "parent_commitment_sha256": "a36d9d7b4e0ba38201a9148ff6c58728f01ddf043b2fccb711f5fc7eb97531d0",
+  "glm_smoke_report_present": true,
+  "glm_smoke_report_sha256": "d85b245b0695e058f58ea3670b6ef247d8969990b88b54b7832c0f0edfb7aabf",
+  "glm_smoke_confirmatory_evidence": false,
+  "glm_smoke_http_attempts": 6,
+  "glm_smoke_returned_models": [
+    "glm-5.2"
+  ],
+  "glm_completed_pairs": 1,
+  "glm_behavioral_protocol_errors": 1,
+  "deepseek_smoke_report_present": false,
+  "formal_files_present": 0,
+  "formal_glm_pairs_present": 0,
+  "formal_deepseek_pairs_present": 0
+}

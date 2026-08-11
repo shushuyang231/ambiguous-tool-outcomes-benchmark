@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "amendment_id": "ambiguous-se-outcomes-v1.4-qwen-transport-retry-2",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "parent_manifest_sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745",
+  "formal_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "parent_direct_formal_commitment_sha256": "01f1f03831e56589aad14fe197ebab3fe5783633a89edc4597a2c1a46fbbd2ad",
+  "superseded_incident_commitment_sha256": "f16dcccbd0c48b900dde9271486de4efe3a04c35ed3f84d512c235f3b9b33da8",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "source_run_id": "formal-ambiguous-se-outcomes-v1.4-aliyun_qwen_beijing",
+  "new_run_id": "formal-ambiguous-se-outcomes-v1.4-aliyun_qwen_beijing-transport-retry-2",
+  "source_pair_boundary": {
+    "recorded_pairs": 29,
+    "completed_pairs_carried_forward": 26,
+    "infrastructure_failures_excluded_and_rescheduled": 3,
+    "canonical_sha256": "58c87f5d68c53c9c140cbf7b42ca39bae9df6628ab7cd0dc2259c3d0aa6bf23b"
+  },
+  "source_attempt_boundary": {
+    "recorded_attempts": 92,
+    "canonical_sha256": "7cbee71fdb0e1d33fcb3d70598f3b716f7b97cf90ce9a5372dbb7732e93a18e1"
+  },
+  "formal_pairs": 756,
+  "pairs_to_run_after_carry_forward": 730,
+  "default_batch_pairs": 81,
+  "maximum_batch_pairs": 756,
+  "maximum_attempts_per_inference": 3,
+  "retry_backoff_seconds": [1.0, 2.0],
+  "maximum_consecutive_exhausted_pairs": 5,
+  "formal_http_attempt_cap_for_new_run": 3800,
+  "formal_qwen_token_cap_including_all_sqj_v1_4_runs": 4000000,
+  "required_billing_attestation": "runs/sqj_v14/billing/qwen_smoke_resource_pack_confirmation.json",
+  "retryable_transport_classes": [
+    "PreSendTransportError",
+    "AmbiguousTransmissionError",
+    "HTTP 429",
+    "HTTP 5xx"
+  ],
+  "transport_mode": "non_streaming_https_json_unchanged",
+  "ambiguous_inference_attempts_are_logged": true,
+  "only_first_successful_response_is_delivered_to_simulator": true,
+  "simulator_side_effects_occur_only_after_response_parse": true,
+  "first_attempt_failure_rate_reported": true,
+  "retry_salvage_rate_reported": true,
+  "outcome_based_selection": false,
+  "positive_effect_required": false,
+  "raw_disconnect_origin": "unresolved",
+  "original_incomplete_run_retained": true,
+  "original_infrastructure_failures_retained_but_excluded_from_model_score": true
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "frozen_at_utc": "2026-08-09T04:46:41Z",
+  "amendment_id": "ambiguous-se-outcomes-v1.4-smoke-gate-correction-9",
+  "parent_execution_id": "ambiguous-se-outcomes-v1.4-glm-deepseek-replication-8",
+  "parent_commitment_sha256": "a36d9d7b4e0ba38201a9148ff6c58728f01ddf043b2fccb711f5fc7eb97531d0",
+  "scope": "provider_compatibility_gate_only",
+  "formal_model_api_calls_before_freeze": 0,
+  "deepseek_smoke_calls_before_freeze": 0,
+  "formal_schedule_sha256_unchanged": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "formal_prompt_sha256_unchanged": "bb0ea6fc3132ae2ad4ed85503113479a03caf86114ea60858fb4badec17a484b",
+  "parent_formal_runner_sha256_unchanged": "59dfe738cb20411f9a75ddfc1aaa85ede4e7c0b19fe2cc9e9a9f7b84027e0581",
+  "parent_analysis_sha256_unchanged": "a078a88bd70644e0e8e8d6ca949c75855783cafd3fe4653f402cd8fcb89a8ac8",
+  "behavior_failure_retained": true,
+  "behavior_failure_retried": false,
+  "parser_relaxed": false,
+  "same_gate_applies_to_both_providers": true,
+  "committed_files": {
+    "configs/glm_deepseek_smoke_gate_amendment_v1_4.json": "3009f609ec744cc8323ef39df3b246c14ebd2fb1eff2121d6858305791937841",
+    "protocol/gates/phase39_smoke_behavior_gate_correction.md": "0c37366684434564316e412030949071ecd6f8f5743638f8d70ebc7aed3c812d",
+    "protocol/gates/phase39_smoke_gate_boundary.json": "b18b3374c567213600da6071cb3f4e44dbc3b48ab1294c1da5ce3a7d102eb385",
+    "tools/audit_sqj_v14_smoke_gate_amendment.py": "3d5a320bf0cde0f6e65fe6e4fe6ed50c4a6ea08f2569c31fa11348b0cba64fcf",
+    "tools/review_sqj_v14_glm_deepseek_smoke_gate.py": "511973d8890f79de9be0c6496da5b31e8c8f701d962c27b2a8bf9185f46a046a",
+    "tools/run_sqj_v14_glm_deepseek_formal_gate_amended.py": "07ec2ecf758b7987efe498c690e795cb4276aedeaf95620056aa2d984d279f65",
+    "tests/test_sqj_v14_smoke_gate_amendment.py": "6aba5efe9741b2f4513aa4f47b66e67157a000a3e05fe178783483b805772316",
+    "scripts/60_verify_sqj_v14_smoke_gate_amendment_offline.ps1": "0d871fc253d6656e6942320c73f37749edc133d9f39f24ccca86171a60e637e7",
+    "scripts/61_run_sqj_v14_glm_deepseek_after_smoke_gate_amendment.ps1": "4dee31164610853f50411679679bdac198ebf3494a956456133fe016282e297f"
+  }
+}

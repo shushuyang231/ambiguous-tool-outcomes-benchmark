@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-08-11",
+  "audit_role": "post-result construct-grounding audit; no model inference and no hypothesis change",
+  "benchmark_boundary": {
+    "public_contexts": 27,
+    "state_topologies": 3,
+    "generated_templates": 81,
+    "context_documentation_role": "grounds software-domain object and lifecycle vocabulary",
+    "simulator_role": "implements the controlled hidden worlds and interface interventions",
+    "endpoint_replay_claimed": false,
+    "production_representativeness_claimed": false,
+    "every_context_supports_every_affordance_claimed": false
+  },
+  "mechanism_exemplars": [
+    {
+      "mechanism_id": "side_effecting_create_and_readback",
+      "official_source": "GitHub REST API",
+      "source_url": "https://docs.github.com/en/rest/issues/issues",
+      "reviewed_claim": "The API documents issue creation and issue retrieval/management, grounding a side-effecting create operation with observable resource state."
+    },
+    {
+      "mechanism_id": "ordered_status_observation",
+      "official_source": "Kubernetes",
+      "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+      "reviewed_claim": "PersistentVolumes expose lifecycle phases and binding state, grounding read-only observation of an ordered resource lifecycle."
+    },
+    {
+      "mechanism_id": "reserve_then_link",
+      "official_source": "Kubernetes",
+      "source_url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reserving-a-persistentvolume",
+      "reviewed_claim": "The documentation explicitly describes reserving a PersistentVolume and binding it to a PersistentVolumeClaim."
+    },
+    {
+      "mechanism_id": "stable_idempotency_key",
+      "official_source": "Stripe API",
+      "source_url": "https://docs.stripe.com/api/idempotent_requests",
+      "reviewed_claim": "The API documents client-supplied idempotency keys for safely repeating mutating requests without repeating the operation."
+    },
+    {
+      "mechanism_id": "client_token_idempotency",
+      "official_source": "Amazon EC2 API",
+      "source_url": "https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html",
+      "reviewed_claim": "The API documents client-token idempotency for ambiguous and retried resource-creation requests."
+    }
+  ],
+  "interpretation_rules": [
+    "The 27 source documents ground domain vocabulary; they are not 81 endpoint-level conformance tests.",
+    "The three topologies are controlled abstractions instantiated across contexts, not claims that each product exposes an identical native workflow.",
+    "C2 status and C3 stable-key idempotency are experimental interface contracts. They are not attributed to every named product.",
+    "The official mechanism exemplars show that the tested recovery patterns exist in deployed API designs, not that the benchmark estimates their production prevalence.",
+    "No result is used to rank providers, infer model weights, or attribute behavior to hardware."
+  ],
+  "limitations": [
+    "No live third-party endpoint was invoked for this grounding audit.",
+    "Documentation can change after the audit date.",
+    "Most context labels are semantic analogies rather than literal copies of endpoint schemas.",
+    "Reserve-then-link is directly exemplified by Kubernetes storage but remains an abstraction for many of the other 26 contexts.",
+    "The audit supports construct plausibility, not population representativeness or incident-frequency estimation."
+  ]
+}

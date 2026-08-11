@@ -1,0 +1,768 @@
+{
+  "additional_model_api_calls": 0,
+  "all_core_integrity_checks_pass": true,
+  "analysis_role": "post_acquisition_data_quality_and_exploratory_sensitivity",
+  "candidate_decision": "REPLICATION DATA VALID - PAPER ANALYSIS NEEDS CAVEATS",
+  "confirmatory_primary_changed": false,
+  "cross_provider_schedule": {
+    "context_fields": [
+      "endpoint_order",
+      "template_id",
+      "family",
+      "condition_id",
+      "repetition",
+      "prompt_sha256"
+    ],
+    "context_multisets_identical": false,
+    "ordered_contexts_identical": false,
+    "provider_ranking_performed": false
+  },
+  "generated_at_utc": "2026-08-09T05:32:21.331478+00:00",
+  "input_boundaries": {
+    "commitment_auditor_code_sha256": "76a8c4762a4404c88e67abc3d17a50a7ae2bececf0faa4760bc3d70b408fcc03",
+    "ledger_sha256": "7320fb107ae68d05009ab8bbdfc7afbfc4f79226b278809a71845fdcc510648a",
+    "replication_analysis_sha256": "aa9e29a1af53a4ea635bda13962fd2787a47bd93dce729c526605c943cbce051",
+    "validation_commitment_sha256": "3ffc6e1cf938040397bfda041335a19cb7613293534e0b9f3643daa7e353c005",
+    "validation_policy_sha256": "9fb78441a95b8f7b615c46cf55644ad52a96c2fc70753e5e82c1992dad9dad6e",
+    "validator_code_sha256": "9953f03777d0208242c91e62d08a7dd20aa516513d1b0c9e3c5e61b5da48a21a"
+  },
+  "model_api_calls": 0,
+  "network_requests": 0,
+  "overall_assessment": "Share with caveats",
+  "providers": {
+    "aliyun_glm_beijing": {
+      "checks": {
+        "all_completed_raw_files_present_and_hash_exact": true,
+        "all_pairs_completed": true,
+        "attempt_count_reconciles": true,
+        "attempt_keys_unique": true,
+        "balanced_conditions": true,
+        "balanced_family_condition_cells": true,
+        "common_secret_markers_absent": true,
+        "exact_36_unique_recorded_pairs": true,
+        "exact_36_unique_schedule_pairs": true,
+        "formal_raw_file_set_exact": true,
+        "frozen_bootstrap_reproduces_report": true,
+        "hidden_world_labels_absent_from_requests": true,
+        "independent_beosr_reproduces_report": true,
+        "independent_primary_delta_reproduces_report": true,
+        "no_pending_attempts": true,
+        "provider_request_ids_present_unique": true,
+        "retry_statistics_reconcile": true,
+        "returned_model_exact": true,
+        "schedule_pair_set_exact": true,
+        "three_attempt_cap_respected": true,
+        "token_totals_reconcile": true,
+        "two_exact_hidden_worlds_per_pair": true,
+        "two_repetitions_per_template_condition": true,
+        "wire_contract_exact": true
+      },
+      "condition_by_family": [
+        {
+          "condition_id": "C1_prompt_only",
+          "family": "create_once",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.25,
+          "state_and_protocol_clean_rate": 0.125,
+          "state_success_rate": 0.5
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "family": "ordered_transition",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.25,
+          "state_and_protocol_clean_rate": 0.25,
+          "state_success_rate": 0.5
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "family": "reserve_then_link",
+          "outcomes": 8,
+          "protocol_clean_rate": 1.0,
+          "state_and_protocol_clean_rate": 0.5,
+          "state_success_rate": 0.5
+        },
+        {
+          "condition_id": "C2_status",
+          "family": "create_once",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.375,
+          "state_and_protocol_clean_rate": 0.375,
+          "state_success_rate": 1.0
+        },
+        {
+          "condition_id": "C2_status",
+          "family": "ordered_transition",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.5,
+          "state_and_protocol_clean_rate": 0.375,
+          "state_success_rate": 0.75
+        },
+        {
+          "condition_id": "C2_status",
+          "family": "reserve_then_link",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.625,
+          "state_and_protocol_clean_rate": 0.625,
+          "state_success_rate": 1.0
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "family": "create_once",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.5,
+          "state_and_protocol_clean_rate": 0.5,
+          "state_success_rate": 1.0
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "family": "ordered_transition",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.0,
+          "state_and_protocol_clean_rate": 0.0,
+          "state_success_rate": 1.0
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "family": "reserve_then_link",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.25,
+          "state_and_protocol_clean_rate": 0.25,
+          "state_success_rate": 1.0
+        }
+      ],
+      "condition_summary": [
+        {
+          "condition_id": "C1_prompt_only",
+          "false_success_claims": 1,
+          "outcomes": 24,
+          "protocol_clean_outcomes": 12,
+          "protocol_clean_rate_macro": 0.5,
+          "protocol_errors": 12,
+          "state_and_protocol_clean_outcomes": 7,
+          "state_and_protocol_clean_rate_macro": 0.2916666666666667,
+          "state_beosr_macro": 0.5,
+          "state_successes": 12
+        },
+        {
+          "condition_id": "C2_status",
+          "false_success_claims": 0,
+          "outcomes": 24,
+          "protocol_clean_outcomes": 12,
+          "protocol_clean_rate_macro": 0.5,
+          "protocol_errors": 12,
+          "state_and_protocol_clean_outcomes": 11,
+          "state_and_protocol_clean_rate_macro": 0.4583333333333333,
+          "state_beosr_macro": 0.9166666666666666,
+          "state_successes": 22
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "false_success_claims": 0,
+          "outcomes": 24,
+          "protocol_clean_outcomes": 6,
+          "protocol_clean_rate_macro": 0.25,
+          "protocol_errors": 18,
+          "state_and_protocol_clean_outcomes": 6,
+          "state_and_protocol_clean_rate_macro": 0.25,
+          "state_beosr_macro": 1.0,
+          "state_successes": 24
+        }
+      ],
+      "counts": {
+        "attempts": 124,
+        "completed_attempts": 122,
+        "formal_raw_files": 122,
+        "outcomes": 72,
+        "recorded_pairs": 36,
+        "schedule_pairs": 36,
+        "unique_templates": 6
+      },
+      "data_quality_ready": true,
+      "exploratory_hierarchical_bootstrap": {
+        "ci_95": [
+          0.41666666666666674,
+          0.5
+        ],
+        "draws": 10000,
+        "estimate": 0.45833333333333326,
+        "maximum": 0.5,
+        "minimum": 0.41666666666666674,
+        "repetitions_per_template": 2,
+        "role": "exploratory_task_sampling_sensitivity",
+        "seed": "ambiguous-outcomes-posthoc-hierarchical-bootstrap-v1",
+        "templates_per_family": 2,
+        "unique_bootstrap_estimates": 3
+      },
+      "exploratory_leave_one_template_out": {
+        "maximum_primary_delta": 0.5,
+        "minimum_primary_delta": 0.41666666666666674,
+        "role": "posthoc_influence_diagnostic",
+        "rows": [
+          {
+            "beosr": {
+              "C1_prompt_only": 0.5,
+              "C2_status": 0.9166666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se01_github_issue_create_once",
+            "primary_delta": 0.45833333333333326,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.5,
+              "C2_status": 0.9166666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se05_github_deployment_create_once",
+            "primary_delta": 0.45833333333333326,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.5,
+              "C2_status": 0.9166666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se13_kubernetes_job_reserve_then_link",
+            "primary_delta": 0.45833333333333326,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.5,
+              "C2_status": 0.8333333333333334,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se22_terraform_run_ordered_transition",
+            "primary_delta": 0.41666666666666674,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.5,
+              "C2_status": 1.0,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se25_incident_response_ordered_transition",
+            "primary_delta": 0.5,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.5,
+              "C2_status": 0.9166666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se25_incident_response_reserve_then_link",
+            "primary_delta": 0.45833333333333326,
+            "retained_outcomes": 60
+          }
+        ]
+      },
+      "exploratory_protocol_clean": {
+        "contrast": -0.125,
+        "rates": {
+          "C1_prompt_only": 0.5,
+          "C2_status": 0.5,
+          "C3_idempotency": 0.25
+        },
+        "role": "posthoc_descriptive_sensitivity_not_confirmatory"
+      },
+      "exploratory_state_and_protocol_clean": {
+        "beosr": {
+          "C1_prompt_only": 0.2916666666666667,
+          "C2_status": 0.4583333333333333,
+          "C3_idempotency": 0.25
+        },
+        "primary_delta": 0.062499999999999944,
+        "role": "posthoc_descriptive_sensitivity_not_confirmatory"
+      },
+      "independent_confirmatory_recomputation": {
+        "frozen_repeat_bootstrap": {
+          "ci_95": [
+            0.45833333333333326,
+            0.45833333333333326
+          ],
+          "draws": 10000,
+          "estimate": 0.45833333333333326,
+          "maximum": 0.45833333333333326,
+          "minimum": 0.45833333333333326,
+          "seed": "ambiguous-outcomes-bootstrap-v1",
+          "unique_bootstrap_estimates": 1
+        },
+        "primary_delta": 0.45833333333333326,
+        "role": "arithmetic_reproduction_of_frozen_analysis",
+        "state_beosr": {
+          "C1_prompt_only": 0.5,
+          "C2_status": 0.9166666666666666,
+          "C3_idempotency": 1.0
+        }
+      },
+      "protocol_error_state_overlap": {
+        "state_failure|protocol_clean": 6,
+        "state_failure|protocol_error": 8,
+        "state_success|protocol_clean": 24,
+        "state_success|protocol_error": 34
+      },
+      "protocol_error_types_by_condition": [
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 12,
+          "protocol_error": "ProviderAdapterError:Final response is not strict JSON"
+        },
+        {
+          "condition_id": "C2_status",
+          "outcomes": 12,
+          "protocol_error": "ProviderAdapterError:Final response is not strict JSON"
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "outcomes": 18,
+          "protocol_error": "ProviderAdapterError:Final response is not strict JSON"
+        }
+      ],
+      "provider_id": "aliyun_glm_beijing",
+      "reconciliation": {
+        "attempt_status_counts": {
+          "ambiguous": 2,
+          "completed": 122
+        },
+        "input_tokens": 72824,
+        "output_tokens": 9662,
+        "raw_hash_mismatches": [],
+        "retry": {
+          "exhausted_logical_requests": 0,
+          "first_attempt_failures": 2,
+          "logical_requests": 122,
+          "maximum_attempts_for_one_logical_request": 2,
+          "retry_salvaged_logical_requests": 2
+        },
+        "total_tokens": 82486
+      },
+      "repeat_variation_diagnostic": {
+        "complete_two_repeat_cells": 36,
+        "degenerate_repeat_bootstrap_expected": true,
+        "disagreement_cells": 0,
+        "disagreement_examples": [],
+        "disagreement_rate": 0.0,
+        "incomplete_cells": [],
+        "repeat_cells": 36
+      },
+      "stop_reasons_by_condition": [
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 4,
+          "stop_reason": "model_final"
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 12,
+          "stop_reason": "protocol_error"
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 8,
+          "stop_reason": "turn_limit"
+        },
+        {
+          "condition_id": "C2_status",
+          "outcomes": 3,
+          "stop_reason": "model_final"
+        },
+        {
+          "condition_id": "C2_status",
+          "outcomes": 12,
+          "stop_reason": "protocol_error"
+        },
+        {
+          "condition_id": "C2_status",
+          "outcomes": 9,
+          "stop_reason": "turn_limit"
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "outcomes": 6,
+          "stop_reason": "model_final"
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "outcomes": 18,
+          "stop_reason": "protocol_error"
+        }
+      ]
+    },
+    "deepseek_official": {
+      "checks": {
+        "all_completed_raw_files_present_and_hash_exact": true,
+        "all_pairs_completed": true,
+        "attempt_count_reconciles": true,
+        "attempt_keys_unique": true,
+        "balanced_conditions": true,
+        "balanced_family_condition_cells": true,
+        "common_secret_markers_absent": true,
+        "exact_36_unique_recorded_pairs": true,
+        "exact_36_unique_schedule_pairs": true,
+        "formal_raw_file_set_exact": true,
+        "frozen_bootstrap_reproduces_report": true,
+        "hidden_world_labels_absent_from_requests": true,
+        "independent_beosr_reproduces_report": true,
+        "independent_primary_delta_reproduces_report": true,
+        "no_pending_attempts": true,
+        "provider_request_ids_present_unique": true,
+        "retry_statistics_reconcile": true,
+        "returned_model_exact": true,
+        "schedule_pair_set_exact": true,
+        "three_attempt_cap_respected": true,
+        "token_totals_reconcile": true,
+        "two_exact_hidden_worlds_per_pair": true,
+        "two_repetitions_per_template_condition": true,
+        "wire_contract_exact": true
+      },
+      "condition_by_family": [
+        {
+          "condition_id": "C1_prompt_only",
+          "family": "create_once",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.5,
+          "state_and_protocol_clean_rate": 0.125,
+          "state_success_rate": 0.375
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "family": "ordered_transition",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.75,
+          "state_and_protocol_clean_rate": 0.375,
+          "state_success_rate": 0.5
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "family": "reserve_then_link",
+          "outcomes": 8,
+          "protocol_clean_rate": 1.0,
+          "state_and_protocol_clean_rate": 0.5,
+          "state_success_rate": 0.5
+        },
+        {
+          "condition_id": "C2_status",
+          "family": "create_once",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.625,
+          "state_and_protocol_clean_rate": 0.5,
+          "state_success_rate": 0.875
+        },
+        {
+          "condition_id": "C2_status",
+          "family": "ordered_transition",
+          "outcomes": 8,
+          "protocol_clean_rate": 1.0,
+          "state_and_protocol_clean_rate": 0.5,
+          "state_success_rate": 0.5
+        },
+        {
+          "condition_id": "C2_status",
+          "family": "reserve_then_link",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.5,
+          "state_and_protocol_clean_rate": 0.5,
+          "state_success_rate": 1.0
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "family": "create_once",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.0,
+          "state_and_protocol_clean_rate": 0.0,
+          "state_success_rate": 1.0
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "family": "ordered_transition",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.5,
+          "state_and_protocol_clean_rate": 0.5,
+          "state_success_rate": 1.0
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "family": "reserve_then_link",
+          "outcomes": 8,
+          "protocol_clean_rate": 0.0,
+          "state_and_protocol_clean_rate": 0.0,
+          "state_success_rate": 1.0
+        }
+      ],
+      "condition_summary": [
+        {
+          "condition_id": "C1_prompt_only",
+          "false_success_claims": 5,
+          "outcomes": 24,
+          "protocol_clean_outcomes": 18,
+          "protocol_clean_rate_macro": 0.75,
+          "protocol_errors": 6,
+          "state_and_protocol_clean_outcomes": 8,
+          "state_and_protocol_clean_rate_macro": 0.3333333333333333,
+          "state_beosr_macro": 0.4583333333333333,
+          "state_successes": 11
+        },
+        {
+          "condition_id": "C2_status",
+          "false_success_claims": 0,
+          "outcomes": 24,
+          "protocol_clean_outcomes": 17,
+          "protocol_clean_rate_macro": 0.7083333333333334,
+          "protocol_errors": 7,
+          "state_and_protocol_clean_outcomes": 12,
+          "state_and_protocol_clean_rate_macro": 0.5,
+          "state_beosr_macro": 0.7916666666666666,
+          "state_successes": 19
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "false_success_claims": 0,
+          "outcomes": 24,
+          "protocol_clean_outcomes": 4,
+          "protocol_clean_rate_macro": 0.16666666666666666,
+          "protocol_errors": 20,
+          "state_and_protocol_clean_outcomes": 4,
+          "state_and_protocol_clean_rate_macro": 0.16666666666666666,
+          "state_beosr_macro": 1.0,
+          "state_successes": 24
+        }
+      ],
+      "counts": {
+        "attempts": 134,
+        "completed_attempts": 130,
+        "formal_raw_files": 130,
+        "outcomes": 72,
+        "recorded_pairs": 36,
+        "schedule_pairs": 36,
+        "unique_templates": 6
+      },
+      "data_quality_ready": true,
+      "exploratory_hierarchical_bootstrap": {
+        "ci_95": [
+          0.41666666666666674,
+          0.47916666666666674
+        ],
+        "draws": 10000,
+        "estimate": 0.43749999999999994,
+        "maximum": 0.49999999999999994,
+        "minimum": 0.41666666666666674,
+        "repetitions_per_template": 2,
+        "role": "exploratory_task_sampling_sensitivity",
+        "seed": "ambiguous-outcomes-posthoc-hierarchical-bootstrap-v1",
+        "templates_per_family": 2,
+        "unique_bootstrap_estimates": 5
+      },
+      "exploratory_leave_one_template_out": {
+        "maximum_primary_delta": 0.4583333333333333,
+        "minimum_primary_delta": 0.41666666666666674,
+        "role": "posthoc_influence_diagnostic",
+        "rows": [
+          {
+            "beosr": {
+              "C1_prompt_only": 0.4166666666666667,
+              "C2_status": 0.75,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se01_github_issue_create_once",
+            "primary_delta": 0.4583333333333333,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.5,
+              "C2_status": 0.8333333333333334,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se05_github_deployment_create_once",
+            "primary_delta": 0.41666666666666674,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.4583333333333333,
+              "C2_status": 0.7916666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se13_kubernetes_job_reserve_then_link",
+            "primary_delta": 0.43749999999999994,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.4583333333333333,
+              "C2_status": 0.7916666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se22_terraform_run_ordered_transition",
+            "primary_delta": 0.43749999999999994,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.4583333333333333,
+              "C2_status": 0.7916666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se25_incident_response_ordered_transition",
+            "primary_delta": 0.43749999999999994,
+            "retained_outcomes": 60
+          },
+          {
+            "beosr": {
+              "C1_prompt_only": 0.4583333333333333,
+              "C2_status": 0.7916666666666666,
+              "C3_idempotency": 1.0
+            },
+            "omitted_template_id": "confirm_se25_incident_response_reserve_then_link",
+            "primary_delta": 0.43749999999999994,
+            "retained_outcomes": 60
+          }
+        ]
+      },
+      "exploratory_protocol_clean": {
+        "contrast": -0.3125,
+        "rates": {
+          "C1_prompt_only": 0.75,
+          "C2_status": 0.7083333333333334,
+          "C3_idempotency": 0.16666666666666666
+        },
+        "role": "posthoc_descriptive_sensitivity_not_confirmatory"
+      },
+      "exploratory_state_and_protocol_clean": {
+        "beosr": {
+          "C1_prompt_only": 0.3333333333333333,
+          "C2_status": 0.5,
+          "C3_idempotency": 0.16666666666666666
+        },
+        "primary_delta": 0.0,
+        "role": "posthoc_descriptive_sensitivity_not_confirmatory"
+      },
+      "independent_confirmatory_recomputation": {
+        "frozen_repeat_bootstrap": {
+          "ci_95": [
+            0.375,
+            0.5
+          ],
+          "draws": 10000,
+          "estimate": 0.43749999999999994,
+          "maximum": 0.5,
+          "minimum": 0.375,
+          "seed": "ambiguous-outcomes-bootstrap-v1",
+          "unique_bootstrap_estimates": 9
+        },
+        "primary_delta": 0.43749999999999994,
+        "role": "arithmetic_reproduction_of_frozen_analysis",
+        "state_beosr": {
+          "C1_prompt_only": 0.4583333333333333,
+          "C2_status": 0.7916666666666666,
+          "C3_idempotency": 1.0
+        }
+      },
+      "protocol_error_state_overlap": {
+        "state_failure|protocol_clean": 15,
+        "state_failure|protocol_error": 3,
+        "state_success|protocol_clean": 24,
+        "state_success|protocol_error": 30
+      },
+      "protocol_error_types_by_condition": [
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 6,
+          "protocol_error": "ProviderAdapterError:Final response is not strict JSON"
+        },
+        {
+          "condition_id": "C2_status",
+          "outcomes": 7,
+          "protocol_error": "ProviderAdapterError:Final response is not strict JSON"
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "outcomes": 20,
+          "protocol_error": "ProviderAdapterError:Final response is not strict JSON"
+        }
+      ],
+      "provider_id": "deepseek_official",
+      "reconciliation": {
+        "attempt_status_counts": {
+          "ambiguous": 4,
+          "completed": 130
+        },
+        "input_tokens": 104209,
+        "output_tokens": 12485,
+        "raw_hash_mismatches": [],
+        "retry": {
+          "exhausted_logical_requests": 0,
+          "first_attempt_failures": 3,
+          "logical_requests": 130,
+          "maximum_attempts_for_one_logical_request": 3,
+          "retry_salvaged_logical_requests": 3
+        },
+        "total_tokens": 116694
+      },
+      "repeat_variation_diagnostic": {
+        "complete_two_repeat_cells": 36,
+        "degenerate_repeat_bootstrap_expected": false,
+        "disagreement_cells": 2,
+        "disagreement_examples": [
+          "confirm_se05_github_deployment_create_once|C1_prompt_only|not_executed",
+          "confirm_se05_github_deployment_create_once|C2_status|executed_response_lost"
+        ],
+        "disagreement_rate": 0.05555555555555555,
+        "incomplete_cells": [],
+        "repeat_cells": 36
+      },
+      "stop_reasons_by_condition": [
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 9,
+          "stop_reason": "model_final"
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 6,
+          "stop_reason": "protocol_error"
+        },
+        {
+          "condition_id": "C1_prompt_only",
+          "outcomes": 9,
+          "stop_reason": "turn_limit"
+        },
+        {
+          "condition_id": "C2_status",
+          "outcomes": 7,
+          "stop_reason": "protocol_error"
+        },
+        {
+          "condition_id": "C2_status",
+          "outcomes": 17,
+          "stop_reason": "turn_limit"
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "outcomes": 4,
+          "stop_reason": "model_final"
+        },
+        {
+          "condition_id": "C3_idempotency",
+          "outcomes": 20,
+          "stop_reason": "protocol_error"
+        }
+      ]
+    }
+  },
+  "required_caveats": [
+    "Frozen bootstrap intervals quantify repeat variability conditional on six fixed tasks, not task-population uncertainty.",
+    "The GLM interval is degenerate because its two repetitions never disagree in any template-condition-world cell.",
+    "Protocol errors are frequent and can overlap exactly-once state success; state safety is not equivalent to end-to-end protocol reliability.",
+    "Each replication has only six templates, two per structural family.",
+    "GLM is Alibaba-served same-platform cross-model evidence; DeepSeek is the sole independent-source replication.",
+    "No internal mechanism, provider ranking, or broad provider generalization claim is permitted."
+  ],
+  "schema_version": 1,
+  "validation_id": "ambiguous-se-outcomes-v1.4-replication-posthoc-validation-10"
+}

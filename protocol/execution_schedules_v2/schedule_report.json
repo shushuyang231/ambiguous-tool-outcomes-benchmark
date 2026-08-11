@@ -1,0 +1,47 @@
+{
+  "candidate_decision": "GO TO PILOT RUNNER DRY-RUN",
+  "checks": {
+    "all_rows_bind_manifest": true,
+    "formal_api_calls_zero": true,
+    "formal_episodes_exact": true,
+    "formal_pairs_exact": true,
+    "formal_provider_pairs_exact": true,
+    "pair_ids_unique": true,
+    "pilot_episodes_exact": true,
+    "pilot_pairs_exact": true,
+    "pilot_provider_pairs_exact": true,
+    "world_pairs_never_split": true
+  },
+  "formal_episodes": 3060,
+  "formal_model_api_calls": 0,
+  "formal_pairs": 1530,
+  "formal_provider_pairs": {
+    "aliyun_qwen_beijing": 1260,
+    "deepseek_official": 90,
+    "moonshot_kimi": 90,
+    "zhipu_glm": 90
+  },
+  "formal_schedule_sha256": "2ba85362a04de6339d2b6a074e4e49e822dd4945eb7edb9326d737341d4316cd",
+  "generated_at_utc": "2026-07-31T16:08:00.312474+00:00",
+  "manifest_sha256": "5d8efe5239da78665f796816bdd1aa5058d94dd1b9a0ebf572e1726a6c73e3ed",
+  "network_used": false,
+  "pilot_episodes": 360,
+  "pilot_pairs": 180,
+  "pilot_provider_pairs": {
+    "aliyun_qwen_beijing": 153,
+    "deepseek_official": 9,
+    "moonshot_kimi": 9,
+    "zhipu_glm": 9
+  },
+  "pilot_schedule_sha256": "00744b14a447446b856da5f3d3fe581ddafc3b1b05cf1cd002d3999571d5333d",
+  "probe_complete": true,
+  "protocol_id": "ambiguous-outcomes-v1.2",
+  "provider_order": [
+    "aliyun_qwen_beijing",
+    "zhipu_glm",
+    "moonshot_kimi",
+    "deepseek_official"
+  ],
+  "schedule_seed": "ambiguous-outcomes-formal-v1",
+  "schema_version": 1
+}

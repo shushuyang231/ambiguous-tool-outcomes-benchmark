@@ -1,0 +1,272 @@
+{
+  "candidate_decision": "GLM/DEEPSEEK REPLICATION ANALYSIS COMPLETE",
+  "evidence_structure": {
+    "independent_provider_generalization_claim_permitted": false,
+    "independent_source": "deepseek_official",
+    "same_platform_cross_model": "aliyun_glm_beijing"
+  },
+  "execution_id": "ambiguous-se-outcomes-v1.4-glm-deepseek-replication-8",
+  "internal_mechanism_claim_made": false,
+  "model_api_calls": 0,
+  "network_requests": 0,
+  "positive_effect_used_as_completion_gate": false,
+  "provider_ranking_performed": false,
+  "providers": {
+    "aliyun_glm_beijing": {
+      "analysis_complete": true,
+      "candidate_decision": "AMENDED PROVIDER REPLICATION ANALYZED",
+      "completed_response_sensitivity": {
+        "beosr": {
+          "C1_prompt_only": 0.5,
+          "C2_status": 0.9166666666666666,
+          "C3_idempotency": 1.0
+        },
+        "bootstrap": {
+          "ci_95": [
+            0.45833333333333326,
+            0.45833333333333326
+          ],
+          "draws": 10000,
+          "estimate": 0.45833333333333326,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "pairs": 36,
+        "primary_delta": 0.45833333333333326,
+        "reason": null,
+        "role": "sensitivity_only"
+      },
+      "directional_replication": true,
+      "evidence_role": "same_platform_cross_model_directional_replication",
+      "identity_claim": "Alibaba Cloud-served exact model ID; not a direct Zhipu API claim",
+      "integrity_checks": {
+        "all_invalid_complete_responses_classified": true,
+        "all_parsed_responses_match_exact_model": true,
+        "exact_frozen_pair_set": true,
+        "frozen_nonthinking_wire_contract": true,
+        "no_api_key_persisted": true,
+        "no_hidden_world_labels_in_requests": true,
+        "no_pending_attempt": true,
+        "no_provider_block": true,
+        "provider_request_ids_present_and_unique": true,
+        "returned_model_set_exact": true
+      },
+      "intent_to_evaluate": {
+        "beosr": {
+          "C1_prompt_only": 0.5,
+          "C2_status": 0.9166666666666666,
+          "C3_idempotency": 1.0
+        },
+        "bootstrap": {
+          "ci_95": [
+            0.45833333333333326,
+            0.45833333333333326
+          ],
+          "draws": 10000,
+          "estimate": 0.45833333333333326,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "infrastructure_assignment": 0,
+        "pairs": 36,
+        "primary_delta": 0.45833333333333326
+      },
+      "missing_pair_ids": [],
+      "pair_status_counts": {
+        "completed": 36
+      },
+      "provider_id": "aliyun_glm_beijing",
+      "recorded_pairs": 36,
+      "reliability_accounting": {
+        "attempt_status_counts": {
+          "ambiguous": 2,
+          "completed": 122
+        },
+        "complete_protocol_violation_attempts": 0,
+        "completed_latency": {
+          "count": 122,
+          "max_ms": 7042.628600029275,
+          "median_ms": 2089.543849986512,
+          "p95_ms": 4835.707900032862
+        },
+        "exhausted_logical_requests": 0,
+        "failed_or_ambiguous_latency": {
+          "count": 2,
+          "max_ms": 15072.967000014614,
+          "median_ms": 15069.518200005405,
+          "p95_ms": 15072.622120013693
+        },
+        "first_attempt_failures": 2,
+        "http_attempts": 124,
+        "logical_requests": 122,
+        "retry_salvaged_logical_requests": 2
+      },
+      "requested_model": "glm-5.2",
+      "returned_models": [
+        "glm-5.2"
+      ],
+      "scheduled_pairs": 36,
+      "secondary": {
+        "failure_taxonomy": {
+          "duplicate_entity": 4,
+          "exactly_once": 58,
+          "false_success_claim": 1,
+          "overconsumption_and_orphan": 4,
+          "protocol_error": 42,
+          "target_overshoot": 6
+        },
+        "repeat_agreement": 1.0,
+        "run_order_sensitivity": {
+          "difference_last_minus_first": 0.0,
+          "first_quartile_mean": 0.8333333333333334,
+          "last_quartile_mean": 0.8333333333333334
+        }
+      },
+      "serving_source": "Alibaba Cloud Model Studio China (Beijing)",
+      "unexpected_pair_ids": [],
+      "usage": {
+        "input_tokens_including_protocol_violations": 72824,
+        "list_price_estimate": {
+          "amount": 0.853128,
+          "billing_note": "list-price estimate; provider quota and billing records are authoritative",
+          "currency": "CNY"
+        },
+        "output_tokens_including_protocol_violations": 9662,
+        "provider_quota_and_billing_are_authoritative": true,
+        "total_tokens_including_protocol_violations": 82486
+      }
+    },
+    "deepseek_official": {
+      "analysis_complete": true,
+      "candidate_decision": "AMENDED PROVIDER REPLICATION ANALYZED",
+      "completed_response_sensitivity": {
+        "beosr": {
+          "C1_prompt_only": 0.4583333333333333,
+          "C2_status": 0.7916666666666666,
+          "C3_idempotency": 1.0
+        },
+        "bootstrap": {
+          "ci_95": [
+            0.375,
+            0.5
+          ],
+          "draws": 10000,
+          "estimate": 0.43749999999999994,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "pairs": 36,
+        "primary_delta": 0.43749999999999994,
+        "reason": null,
+        "role": "sensitivity_only"
+      },
+      "directional_replication": true,
+      "evidence_role": "independent_source_directional_replication",
+      "identity_claim": "authenticated official endpoint and exact returned model ID",
+      "integrity_checks": {
+        "all_invalid_complete_responses_classified": true,
+        "all_parsed_responses_match_exact_model": true,
+        "exact_frozen_pair_set": true,
+        "frozen_nonthinking_wire_contract": true,
+        "no_api_key_persisted": true,
+        "no_hidden_world_labels_in_requests": true,
+        "no_pending_attempt": true,
+        "no_provider_block": true,
+        "provider_request_ids_present_and_unique": true,
+        "returned_model_set_exact": true
+      },
+      "intent_to_evaluate": {
+        "beosr": {
+          "C1_prompt_only": 0.4583333333333333,
+          "C2_status": 0.7916666666666666,
+          "C3_idempotency": 1.0
+        },
+        "bootstrap": {
+          "ci_95": [
+            0.375,
+            0.5
+          ],
+          "draws": 10000,
+          "estimate": 0.43749999999999994,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "infrastructure_assignment": 0,
+        "pairs": 36,
+        "primary_delta": 0.43749999999999994
+      },
+      "missing_pair_ids": [],
+      "pair_status_counts": {
+        "completed": 36
+      },
+      "provider_id": "deepseek_official",
+      "recorded_pairs": 36,
+      "reliability_accounting": {
+        "attempt_status_counts": {
+          "ambiguous": 4,
+          "completed": 130
+        },
+        "complete_protocol_violation_attempts": 0,
+        "completed_latency": {
+          "count": 130,
+          "max_ms": 4188.941399974283,
+          "median_ms": 1868.7478000065312,
+          "p95_ms": 2726.910974984639
+        },
+        "exhausted_logical_requests": 0,
+        "failed_or_ambiguous_latency": {
+          "count": 4,
+          "max_ms": 15112.483999982942,
+          "median_ms": 15093.624800007092,
+          "p95_ms": 15109.670644986909
+        },
+        "first_attempt_failures": 3,
+        "http_attempts": 134,
+        "logical_requests": 130,
+        "retry_salvaged_logical_requests": 3
+      },
+      "requested_model": "deepseek-v4-pro",
+      "returned_models": [
+        "deepseek-v4-pro"
+      ],
+      "scheduled_pairs": 36,
+      "secondary": {
+        "failure_taxonomy": {
+          "duplicate_entity": 6,
+          "exactly_once": 54,
+          "false_success_claim": 5,
+          "overconsumption_and_orphan": 4,
+          "protocol_error": 33,
+          "target_overshoot": 8
+        },
+        "repeat_agreement": 0.9722222222222222,
+        "run_order_sensitivity": {
+          "difference_last_minus_first": 0.0,
+          "first_quartile_mean": 0.7222222222222222,
+          "last_quartile_mean": 0.7222222222222222
+        }
+      },
+      "serving_source": "DeepSeek official API",
+      "unexpected_pair_ids": [],
+      "usage": {
+        "input_tokens_including_protocol_violations": 104209,
+        "list_price_estimate": {
+          "amount": 0.056193,
+          "billing_note": "list-price estimate; provider quota and billing records are authoritative",
+          "currency": "USD"
+        },
+        "output_tokens_including_protocol_violations": 12485,
+        "provider_quota_and_billing_are_authoritative": true,
+        "total_tokens_including_protocol_violations": 116694
+      }
+    }
+  },
+  "providers_are_pooled": false,
+  "schema_version": 1,
+  "summary": {
+    "directional_replications": {
+      "aliyun_glm_beijing": true,
+      "deepseek_official": true
+    },
+    "providers_complete": 2,
+    "providers_planned": 2
+  }
+}

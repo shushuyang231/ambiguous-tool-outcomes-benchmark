@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "validation_id": "ambiguous-se-outcomes-v1.4-replication-posthoc-validation-10",
+  "analysis_role": "post_acquisition_data_quality_and_exploratory_sensitivity",
+  "frozen_at_utc": "2026-08-09T05:16:22Z",
+  "formal_inference_complete": true,
+  "additional_model_api_calls_permitted": false,
+  "network_requests_permitted": false,
+  "confirmatory_primary_is_immutable": true,
+  "confirmatory_estimand": "mean(C2_status,C3_idempotency)-C1_prompt_only using macro-balanced exactly-once state success",
+  "inputs": {
+    "replication_ledger_sha256": "7320fb107ae68d05009ab8bbdfc7afbfc4f79226b278809a71845fdcc510648a",
+    "replication_analysis_sha256": "aa9e29a1af53a4ea635bda13962fd2787a47bd93dce729c526605c943cbce051",
+    "glm_progress_sha256": "ee399a200ef23238074aca90d126107e50e0d8e3b1bf349b1d8f6872b46423e6",
+    "deepseek_progress_sha256": "62d7a6c5f56ab8c11562074b13e0f3e9bb2331d79425142b5a1c68bb7373d9d6",
+    "parent_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+    "parent_replication_commitment_sha256": "a36d9d7b4e0ba38201a9148ff6c58728f01ddf043b2fccb711f5fc7eb97531d0",
+    "smoke_gate_commitment_sha256": "9fea80411853f9fdb1aecb0ca486edccac2c847c300690620cd5bc2dc674bec4"
+  },
+  "aggregate_results_observed_before_this_freeze": {
+    "aliyun_glm_beijing_primary_delta": 0.45833333333333326,
+    "aliyun_glm_beijing_frozen_bootstrap_ci": [
+      0.45833333333333326,
+      0.45833333333333326
+    ],
+    "aliyun_glm_beijing_protocol_error_outcomes": 42,
+    "deepseek_official_primary_delta": 0.43749999999999994,
+    "deepseek_official_frozen_bootstrap_ci": [
+      0.375,
+      0.5
+    ],
+    "deepseek_official_protocol_error_outcomes": 33
+  },
+  "planned_checks": [
+    "file_and_ledger_boundary_hashes",
+    "pair_attempt_and_raw_response_completeness",
+    "pair_key_attempt_key_and_provider_request_id_uniqueness",
+    "exact_schedule_pair_set_and_balanced_cell_counts",
+    "two_hidden_worlds_per_pair",
+    "returned_model_and_wire_contract_consistency",
+    "token_and_attempt_reconciliation",
+    "independent_macro_beosr_and_primary_delta_recomputation",
+    "frozen_within_template_repeat_bootstrap_reproduction",
+    "within_template_repeat_variation_diagnostic",
+    "protocol_clean_rate_by_provider_condition_and_family",
+    "state_and_protocol_clean_rate_by_provider_condition_and_family",
+    "protocol_error_type_and_state_success_overlap",
+    "stop_reason_distribution",
+    "hierarchical_task_and_repeat_bootstrap_sensitivity",
+    "leave_one_template_out_primary_delta",
+    "cross_provider_task_schedule_identity"
+  ],
+  "protocol_clean_definition": "protocol_error is null",
+  "state_and_protocol_clean_definition": "exactly_once_success is true and protocol_error is null",
+  "hierarchical_bootstrap": {
+    "role": "exploratory_task_sampling_sensitivity",
+    "draws": 10000,
+    "seed": "ambiguous-outcomes-posthoc-hierarchical-bootstrap-v1",
+    "procedure": "within each family sample two templates with replacement; within every sampled template sample two repetitions with replacement; reuse the same sampled units across all three conditions and both hidden worlds",
+    "interval": "percentile_95"
+  },
+  "leave_one_template_out": {
+    "role": "exploratory_influence_diagnostic",
+    "report_all_templates": true
+  },
+  "all_planned_outputs_must_be_reported": true,
+  "subgroup_p_values_permitted": false,
+  "provider_ranking_permitted": false,
+  "internal_mechanism_claims_permitted": false,
+  "independent_provider_generalization_claim_permitted": false,
+  "negative_or_contradictory_sensitivity_results_must_be_retained": true
+}

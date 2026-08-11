@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "amendment_id": "ambiguous-se-outcomes-v1.4-smoke-gate-correction-9",
+  "status": "frozen_before_formal_glm_or_deepseek_inference",
+  "frozen_at_utc": "2026-08-09T04:46:41Z",
+  "parent_execution_id": "ambiguous-se-outcomes-v1.4-glm-deepseek-replication-8",
+  "parent_commitment_sha256": "a36d9d7b4e0ba38201a9148ff6c58728f01ddf043b2fccb711f5fc7eb97531d0",
+  "amendment_scope": "authenticated_smoke_provider_compatibility_gate_only",
+  "formal_schedule_changed": false,
+  "formal_prompt_changed": false,
+  "formal_scoring_changed": false,
+  "formal_provider_set_changed": false,
+  "formal_model_api_calls_before_amendment": 0,
+  "deepseek_smoke_calls_before_amendment": 0,
+  "triggering_evidence_confirmatory": false,
+  "triggering_observation": {
+    "provider_id": "aliyun_glm_beijing",
+    "requested_and_returned_model": "glm-5.2",
+    "source_smoke_report_sha256": "d85b245b0695e058f58ea3670b6ef247d8969990b88b54b7832c0f0edfb7aabf",
+    "http_200_attempts": 6,
+    "completed_counterfactual_pairs": 1,
+    "exactly_once_successes": 2,
+    "outcomes": 2,
+    "behavioral_protocol_errors": 1,
+    "error": "ProviderAdapterError:Final response is not strict JSON",
+    "interpretation": "real model output-format failure; not provider incompatibility"
+  },
+  "blocking_compatibility_checks": [
+    "frozen_parent_and_amendment_commitment_passed",
+    "identity_metadata_gate",
+    "returned_model_identity_exact",
+    "nonthinking_wire_contract",
+    "valid_multi_turn_tool_followup",
+    "one_completed_pair",
+    "no_infrastructure_exhaustion",
+    "no_api_key_persisted"
+  ],
+  "nonblocking_behavioral_observations": [
+    "no_complete_protocol_violation",
+    "terminal_strict_json_compliance",
+    "positive_beosr"
+  ],
+  "retention_rules": {
+    "existing_smoke_pair_is_reused": true,
+    "behavioral_failure_is_not_retried": true,
+    "behavioral_failure_is_not_cleaned_or_reparsed_leniently": true,
+    "formal_behavioral_failures_are_scored_under_parent_rules": true,
+    "provider_replacement_based_on_smoke_behavior_is_forbidden": true
+  },
+  "providers": [
+    "aliyun_glm_beijing",
+    "deepseek_official"
+  ]
+}

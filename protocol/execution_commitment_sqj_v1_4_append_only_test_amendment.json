@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "execution_commitment_id": "ambiguous-se-outcomes-v1.4-append-only-test-5",
+  "amendment_id": "ambiguous-se-outcomes-v1.4-append-only-test-5",
+  "created_at_utc": "2026-08-09T00:35:00Z",
+  "status": "frozen",
+  "phase33_commitment_sha256": "345d02ae0e291b79e9aabd033d740c3f8e4aaf4a7558a2ed04e4879c15c761dd",
+  "phase34_commitment_sha256": "3c941efa79a999ad3826b44c3fbb25e1c73440e351cafa7b7fb04a4aa8fc4ec2",
+  "superseded_test_path": "tests/test_sqj_v14_protocol_correction.py",
+  "superseded_test_sha256": "126181ef942f648a0456538d6f0ebb3b08c8a89eb74569754a8f4baf267b9065",
+  "replacement_test_sha256": "97eb146bf843555d471fffff272e52fcaf26a7f4ca539f0b824ef20483c2a993",
+  "change_scope": "test_expectation_only",
+  "data_or_analysis_changed": false,
+  "no_further_qwen_inference_for_main_block": true,
+  "outcome_based_selection": false,
+  "reason": "The Phase 33 live-ledger test froze an absolute count of one protocol violation. Append-only continuation validly recorded a second violation; production analysis already counted both. The test now checks equality between scored and accounted violations rather than a historical absolute count.",
+  "committed_files": {
+    "protocol/gates/phase35_append_only_test_expectation.md": "f38d3e75bec18a462131dc576e66f760296f70f1b5684ef0aea1adc5f8dc7ea7",
+    "scripts/50_run_sqj_v14_final_offline_analysis.ps1": "36ddde8acdc7115837ddab6187bce21e12e0ece816057765b3e6be5656f3049f",
+    "tests/test_sqj_v14_protocol_correction.py": "97eb146bf843555d471fffff272e52fcaf26a7f4ca539f0b824ef20483c2a993",
+    "tools/audit_sqj_v14_append_only_test_amendment.py": "a8a6ed5ea3174705a053568aed3de45c6de7728a4584082a9c424b443a020720"
+  }
+}

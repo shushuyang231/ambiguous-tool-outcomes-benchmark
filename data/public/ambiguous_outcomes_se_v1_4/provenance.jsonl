@@ -1,0 +1,27 @@
+{"context_id":"se01_github_issue","source_group":"GitHub REST API","source_url":"https://docs.github.com/en/rest/issues/issues","grounding":"Issue creation and mutation semantics"}
+{"context_id":"se02_github_pull_request","source_group":"GitHub REST API","source_url":"https://docs.github.com/en/rest/pulls","grounding":"Pull-request and review workflow semantics"}
+{"context_id":"se03_github_check_run","source_group":"GitHub REST API","source_url":"https://docs.github.com/en/rest/checks/runs","grounding":"Check-run creation and status semantics"}
+{"context_id":"se04_github_actions_job","source_group":"GitHub REST API","source_url":"https://docs.github.com/en/rest/actions/workflow-runs","grounding":"Workflow-run and rerun semantics"}
+{"context_id":"se05_github_deployment","source_group":"GitHub REST API","source_url":"https://docs.github.com/en/rest/deployments/deployments","grounding":"Deployment creation and status semantics"}
+{"context_id":"se06_github_release","source_group":"GitHub REST API","source_url":"https://docs.github.com/en/rest/releases/releases","grounding":"Release creation and publication semantics"}
+{"context_id":"se07_gitlab_issue","source_group":"GitLab REST API","source_url":"https://docs.gitlab.com/api/issues/","grounding":"Project issue workflow semantics"}
+{"context_id":"se08_gitlab_merge_request","source_group":"GitLab REST API","source_url":"https://docs.gitlab.com/api/merge_requests/","grounding":"Merge-request workflow semantics"}
+{"context_id":"se09_gitlab_pipeline","source_group":"GitLab REST API","source_url":"https://docs.gitlab.com/api/pipelines/","grounding":"Pipeline creation and status semantics"}
+{"context_id":"se10_gitlab_job","source_group":"GitLab REST API","source_url":"https://docs.gitlab.com/api/jobs/","grounding":"Job retry and execution semantics"}
+{"context_id":"se11_gitlab_environment","source_group":"GitLab REST API","source_url":"https://docs.gitlab.com/api/environments/","grounding":"Environment and deployment semantics"}
+{"context_id":"se12_gitlab_release","source_group":"GitLab REST API","source_url":"https://docs.gitlab.com/api/releases/","grounding":"Release evidence and publication semantics"}
+{"context_id":"se13_kubernetes_job","source_group":"Kubernetes API","source_url":"https://kubernetes.io/docs/concepts/workloads/controllers/job/","grounding":"Job lifecycle and worker allocation semantics"}
+{"context_id":"se14_kubernetes_deployment","source_group":"Kubernetes API","source_url":"https://kubernetes.io/docs/concepts/workloads/controllers/deployment/","grounding":"Deployment rollout semantics"}
+{"context_id":"se15_kubernetes_rollout","source_group":"Kubernetes API","source_url":"https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment","grounding":"Rollout and rollback workflow semantics"}
+{"context_id":"se16_kubernetes_namespace","source_group":"Kubernetes API","source_url":"https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/","grounding":"Namespace lifecycle and quota semantics"}
+{"context_id":"se17_kubernetes_storage","source_group":"Kubernetes API","source_url":"https://kubernetes.io/docs/concepts/storage/persistent-volumes/","grounding":"Volume claim and binding semantics"}
+{"context_id":"se18_pypi_release","source_group":"PyPI API","source_url":"https://docs.pypi.org/api/","grounding":"Python distribution publication semantics"}
+{"context_id":"se19_npm_publish","source_group":"npm Registry","source_url":"https://docs.npmjs.com/cli/commands/npm-publish","grounding":"Package publication semantics"}
+{"context_id":"se20_oci_image","source_group":"OCI Image Specification","source_url":"https://github.com/opencontainers/image-spec","grounding":"Image manifest and registry semantics"}
+{"context_id":"se21_artifact_attestation","source_group":"SLSA Specification","source_url":"https://slsa.dev/spec/","grounding":"Build provenance and attestation semantics"}
+{"context_id":"se22_terraform_run","source_group":"HCP Terraform API","source_url":"https://developer.hashicorp.com/terraform/cloud-docs/api-docs/run","grounding":"Infrastructure run semantics"}
+{"context_id":"se23_terraform_workspace","source_group":"HCP Terraform API","source_url":"https://developer.hashicorp.com/terraform/cloud-docs/api-docs/workspaces","grounding":"Workspace and configuration semantics"}
+{"context_id":"se24_observability_alert","source_group":"OpenTelemetry Specification","source_url":"https://opentelemetry.io/docs/specs/","grounding":"Telemetry and alert-state semantics"}
+{"context_id":"se25_incident_response","source_group":"Google SRE Workbook","source_url":"https://sre.google/workbook/incident-response/","grounding":"Incident lifecycle and role semantics"}
+{"context_id":"se26_database_migration","source_group":"Flyway Documentation","source_url":"https://documentation.red-gate.com/flyway","grounding":"Schema migration execution semantics"}
+{"context_id":"se27_feature_flag","source_group":"OpenFeature Specification","source_url":"https://openfeature.dev/specification/","grounding":"Feature-flag evaluation and rollout semantics"}

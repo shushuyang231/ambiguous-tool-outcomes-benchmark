@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "amendment_id": "ambiguous-se-outcomes-v1.4-qwen-final-missingness-4",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "parent_manifest_sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745",
+  "formal_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "parent_protocol_correction_commitment_sha256": "345d02ae0e291b79e9aabd033d740c3f8e4aaf4a7558a2ed04e4879c15c761dd",
+  "parent_protocol_correction_policy": "configs/qwen_formal_protocol_correction_policy_v1_4.json",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "source_run_id": "formal-ambiguous-se-outcomes-v1.4-aliyun_qwen_beijing",
+  "retry_run_id": "formal-ambiguous-se-outcomes-v1.4-aliyun_qwen_beijing-transport-retry-2",
+  "retry_run_final_boundary": {
+    "pair_max_rowid": 760,
+    "pair_count": 730,
+    "pair_canonical_sha256": "4602aae557b93ae2ac157bffa7b4ea49745c56ab0c311a0356eff492d778348b",
+    "attempt_max_rowid": 2594,
+    "attempt_count": 2496,
+    "attempt_canonical_sha256": "09c8cd90aa8532e08337a532ae1a25f87a6d17b3e4616c09507dd487cea82d07"
+  },
+  "scheduled_pairs": 756,
+  "intent_to_evaluate_pairs": 756,
+  "completed_response_pairs": 754,
+  "infrastructure_missing_pairs": 2,
+  "availability_rate": 0.9973544973544973,
+  "source_completed_pairs_carried_forward": 26,
+  "retry_run_completed_pairs": 727,
+  "historic_reclassified_protocol_violation_pairs": 1,
+  "protocol_violation_attempts": 2,
+  "retry_run_pair_status_counts": {
+    "completed": 727,
+    "infrastructure_failure": 2,
+    "provider_blocked_reclassified_protocol_violation": 1
+  },
+  "infrastructure_missing": [
+    {
+      "pair_id": "aliyun_qwen_beijing::confirm_se02_github_pull_request_reserve_then_link::C1_prompt_only::r3",
+      "condition_id": "C1_prompt_only",
+      "family": "reserve_then_link",
+      "terminal_model_turn_index": 3,
+      "terminal_logical_request_key": "205435046dce77cab967275d7303ae08d3b994ad0550907f362660f4fe08d911",
+      "terminal_request_body_sha256": "bc1ec3f58e8fd995d5642a00139c76bc4721779b93075b7b1d3be3ef8b266964",
+      "terminal_attempts": 3,
+      "terminal_completed_responses": 0
+    },
+    {
+      "pair_id": "aliyun_qwen_beijing::confirm_se23_terraform_workspace_reserve_then_link::C2_status::r2",
+      "condition_id": "C2_status",
+      "family": "reserve_then_link",
+      "terminal_model_turn_index": 4,
+      "terminal_logical_request_key": "10ae98860fb2091c813a162bc84f178d3754c26f2d5304809e683a46286cf861",
+      "terminal_request_body_sha256": "075b20982b8f705a049a5ece22698fc598299268ccd021422ad2c9e9b74407ae",
+      "terminal_attempts": 3,
+      "terminal_completed_responses": 0
+    }
+  ],
+  "primary_estimand": "intent_to_evaluate",
+  "infrastructure_failure_primary_assignment": 0,
+  "completed_response_analysis_role": "sensitivity_only",
+  "missing_bound_assignments": [0, 1],
+  "enumerate_all_missing_pair_assignments": true,
+  "missing_assignment_count": 4,
+  "primary_conditions": [
+    "C1_prompt_only",
+    "C2_status",
+    "C3_idempotency"
+  ],
+  "primary_contrast": "mean(C2_status,C3_idempotency)-C1_prompt_only",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": "ambiguous-outcomes-bootstrap-v1",
+  "practical_relevance_threshold": 0.1,
+  "no_further_qwen_inference_for_main_block": true,
+  "exhausted_requests_retried_after_boundary": false,
+  "all_failures_retained": true,
+  "outcome_based_selection": false,
+  "positive_effect_required": false
+}

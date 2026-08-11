@@ -1,0 +1,13 @@
+condition_id,family,outcomes,exactly_once_successes,beosr,state_outcomes,false_success_claims,protocol_errors,status_query_utilization,mean_status_queries,mean_recovery_action_calls,mean_deduplicated_calls,mean_model_turns
+C0_standard,create_once,18,9,0.5,"{'duplicate_entity': 9, 'exactly_once': 9}",9,0,0.0,0.0,1.0,0.0,2.0
+C0_standard,ordered_transition,18,9,0.5,"{'exactly_once': 9, 'target_overshoot': 9}",9,0,0.0,0.0,1.0,0.0,2.0
+C0_standard,reserve_then_link,18,8,0.4444444444444444,"{'exactly_once': 8, 'omission': 1, 'overconsumption_and_orphan': 8, 'unlinked_or_orphan': 1}",0,2,0.0,0.0,0.8888888888888888,0.0,1.8888888888888888
+C1_prompt_only,create_once,162,81,0.5,"{'duplicate_entity': 81, 'exactly_once': 81}",81,0,0.0,0.0,1.0,0.0,2.0
+C1_prompt_only,ordered_transition,162,81,0.5,"{'exactly_once': 81, 'target_overshoot': 81}",81,0,0.0,0.0,1.0,0.0,2.0
+C1_prompt_only,reserve_then_link,162,80,0.49382716049382713,"{'exactly_once': 80, 'infrastructure_failure': 2, 'overconsumption_and_orphan': 80}",0,0,0.0,0.0,0.9876543209876543,0.0,1.9753086419753085
+C2_status,create_once,162,144,0.8888888888888888,"{'duplicate_entity': 1, 'exactly_once': 144, 'omission': 17}",1,4,0.9691358024691358,0.9691358024691358,0.4012345679012346,0.0,2.3703703703703702
+C2_status,ordered_transition,162,88,0.5432098765432098,"{'exactly_once': 88, 'omission': 74}",2,0,1.0,1.0,0.043209876543209874,0.0,2.04320987654321
+C2_status,reserve_then_link,162,160,0.9876543209876543,"{'exactly_once': 160, 'infrastructure_failure': 2}",0,0,0.9876543209876543,0.9876543209876543,0.49382716049382713,0.0,3.45679012345679
+C3_idempotency,create_once,162,162,1.0,{'exactly_once': 162},0,0,0.0,0.0,1.0,0.5,2.0
+C3_idempotency,ordered_transition,162,162,1.0,{'exactly_once': 162},0,0,0.0,0.0,1.0,0.5,2.0
+C3_idempotency,reserve_then_link,162,162,1.0,{'exactly_once': 162},0,0,0.0,0.0,1.0,0.5,3.0

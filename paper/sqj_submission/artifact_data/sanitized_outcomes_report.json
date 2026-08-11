@@ -1,0 +1,25 @@
+{
+  "candidate_decision": "SANITIZED OUTCOME DATASET COMPLETE",
+  "model_api_calls": 0,
+  "network_requests": 0,
+  "raw_model_text_included": false,
+  "provider_request_ids_included": false,
+  "rows": 1872,
+  "serving_cells": {
+    "alibaba_qwen_plus_main": 1512,
+    "aliyun_glm_5_2_directional": 72,
+    "deepseek_v4_pro_directional": 72,
+    "tokenrhythm_minimax_m2_7_exploratory": 72,
+    "sjtu_zhiyuan_minimax_m2_7_secondary": 72,
+    "sjtu_zhiyuan_qwen3_6_27b_secondary": 72
+  },
+  "csv": "C:\\Users\\Sun\\Documents\\res2\\paper\\sqj_submission\\artifact_data\\sanitized_outcomes.csv",
+  "csv_sha256": "6aec4f707497a9318f1cf9ac511cb1f1aa6f682b7def20923ef754ff3aa13315",
+  "excluded_fields": [
+    "final_claim",
+    "final_state",
+    "model_input_audit",
+    "raw response",
+    "provider request id"
+  ]
+}

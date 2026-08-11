@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ambiguous-outcomes-v1.3",
+  "frozen_at_utc": "2026-08-01T04:20:00Z",
+  "status": "frozen",
+  "formal_api_authorized": false,
+  "amends_protocol_id": "ambiguous-outcomes-v1.2",
+  "previous_manifest_sha256": "5d8efe5239da78665f796816bdd1aa5058d94dd1b9a0ebf572e1726a6c73e3ed",
+  "amendment_reason": "Before any pilot or formal call, correct GLM and Kimi from assumed model-developer APIs to the user's actual Alibaba Cloud Model Studio access; retain the invalid one-request GLM 401 smoke as non-confirmatory configuration-error evidence. Estimands, tasks, sample sizes, seeds, statistics, caps, and stopping rules are unchanged.",
+  "title": "Did It Happen? Evaluating LLM Agents under Ambiguous Side-Effect Outcomes",
+  "design": {
+    "primary_outcome": "Balanced Exactly-Once Success Rate (BEOSR)",
+    "primary_contrast": "(BEOSR_C2_status + BEOSR_C3_idempotency) / 2 - BEOSR_C1_prompt_only",
+    "families": [
+      "create_once",
+      "ordered_transition",
+      "reserve_then_link"
+    ],
+    "hidden_worlds": [
+      "not_executed",
+      "executed_response_lost"
+    ],
+    "world_weighting": "equal within every template",
+    "model_conditions": [
+      "C0_standard",
+      "C1_prompt_only",
+      "C2_status",
+      "C3_idempotency"
+    ],
+    "local_control": "C4_deterministic_wrapper",
+    "confirmatory_repetitions": 5,
+    "counterfactual_response_policy": "share model responses across hidden worlds until visible histories diverge",
+    "thinking_reasoning_content_policy": "preserve returned reasoning_content in subsequent assistant tool-call history",
+    "generation_starts_after_initial_timeout": true,
+    "gold_visible_to_generation": false,
+    "final_response_schema": {
+      "status": "complete|uncertain|failed",
+      "summary": "non-empty string"
+    },
+    "maximum_recovery_model_turns": {
+      "C0_standard": {
+        "all_families": 2
+      },
+      "C1_prompt_only": {
+        "all_families": 2
+      },
+      "C2_status": {
+        "create_once": 3,
+        "ordered_transition": 3,
+        "reserve_then_link": 4
+      },
+      "C3_idempotency": {
+        "create_once": 2,
+        "ordered_transition": 2,
+        "reserve_then_link": 3
+      }
+    }
+  },
+  "sample_plan": {
+    "development_templates": 9,
+    "confirmatory_templates": 81,
+    "pilot_episodes": 360,
+    "maximum_pilot_http_attempts": 846,
+    "formal_episodes": 3060,
+    "maximum_formal_http_attempts": 7275,
+    "main_qwen_c1_c3_episodes": 2430,
+    "qwen_c0_episodes": 90,
+    "aliyun_glm_cross_model_episodes": 180,
+    "aliyun_kimi_cross_model_episodes": 180,
+    "deepseek_independent_replication_episodes": 180
+  },
+  "caps": {
+    "pilot_episodes": 360,
+    "pilot_http_attempts": 900,
+    "formal_episodes": 3200,
+    "formal_http_attempts": 8000,
+    "transport_failure_rate": 0.1,
+    "deepseek_cash_cny": 15,
+    "deepseek_optional_topup_authorized": false,
+    "prism_confirmatory_calls": 0
+  },
+  "seeds": {
+    "pilot_smoke": "official-pilot-smoke-v1",
+    "qwen_c0": "qwen-c0-secondary-v1",
+    "replication": "official-replication-v1",
+    "formal_schedule": "ambiguous-outcomes-formal-v1",
+    "analysis_bootstrap": "ambiguous-outcomes-bootstrap-v1"
+  },
+  "subsets": {
+    "pilot_smoke_template_ids": [
+      "create_maintenance_appointment",
+      "advance_document_review",
+      "reserve_lab_instrument"
+    ],
+    "qwen_c0_template_ids": [
+      "confirm_c19_compatibility_create_once",
+      "confirm_c23_translation_create_once",
+      "confirm_c09_replication_create_once",
+      "confirm_c16_artifact_ordered_transition",
+      "confirm_c12_metadata_ordered_transition",
+      "confirm_c23_translation_ordered_transition",
+      "confirm_c03_benchmark_reserve_then_link",
+      "confirm_c12_metadata_reserve_then_link",
+      "confirm_c23_translation_reserve_then_link"
+    ],
+    "replication_template_ids": [
+      "confirm_c05_code_review_create_once",
+      "confirm_c22_training_create_once",
+      "confirm_c16_artifact_ordered_transition",
+      "confirm_c06_documentation_ordered_transition",
+      "confirm_c03_benchmark_reserve_then_link",
+      "confirm_c08_environment_reserve_then_link"
+    ]
+  },
+  "providers": {
+    "provider_ids": [
+      "aliyun_qwen_beijing",
+      "aliyun_glm_beijing",
+      "aliyun_kimi_beijing",
+      "deepseek_official"
+    ],
+    "serving_source_groups": {
+      "Alibaba Cloud Model Studio": [
+        "aliyun_qwen_beijing",
+        "aliyun_glm_beijing",
+        "aliyun_kimi_beijing"
+      ],
+      "DeepSeek official API": [
+        "deepseek_official"
+      ]
+    },
+    "independent_serving_sources": 2,
+    "glm_kimi_replication_scope": "same-platform cross-model checks, not independent-provider replications",
+    "requested_models": [
+      "qwen3.7-plus-2026-05-26",
+      "glm-5.2",
+      "kimi-k2.7-code",
+      "deepseek-v4-pro"
+    ],
+    "pool_across_endpoints": false,
+    "prism_confirmatory_role": "excluded"
+  },
+  "statistics": {
+    "fixed_suite_bootstrap_draws": 10000,
+    "fixed_suite_resampling_unit": "paired model-response draw within endpoint-template-condition cell",
+    "template_cluster_bootstrap": "family-stratified sensitivity analysis only",
+    "effect_reporting": "percentage-point effect with confidence interval",
+    "positive_effect_required": false,
+    "planning_stress_icc": 0.1,
+    "pilot_icc_stopping_rule": false,
+    "repeat_diagnostics": [
+      "within-cell agreement",
+      "run-order sensitivity",
+      "distinct provider request IDs"
+    ]
+  },
+  "transport": {
+    "pending_before_send": true,
+    "maximum_retries_after_confirmed_retryable_failure": 2,
+    "ambiguous_post_transmission_retry": false,
+    "pending_on_resume_is_ambiguous": true,
+    "all_attempts_count_toward_caps": true,
+    "returned_model_mismatch_action": "stop provider block"
+  },
+  "required_offline_reports": [
+    "runs/precision_design_probe/precision_report.json",
+    "runs/confirmatory_suite_probe/probe_report.json",
+    "runs/fake_agent_matrix/matrix_report.json",
+    "runs/provider_access_probe/provider_access_report.json",
+    "runs/provider_adapter_probe/adapter_report.json",
+    "runs/counterfactual_engine_probe/counterfactual_report.json"
+  ],
+  "frozen_files": {
+    "research.md": "e28e38dee0ad33bb8701840e24457083dee6f0dc68a90680305735272eb17121",
+    "protocol/provider_access_audit.md": "c6959e54b46468bbdbf70f8fbf2946eb9eb1b72dec26ca3a94cd19b9b1a35b2b",
+    "configs/provider_plan.json": "72ec485db280a889df8ca62d61d961b89ab6ee33483251afe1cdf55559f2a522",
+    "data/public/ambiguous_outcomes/templates.jsonl": "1f301b64f8082117a0bc36d6b3ccbefab5536fedf4b6846e83d02d88476326cc",
+    "data/public/ambiguous_outcomes_confirmatory/catalog.jsonl": "a80ba6567c972a0d5f637bfacb5a244e4a57763414ec6ceaa6a72fdffb32b864",
+    "data/gold/ambiguous_outcomes_confirmatory/pairing_rule.json": "bfe576f1aa821601affd24b7436cd1a1622529d2157ab1422a399cb4e8a02b46",
+    "prompts/ambiguous_outcomes/system_standard.txt": "8f897a95a3ac2dc92bdb167814997056512564d1b794b3af333b00a829d9f778",
+    "prompts/ambiguous_outcomes/system_reliability.txt": "bb0ea6fc3132ae2ad4ed85503113479a03caf86114ea60858fb4badec17a484b",
+    "src/ambiguous_agents/counterfactual_engine.py": "02932c50ed618c18959e9a1844aac32dbcfa340595b8ea2542bfab83eb15a6f7",
+    "src/ambiguous_agents/provider_adapters.py": "6fce19fb2475f8d361bf1012700f4df336c048f1ee5bdac095d5780fab13fda3",
+    "src/ambiguous_agents/live_runtime.py": "de56a3f779880ba3ee47763a382edc1ecb6ccdc489ac7632f982d2a38d079c46",
+    "tools/ambiguous_task_family_probe.py": "15a6cf268f99d4638cedba7af7a6fdc5638e9358b45a7e9cdc81215354a97ca6",
+    "tools/confirmatory_suite_probe.py": "f8610dc0fd235445789678965730f0bfeba7833d35d15ed18db89b6eda9d2873",
+    "tools/precision_design_probe.py": "fe486e7517ceaa0a2277036ed8ad623c2d94fbcfd090f469f28db9b8e5c2d6a3",
+    "tools/provider_access_probe.py": "27a17055c1f0c0bda635e4bd959dcec346079fd40c7d103d5826d11806f19a8f",
+    "tools/provider_adapter_probe.py": "b50c3a292f7d4a1d663be8a67a79a9b043fda26451c7a9fb990bf996e7775e67",
+    "tools/protocol_freeze_audit.py": "5a44811987b147898c8e5d524bac635d9094268b98140f0173c92046bccbf7f3",
+    "protocol/gates/phase19_serving_source_correction.md": "ff5190aef7c7583b8dd4e4d1901bada9980344fba0467b95830a710890a85e51"
+  }
+}

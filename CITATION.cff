@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or artifact, please cite the associated paper and this software release."
+title: "Did It Happen? Counterfactual Evaluation of LLM Agent Recovery from Ambiguous Tool Outcomes"
+type: software
+authors:
+  - family-names: Sun
+    given-names: Shengyao
+    orcid: "https://orcid.org/0009-0008-9175-8226"
+    affiliation: "SJTU Paris Elite Institute of Technology, Shanghai Jiao Tong University"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark"
+abstract: >-
+  An offline-first reproducibility artifact and paired counterfactual benchmark
+  for evaluating how tool-using language-model agents recover from ambiguous
+  side-effect outcomes.
+keywords:
+  - LLM agents
+  - tool reliability
+  - ambiguous outcomes
+  - idempotency
+  - software quality
+  - counterfactual evaluation

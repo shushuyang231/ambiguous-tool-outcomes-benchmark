@@ -1,0 +1,47 @@
+{
+  "candidate_decision": "GO TO PILOT RUNNER DRY-RUN",
+  "checks": {
+    "all_rows_bind_manifest": true,
+    "formal_api_calls_zero": true,
+    "formal_episodes_exact": true,
+    "formal_pairs_exact": true,
+    "formal_provider_pairs_exact": true,
+    "pair_ids_unique": true,
+    "pilot_episodes_exact": true,
+    "pilot_pairs_exact": true,
+    "pilot_provider_pairs_exact": true,
+    "world_pairs_never_split": true
+  },
+  "formal_episodes": 3060,
+  "formal_model_api_calls": 0,
+  "formal_pairs": 1530,
+  "formal_provider_pairs": {
+    "aliyun_glm_beijing": 90,
+    "aliyun_kimi_beijing": 90,
+    "aliyun_qwen_beijing": 1260,
+    "deepseek_official": 90
+  },
+  "formal_schedule_sha256": "04fc14b99719fea0559f7f705bb7cd8263970e1e81af11942952ff0fcc9591e1",
+  "generated_at_utc": "2026-08-01T04:10:28.064602+00:00",
+  "manifest_sha256": "fc060babe1e95e8a199bd26fb32ddbe7af25f6e979d0190a8b356de8fd4feccd",
+  "network_used": false,
+  "pilot_episodes": 360,
+  "pilot_pairs": 180,
+  "pilot_provider_pairs": {
+    "aliyun_glm_beijing": 9,
+    "aliyun_kimi_beijing": 9,
+    "aliyun_qwen_beijing": 153,
+    "deepseek_official": 9
+  },
+  "pilot_schedule_sha256": "c9b395cfb1fe3e33537df33644ffc61a90a306fcdd674c6b5479a088e4587295",
+  "probe_complete": true,
+  "protocol_id": "ambiguous-outcomes-v1.3",
+  "provider_order": [
+    "aliyun_qwen_beijing",
+    "aliyun_glm_beijing",
+    "aliyun_kimi_beijing",
+    "deepseek_official"
+  ],
+  "schedule_seed": "ambiguous-outcomes-formal-v1",
+  "schema_version": 1
+}

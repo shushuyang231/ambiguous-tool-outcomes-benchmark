@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "execution_commitment_id": "ambiguous-se-outcomes-v1.4-qwen-error-analysis-6",
+  "analysis_id": "ambiguous-se-outcomes-v1.4-qwen-error-analysis-6",
+  "created_at_utc": "2026-08-08T16:26:39Z",
+  "status": "frozen",
+  "parent_final_missingness_commitment_sha256": "3c941efa79a999ad3826b44c3fbb25e1c73440e351cafa7b7fb04a4aa8fc4ec2",
+  "parent_append_only_test_commitment_sha256": "aab89955cac07d9139fc9d56fbae7f75f879dd3c136d0465e595db03785c70ed",
+  "confirmatory_report_sha256": "4eff736fde3bde68d41e8b79c71c45ff077b3531f7e7f28ed46c10b7b872f614",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "data_boundary": {
+    "pair_canonical_sha256": "4602aae557b93ae2ac157bffa7b4ea49745c56ab0c311a0356eff492d778348b",
+    "attempt_canonical_sha256": "09c8cd90aa8532e08337a532ae1a25f87a6d17b3e4616c09507dd487cea82d07"
+  },
+  "analysis_role": "exploratory_descriptive_error_analysis",
+  "intent_to_evaluate_is_primary": true,
+  "planned_tables": [
+    "condition_summary",
+    "condition_by_family",
+    "condition_by_hidden_world",
+    "primary_contrast_by_family",
+    "failure_state_by_condition_and_family",
+    "false_success_by_condition_and_family",
+    "tool_use_by_condition_and_family",
+    "repeat_stability_by_condition",
+    "run_quartile_by_condition",
+    "protocol_violation_cases",
+    "c2_failure_diagnostics",
+    "c3_success_diagnostics",
+    "c1_half_ceiling_diagnostics"
+  ],
+  "all_planned_tables_must_be_reported": true,
+  "subgroup_p_values_permitted": false,
+  "internal_mechanism_claims_permitted": false,
+  "outcome_based_table_suppression": false,
+  "subgroup_results_inspected_before_freeze": false,
+  "no_model_api_calls": true,
+  "no_network_requests": true,
+  "freeze_basis": "The complete table list, data boundary, descriptive-only role, failure-example rule, and claim restrictions were committed after the confirmatory report but before any subgroup or failure-pattern output was computed or inspected.",
+  "committed_files": {
+    "configs/qwen_error_analysis_policy_v1_4.json": "719fdf5d3cf63b18e652a5a9e18d6c9ad4f30a1380ae34e74cb6b18a4c0db139",
+    "protocol/gates/phase36_qwen_error_analysis_plan.md": "08e26b3372d95ae872a252e90f7eb33b98b7d6bc9e65c5b526b05ec5566867d1",
+    "scripts/51_analyze_sqj_v14_qwen_errors_offline.ps1": "7754f5834992d8a9067165ca17d8c768b944968138915a5deefe4bc973b824c4",
+    "tests/test_sqj_v14_qwen_error_analysis.py": "1e0d234bc9bef0ca90aad9208d4a416e1791e2604c3e52dbd08f1d8f08fd5c5f",
+    "tools/analyze_sqj_v14_qwen_errors.py": "e5509fb7bc20477c6e956da9d460636488b9a67f38d81114f73d333dab4a8621",
+    "tools/audit_sqj_v14_qwen_error_analysis.py": "e1b617894f0a0b6ee92dc46bc8d9ddefa8b64aa2a40c6192056e3ed0e349fc39"
+  }
+}

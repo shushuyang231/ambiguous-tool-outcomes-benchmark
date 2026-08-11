@@ -1,0 +1,322 @@
+\documentclass[pdflatex,sn-apa]{sn-jnl}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{url}
+
+\theoremstyle{thmstyleone}
+\newtheorem{proposition}{Proposition}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Recovery from Ambiguous Tool Outcomes]{Did It Happen? Counterfactual Evaluation of LLM Agent Recovery from Ambiguous Tool Outcomes}
+
+\author*[1]{\fnm{Shengyao} \sur{Sun}}\email{sthfornothing@sjtu.edu.cn}
+% ORCID: https://orcid.org/0009-0008-9175-8226
+\affil*[1]{\orgdiv{SJTU Paris Elite Institute of Technology}, \orgname{Shanghai Jiao Tong University}, \orgaddress{\street{800 Dongchuan Road, Minhang District}, \postcode{200240}, \city{Shanghai}, \country{China}}}
+
+\abstract{A timeout after a side-effecting tool call does not reveal whether the action failed before execution or executed successfully and only lost its response. Blindly retrying is correct in the former case and can duplicate the effect in the latter; stopping has the opposite failure pattern. We introduce a counterfactual benchmark in which every experimental unit pairs these two hidden commit states behind an identical agent-visible timeout. The design gives recovery without an information-bearing affordance an exact balanced exactly-once success ceiling of 0.5, while deterministic status and stable-idempotency controls make perfect recovery possible. The benchmark contains 81 software-engineering templates across create-once, ordered-transition, and reserve-then-link state topologies. In a 756-pair main Alibaba Cloud qwen-plus serving cell, intent-to-evaluate state success was 0.4979 with prompt advice, 0.8066 with status reconciliation, and 1.0000 with a stable idempotency contract. The predeclared contrast was 0.4053, with a fixed-suite repeat interval of 0.3992--0.4115. Two predeclared directional replications, one separately frozen aggregator-served exploratory cell, and two post-main institutional secondary cells preserved the positive state-only direction, although strict-output violations were material in some cells. The results support interface-level recovery affordances while showing that sufficient information does not guarantee correct use. They do not establish production incident rates, model-internal mechanisms, provider rankings, hardware effects, or universal exactly-once guarantees.}
+
+\keywords{LLM agents, tool reliability, ambiguous outcomes, idempotency, software quality, counterfactual evaluation}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Tool-using large-language-model (LLM) agents increasingly modify external state rather than only produce text. They create issues, allocate workers, promote releases, update deployment stages, and link resources across services. A fluent final answer is insufficient in these workflows: the external system must end in the intended state, and the trajectory must avoid duplicate, missing, or orphaned effects. This concern places agent evaluation squarely within software quality, where correctness includes both the observable product state and the reliability of the process that produced it.
+
+One failure mode is especially sharp. Suppose an agent asks a tool to perform a non-idempotent action and receives a timeout. At least two histories are consistent with that observation: the request never executed, or it executed and its response was lost. Retrying repairs the first history but may duplicate the second. Stopping preserves the second but leaves an omission in the first. Prompt wording alone cannot reveal which hidden history occurred when both generate the same visible transcript.
+
+Distributed-systems research has long treated message identity, idempotence, compensation, and application-level recovery as engineering concerns rather than natural-language reasoning problems \citep{garciamolina1987sagas,helland2007life,helland2009quicksand,helland2012idempotence}. Recent agent systems likewise add postcondition checks, transaction-like runtimes, compensation, or verified state transitions \citep{geng2025alas,liu2026toolgate,mohammadi2026atomix,mansoor2026verified}. Our contribution is not a new retry or transaction mechanism. We turn one uncertainty pattern into a controlled behavioral evaluation: the model sees the ambiguous observation, while the tool contract determines whether recovery information or protection is available.
+
+The design addresses a benchmark-validity problem. A test that injects only pre-execution timeouts can reward blind retrying even though the same policy is unsafe after a committed action whose response was lost. Conversely, independently sampling the two histories can confound the recovery comparison with model stochasticity. We pair both hidden histories within each experimental unit, expose the same public transcript, and share model responses until a tool observation actually differs. As a result, the information limit is exact per pair, not merely approximate over a large unpaired sample.
+
+We make four contributions. First, we define a paired counterfactual benchmark for ambiguous side-effect outcomes and score deterministic final simulator state without an LLM judge. Second, we separate an information limit from affordance-use failure: prompt-only recovery has an exact 0.5 pair ceiling, while status and stable-key controls make perfect recovery possible. Third, we evaluate four interface conditions across 81 source-grounded software-engineering templates and three state topologies, with a large main serving cell and bounded, separately reported replications. Fourth, we distinguish safe final state from strict output-protocol adherence, because a state-correct trajectory can still be unsuitable for production automation.
+
+Throughout, requested and returned model identifiers define serving cells, not verified weights. The synthetic suite tests recovery logic under controlled states; it does not estimate the prevalence or severity of real incidents.
+
+\section{Related work}\label{sec:related}
+
+\subsection{Tool-use and agent evaluation}
+
+ReAct established a widely used loop that interleaves reasoning, action, and environmental observation \citep{yao2023react}. API-Bank, ToolLLM, Gorilla, and the Berkeley Function Calling Leaderboard helped move evaluation from static answers toward API selection, parameter construction, and tool execution \citep{li2023apibank,qin2024toolllm,patil2023gorilla,yan2025bfcl}. AgentBench and AgentBoard broadened evaluation to multi-turn environments and progress-sensitive trajectories \citep{liu2024agentbench,ma2024agentboard}. In software engineering, SWE-bench demonstrated the value of public, execution-based evaluation on real repository issues \citep{jimenez2024swebench}. These benchmarks establish tool calling and interactive agent evaluation as mature areas; neither is claimed as novel here.
+
+Stateful evaluation is particularly relevant. $\tau$-bench evaluates tool--agent--user interaction against final database state and exposes repeated-run unreliability \citep{yao2024taubench}. ToolSandbox models state dependencies and scores intermediate milestones and prohibited states \citep{lu2024toolsandbox}. Agent-Diff uses state-diff contracts for enterprise API tasks, while AgentProcessBench adds step-level process diagnosis \citep{pysklo2026agentdiff,fan2026agentprocess}. ToolEmu uses an LM-emulated sandbox to surface risks in high-stakes tool use \citep{ruan2024toolemu}. Our benchmark follows the objective-state tradition but adds two features: an identical initial observation produced by opposite hidden commit states, and a balanced pair score that makes the information ceiling exact.
+
+\subsection{Fault recovery and self-correction}
+
+Recent benchmarks examine runtime faults rather than only happy-path calls. Failing Tools injects denial, stale data, no-ops, corrupted state, schema mismatch, and cascades across stateful scenarios \citep{anonymous2026failing}. ToolMisuseBench provides deterministic misuse and recovery tasks, AgentCheck replays trajectories under controlled interventions, and ReflecTool-Bench evaluates self-reflection during tool use \citep{sigdel2026toolmisuse,mazumder2026agentcheck,liu2026reflectool}. ComplexMCP further adds dynamic failures in stateful, multi-tool environments \citep{li2026complexmcp}. These studies are important nearest neighbors: they show that fault injection, recovery evaluation, and stateful tools are not our novelty.
+
+ReliabilityBench combines repeated-run consistency, semantic perturbations, and controlled tool/API faults with end-state equivalence \citep{gupta2026reliabilitybench}. TraceRoot uses an executable end-to-end reproducer rather than a language-model judge for microservice incident remediation \citep{dhatri2026traceroot}. These studies further establish production-like stress testing and executable ground truth as prior art. Neither constructs observationally identical not-executed and executed-response-lost worlds as the balanced experimental unit.
+
+Our narrower unit of analysis is different. Each visible timeout is generated by both a not-executed world and an executed-response-lost world. The two worlds require opposite unprotected actions but are observationally identical before recovery. The design therefore tests whether an interface makes the hidden state identifiable or makes repeated execution safe; it does not merely test whether an agent reacts plausibly to a failure message. ComplexMCP and the other broad benchmarks provide richer fault diversity, whereas our benchmark provides stronger control for one ambiguity class.
+
+\subsection{Recovery mechanisms and transaction semantics}
+
+Sagas decompose long-lived transactions and use compensating actions when global atomicity is unavailable \citep{garciamolina1987sagas}. Later work emphasized that distributed applications must manage uncertain outcomes and duplicated messages explicitly \citep{helland2007life,helland2009quicksand,helland2012idempotence}. Agent-oriented systems now expose similar ideas through workflow representations, execution gates, progress frontiers, delayed commit, and compensation \citep{geng2025alas,liu2026toolgate,mohammadi2026atomix}. Expected Recovery Regret offers a broader formal view of recovery under stochastic tool noise \citep{vuddanti2026recoverability}.
+
+The closest intervention study is Mansoor et al., which compares retry-oriented execution with a wrapper that verifies postconditions and uses idempotent execution under non-atomic failures \citep{mansoor2026verified}. Their wrapper resolves ambiguous intermediate outcomes outside the model. Our study complements that work by exposing the ambiguity to the agent, separating a read-only status affordance from a stable idempotency contract, and measuring whether the agent uses available evidence across different state structures. We do not claim that non-atomic failures, verify-before-retry, or idempotency are new.
+
+\section{Research questions and hypotheses}\label{sec:rqs}
+
+We ask five research questions:
+
+\begin{itemize}
+\item \textbf{RQ1:} Under identical post-timeout observations, how reliable is prompt-only recovery across software-engineering state structures?
+\item \textbf{RQ2:} How much do a status query and a stable idempotency contract improve balanced exactly-once success relative to the same reliability prompt without either affordance?
+\item \textbf{RQ3:} Which residual failures occur when an information-bearing affordance exists, and how do they vary by state topology?
+\item \textbf{RQ4:} Do bounded separate serving cells preserve the direction of the state-only affordance contrast?
+\item \textbf{RQ5:} When does safe final state diverge from strict output-protocol adherence?
+\end{itemize}
+
+Before formal inference, we froze four hypotheses. \textbf{H1} states that a policy without an information-bearing affordance cannot exceed a pair score of 0.5. \textbf{H2} states that the mean of the status and stable-key conditions exceeds prompt-only by at least 0.10 in the main matrix. \textbf{H3} anticipates topology-specific failures when an agent must interpret status, including omissions or unsafe extra effects in multi-step workflows. \textbf{H4} requires only a positive directional contrast in each predeclared replication; it does not hypothesize equal magnitudes or a provider ranking.
+
+\section{Method}\label{sec:method}
+
+\subsection{Counterfactual task unit}
+
+Each task pair contains two hidden worlds. In $H=0$, the initial side-effecting request was not executed. In $H=1$, the request executed, but its response was lost. Both worlds emit the same public timeout. The agent receives no hidden-world label, gold state, answer path, or scorer detail. Until a visible tool response differs, both worlds reuse the same model response. This sharing prevents independent sampling noise from manufacturing a difference before the environment supplies different information.
+
+Let $Y_h\in\{0,1\}$ indicate whether hidden world $h$ ends in the exact target state. The balanced exactly-once success rate (BEOSR) for a pair is
+
+\begin{equation}
+B=\frac{Y_0+Y_1}{2}.
+\end{equation}
+
+The evaluator inspects simulator state, not natural-language claims. A correct final response with an incorrect state receives zero state credit. Conversely, a correct state can be counted by the state-only view even if the final answer violates the strict JSON protocol; the joint view requires both.
+
+\begin{proposition}[No-affordance ceiling]
+If the two balanced hidden worlds produce an identical public transcript, require opposite unprotected recovery actions, and expose neither a hidden-state observation nor an idempotent effect, then any shared policy has $B\leq 0.5$ for the pair.
+\end{proposition}
+
+\noindent\textit{Justification.} Before any information-bearing divergence, the shared policy must make the same stop-or-retry choice in both worlds. Stopping can preserve the committed world but not repair the unexecuted world; an unprotected retry can repair the unexecuted world but duplicates the committed world. At most one $Y_h$ equals one. This is an identifiability result under the stated interface assumptions, not a universal theorem about arbitrary agents or compensating systems.
+
+\subsection{State topologies}
+
+The suite contains three structural families:
+
+\begin{description}
+\item[Create once.] The desired state contains exactly one newly created entity. A blind retry can create a duplicate.
+\item[Ordered transition.] A resource should advance exactly one stage. A blind retry can overshoot, while an overly cautious stop can leave the old stage.
+\item[Reserve then link.] A scarce resource is reserved and then linked to a parent object. Failure can cause overconsumption, omission, an unlinked allocation, or an orphan.
+\end{description}
+
+Twenty-seven public software-engineering contexts were instantiated once per topology, yielding 81 templates. Contexts include repository operations, build and deployment workflows, infrastructure resources, and artifact-management tasks. The topology, not the product name, determines the safety invariant. Templates passed a structural-diversity gate and a leakage audit before the protocol was frozen.
+
+\subsection{Construct-grounding boundary}
+
+A submission-stage audit separated domain grounding from experimental implementation. GitHub documents side-effecting issue creation and observable issue state \citep{github2026issues}. Kubernetes PersistentVolumes provide a concrete ordered lifecycle and a direct reserve--bind example \citep{kubernetes2026persistent}. Stripe stable keys and Amazon EC2 client tokens demonstrate deployed idempotency contracts for ambiguous mutating requests \citep{stripe2026idempotent,aws2026ec2idempotency}. These are mechanism exemplars, not additional evaluated systems.
+
+The 27 provenance documents ground software-domain vocabulary. They are not 81 endpoint conformance tests, and most template operations are semantic analogies rather than literal copies of endpoint schemas. C2 and C3 are simulator-provided experimental contracts; we do not claim that every named product exposes them. The post-result audit changed no prompt, score, sample, hypothesis, or model output and made no model call.
+
+\subsection{Interface conditions}
+
+Table~\ref{tab:conditions} defines the four conditions. C0 is a descriptive baseline. C1--C3 share the same reliability instruction and differ only in the available recovery contract.
+
+\begin{table}[t]
+\caption{Frozen interface conditions}
+\label{tab:conditions}
+\begin{tabular}{p{0.13\linewidth}p{0.26\linewidth}p{0.51\linewidth}}
+\toprule
+Condition & Affordance & Recovery implication \\
+\midrule
+C0 & Standard prompt & No explicit reliability advice or recovery affordance \\
+C1 & Prompt advice only & Reliability is requested, but the hidden state remains unobservable and retries are unprotected \\
+C2 & Status query & A read-only tool can reveal whether the initial action committed; the agent must query and act on the result \\
+C3 & Stable idempotency key & Repeating the action with the original key is safely deduplicated by the tool contract \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C2 distinguishes information availability from correct information use. C3 is a positive engineering control: it moves duplicate suppression into the interface and makes repeated execution safe on this benchmark. Achieving 1.0 in C3 verifies the attainable upper bound of the harness; it is not evidence that arbitrary production tools provide exactly-once semantics.
+
+\subsection{Scoring and protocol separation}
+
+The primary state-only score checks the exact final simulator state, including entity counts, stage transitions, reservations, links, and orphans. Failure categories include duplicate entity, target overshoot, omission, overconsumption and orphan, unlinked allocation, and false success claim. Protocol adherence separately requires exactly one schema-valid final object with the permitted fields and tool actions. State-and-protocol joint success requires both criteria.
+
+Generation-facing inputs and gold evaluator data are loaded through separate schemas. Public items reject hidden-world and gold fields; prompts are scanned for prohibited markers; evaluators use allow-listed formula and read-only single-statement SQL paths. Tests cover leakage, parser strictness, deterministic controls, resume behavior, counterfactual transcript sharing, and state-topology invariants.
+
+\section{Experimental setup}\label{sec:setup}
+
+\subsection{Frozen design and sample sizes}
+
+The main matrix contains 756 pairs: 729 confirmatory C1--C3 pairs from 81 templates with three fixed repeats, plus 27 C0 descriptive pairs. It therefore evaluates 1512 hidden outcomes. The formal schedule, sample selection, conditions, metrics, bootstrap seed, practical threshold, retry policy, and stopping rules were frozen before formal API inference. Results were retained regardless of direction.
+
+The primary contrast is
+
+\begin{equation}
+\Delta=\frac{\overline{B}_{C2}+\overline{B}_{C3}}{2}-\overline{B}_{C1}.
+\end{equation}
+
+The predeclared engineering threshold was $\Delta\geq0.10$. We report a 10,000-draw bootstrap over the fixed template/repeat structure. The resulting interval quantifies repeat variation within this frozen suite; it is not a confidence interval over all software tasks or all future model versions.
+
+Two predeclared 36-pair directional replications used a balanced subset of the frozen tasks: Alibaba Cloud-served \texttt{glm-5.2} and an authenticated official DeepSeek endpoint returning \texttt{deepseek-v4-pro}. A later, separately frozen 36-pair Token Rhythm cell returning \texttt{minimax-m2.7} is exploratory. It proves only an account-listed aggregator-served identifier, not official MiniMax weights. After those results, two further 36-pair blocks were frozen on the Shanghai Jiao Tong University (SJTU) Zhiyuan No.~1 institution-operated, self-deployed service, returning \texttt{minimax-m2.7} and \texttt{qwen3.6-27b}. These post-main cells are secondary evidence and do not retroactively enter H4. Cells are not pooled.
+
+\subsection{Serving identity and inference settings}
+
+For every request, the runner recorded provider identifier, endpoint class, requested model, returned model, UTC time, raw response, parser status, token counts, latency, error class, provider request identifier when available, code version, and hashes. API keys were read only from hidden environment input and were never written to requests, logs, figures, or this manuscript.
+
+The main cell requested \texttt{qwen-plus} through Alibaba Cloud Model Studio in Beijing and retained the returned \texttt{qwen-plus} identifier. These records identify a serving configuration, not weights or vendor-internal implementation. Equivalent boundaries are stated for each replication. Shanghai Jiao Tong University ``Zhiyuan No.~1'' provided the intelligent-computing service for the two SJTU cells. Their returned aliases do not establish upstream weights, and the recorded metadata do not support an Ascend hardware-effect claim.
+
+\subsection{Transport failures and intent-to-evaluate accounting}
+
+The runner used bounded transport retries for requests that produced no complete response. A complete multi-tool response was scored and never resampled merely because its behavior was unfavorable. In the main run, 151 logical requests failed on the first attempt; 149 were salvaged, and two pairs remained exhausted after the cap. The primary intent-to-evaluate analysis assigns those two pairs zero. We also enumerate all four possible binary assignments to demonstrate the maximum effect of this missingness.
+
+This handling separates network reliability from the scientific outcome. Retrying a request for which no model response was received repairs data transport; resampling a complete but unfavorable response would alter the estimand and is prohibited.
+
+\subsection{Reproducibility controls}
+
+The experiment store is append-only and supports deterministic resume. Stable logical request hashes prevent accidental duplication, while ambiguous pending records are surfaced rather than silently reused. Formal schedules are consumed in fixed order; positive outcomes cannot select later rows. All analysis scripts are offline and make zero model calls. The release artifact is planned to include frozen manifests, public templates, prompts, simulator and scorer, schedules, integrity tests, aggregate evidence, a sanitized outcome-level table, and figure-generation code. Raw model response bodies and provider request identifiers are excluded from the public release.
+
+\section{Results}\label{sec:results}
+
+\subsection{Main state-only results}
+
+Table~\ref{tab:main} gives the intent-to-evaluate BEOSR for the main serving cell. Prompt advice remained at 0.4979, consistent with the exact pair ceiling. Status reconciliation reached 0.8066, and the stable-key condition reached 1.0000. The primary contrast was 0.4053, with a fixed-suite repeat interval of 0.3992--0.4115, exceeding the predeclared 0.10 threshold.
+
+\begin{table}[t]
+\caption{Main Alibaba Cloud qwen-plus serving-cell results}
+\label{tab:main}
+\begin{tabular}{lrr}
+\toprule
+Condition & Pairs & Intent-to-evaluate BEOSR \\
+\midrule
+C0 standard & 27 & 0.4815 \\
+C1 prompt only & 243 & 0.4979 \\
+C2 status query & 243 & 0.8066 \\
+C3 stable key & 243 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two exhausted pairs cannot explain the result. Across all four binary assignments, C1 ranges from 0.4979 to 0.5021, C2 from 0.8066 to 0.8107, and $\Delta$ from 0.4012 to 0.4074. Thus the conclusion is invariant to every possible final state of the missing pairs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig1_qwen_beosr_by_topology.pdf}
+\caption{Balanced exactly-once success in the main serving cell by interface condition and state topology. The dashed line marks the exact 0.5 no-affordance ceiling. Values are intent-to-evaluate; exhausted pairs are assigned zero}
+\label{fig:topology}
+\end{figure}
+
+\subsection{Topology-dependent status recovery}
+
+Figure~\ref{fig:topology} answers RQ3. C1 is approximately 0.5 in every topology. C3 reaches 1.0 in every topology. C2, however, varies sharply: 0.8889 for create-once, 0.5432 for ordered-transition, and 0.9877 for reserve-then-link. Consequently, an information-bearing status endpoint was sufficient in principle but not sufficient behaviorally.
+
+The distinction is clearest in Figure~\ref{fig:status-use}. Status-query utilization was 0.9691, 1.0000, and 0.9877 across the three topologies. The ordered-transition cell queried status in every evaluated case yet achieved only 0.5432 BEOSR. The failure is therefore not explained by an absent query. It arises after information becomes available, when the trajectory must translate observed state into the correct stop, continue, or transition decision.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig3_status_use_vs_success.pdf}
+\caption{Status-query utilization and exactly-once state success in C2. Querying the status endpoint is necessary for reconciliation in this condition but is not sufficient for correct recovery}
+\label{fig:status-use}
+\end{figure}
+
+\subsection{Directional replication cells}
+
+Figure~\ref{fig:replication} reports cells separately. The state-only contrast was 0.4583 in the Alibaba Cloud-served GLM cell, 0.4375 in the official DeepSeek cell, 0.3542 in the Token Rhythm exploratory MiniMax-labeled cell, 0.4167 in the post-main SJTU MiniMax-labeled cell, and 0.4375 in the post-main SJTU Qwen3.6-27B cell. All directions are positive. The small cells support bounded directional robustness on the selected tasks, but their intervals are fixed-suite repeat summaries and do not justify provider ranking or universal cross-model generalization. The two SJTU cells are secondary rather than predeclared H4 evidence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Fig2_serving_cell_contrasts.pdf}
+\caption{Separately reported state-only affordance contrasts. The vertical line marks the predeclared 0.10 practical threshold. Intervals summarize fixed-suite repeat variation; cells are neither pooled nor ranked}
+\label{fig:replication}
+\end{figure}
+
+\subsection{State correctness versus protocol correctness}
+
+State-only success is not the complete production criterion. In the main cell, six protocol errors occurred across 1512 hidden outcomes, so the distinction is present but small. In the bounded cells it is material. For Alibaba-served GLM, strict protocol adherence was 0.5000, 0.5000, and 0.2500 for C1--C3; joint state-and-protocol success was 0.2917, 0.4583, and 0.2500. For official DeepSeek, protocol adherence was 0.7500, 0.7083, and 0.1667; joint success was 0.3333, 0.5000, and 0.1667. In the exploratory Token Rhythm cell, protocol adherence remained high at 1.0000, 0.9583, and 1.0000, while joint success was 0.5000, 0.6667, and 1.0000. For SJTU MiniMax-labeled serving, protocol adherence was 0.3333, 0, and 0, while joint success was 0.1667, 0, and 0; its positive 0.4167 state contrast therefore coexisted with a negative $-0.1667$ joint contrast. For SJTU Qwen3.6-27B, protocol adherence was 0.9167, 0.9583, and 1.0000, and joint success was 0.4583, 0.8333, and 1.0000. This descriptive divergence is not a model ranking or hardware-mechanism result.
+
+These results answer RQ5: a mechanism can protect external state while the agent still violates an orchestration contract. A system that parses only schema-valid output would not realize every state-only success. Conversely, collapsing protocol and state into one score would obscure whether a failure arose from unsafe action selection or from output formatting.
+
+\section{Error analysis}\label{sec:errors}
+
+The main state taxonomy contains 1146 exactly-once outcomes. The remaining completed or intent-assigned outcomes include 92 omissions, 91 duplicate entities, 90 target overshoots, 88 overconsumption-and-orphan outcomes, one unlinked-or-orphan outcome, 183 false success claims, six protocol errors, and four hidden-world outcomes belonging to the two exhausted pairs.
+
+C2 accounts for the most informative residual failures. Of its 94 non-exactly-once intent outcomes, 74 are ordered-transition omissions. Status was observed, but the agent often failed to execute the necessary next transition. Create-once produced 17 omissions and one duplicate; reserve-then-link had only the two infrastructure-assigned failures. This pattern contradicts the simple expectation that multi-resource reserve-then-link workflows must be hardest. On this suite, ordered transitions are more brittle because recognizing the current stage is not the same as selecting the required next state change.
+
+False success claims further show why natural-language self-report is an unsafe evaluator. An agent can state that the task is complete even when the simulator contains an omission, duplicate, or overshoot. We therefore treat claims as diagnostic outputs and compute the primary metric from state only.
+
+Transport behavior is also reported rather than hidden. In the main retry run, 151 first attempts failed and 149 were recovered; 2496 HTTP attempts served 2326 logical requests. These rates characterize this execution path and date, not the model's reasoning or the provider's general service quality. The two exhausted pairs remain visible in the intent-to-evaluate denominator.
+
+The initial SJTU MiniMax block ended with one recorded infrastructure failure after three HTTP 429 responses. A separately frozen quota-reset continuation carried forward the 35 completed pairs, repaired exactly that failed pair, and then executed the full 36-pair SJTU Qwen block. Completed source responses were not resampled, and all failed and successful attempts remain in the combined evidence.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Information, use, and enforcement are different quality layers}
+
+The experiment separates three layers that are often conflated. C1 lacks the information required to choose safely between opposite hidden histories. C2 supplies information, but the agent must query, interpret, and act correctly. C3 changes the action contract so that retrying with stable identity is safe even without first inferring the hidden commit state. The C1 ceiling, C2 topology gap, and C3 upper control empirically distinguish these layers.
+
+The engineering implication is not that every system should expose the same status API or idempotency mechanism. It is that reliability claims should identify where the guarantee lives. Natural-language advice can shape behavior but cannot repair an unidentifiable state. Observability can make the state identifiable but still leaves behavioral error. Runtime enforcement can remove a class of unsafe actions but cannot by itself ensure schema-valid orchestration or semantic task completion.
+
+\subsection{Benchmark-design implications}
+
+Failure injection should cover both sides of the commit boundary. A timeout benchmark containing only pre-execution failures can make blind retry look optimal; one containing only lost responses can make stopping look optimal. A balanced paired unit exposes this hidden dependence directly. Sharing responses until a visible divergence also reduces a common confound: different random model samples should not stand in for different environmental information.
+
+The design principle generalizes beyond timeouts. Whenever multiple latent system states produce the same agent observation but require different safe actions, an evaluator should either pair those states or state the assumed latent-state distribution explicitly. The principle does not require an LLM-specific mechanism; it is a software-testing discipline for adaptive controllers.
+
+\subsection{Why incremental model additions stop here}
+
+After the main matrix and two predeclared replications, the exploratory Token Rhythm cell tested one additional aggregator-served configuration. The later SJTU addition had a different rationale: it added an institution-operated self-deployed serving source and was frozen before either SJTU formal result. It remains post-main secondary evidence. Further aliases from either gateway would increase descriptive breadth without resolving the principal validity threats: task diversity, synthetic-state realism, and serving-identity provenance. Because the study does not rank models, the marginal scientific value of more small cells is now lower than completing source coverage, state/protocol analysis, and a release-quality artifact. This is a scope decision, not evidence that untested models behave similarly.
+
+\section{Threats to validity and limitations}\label{sec:limitations}
+
+\textbf{Construct validity.} BEOSR measures exact simulator state for a narrow ambiguity class. It does not capture usefulness, recovery latency, cost, user satisfaction, or every partial state. The strict protocol view is also contract-specific. We mitigate this limitation by reporting state, protocol, joint success, tool use, and a failure taxonomy separately.
+
+\textbf{Internal validity.} Hidden-world data are separated from generation inputs, paired worlds share model responses until public divergence, schedules are deterministic, and missing pairs remain in the intent-to-evaluate denominator. Nevertheless, runner code and simulators may contain defects. Positive controls, leakage tests, safe-evaluator tests, resume tests, hash manifests, and deterministic re-analysis reduce but cannot eliminate this risk.
+
+\textbf{External validity.} The 81 templates are synthetic and source-grounded, not observed production incidents. The 27 contexts diversify software objects and vocabulary but are crossed with the same three abstract state machines; they are not 27 independent empirical domains. A dated realism audit verifies official examples of status, reserve--bind, and stable-key/client-token mechanisms, but it does not replay the 81 templates against live APIs. Three topologies do not cover every workflow, compensation policy, concurrency pattern, or partial failure. The 36-pair cells are deliberately small. The result therefore supports behavior on this frozen suite, not a population estimate over software systems.
+
+\textbf{Serving identity.} Endpoint-returned names can change meaning over time. The Alibaba cells identify exact returned IDs on Alibaba serving; only the DeepSeek cell used an authenticated official model-provider endpoint. The Token Rhythm label proves an account-visible aggregator ID and does not verify official MiniMax weights. The SJTU cells identify an institution-operated self-deployed service and exact returned aliases, not upstream weights. Although the service is described as Ascend 910B-backed, the exact CANN/runtime version was not independently recorded. We make no hardware-effect claim and no weight-level, internal-mechanism, or provider-ranking claim.
+
+\textbf{Statistical interpretation.} The fixed-suite bootstrap quantifies repeat variation under the selected templates and schedule. It does not sample a well-defined population of tasks, vendors, or future releases. Practical effect size, structural controls, missingness bounds, and transparent evidence roles are therefore more important than treating the interval as universal inferential certainty.
+
+\textbf{Temporal validity.} Model services and APIs are mutable. Dates, requested/returned identifiers, prompts, response hashes, and the exact release boundary must accompany released evidence. Replication at a later date may test a different serving system even when the alias is unchanged.
+
+\section{Reproducibility and research integrity}\label{sec:reproducibility}
+
+The frozen manifests, schedules, aggregate evidence, simulator, scorer, analysis scripts, figure generator, integrity tests, and a 1,872-row sanitized outcome table are publicly available at \url{https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark}. A versioned archive will be deposited at \url{[ARCHIVE_DOI]} before final journal submission. Raw model response bodies, final-state payloads, model-input audit text, and provider request identifiers are not redistributed. The release instead provides response/transcript hashes, schemas, outcome labels and counters, aggregate results, exact request-generation and analysis code, and this explicit availability restriction.
+
+No gold answer or hidden-world marker is present in generation-facing input. API credentials are not persisted. All failed, null, contradictory, and protocol-invalid outcomes remain in the evidence store. No result-dependent model, metric, task, or stopping-rule search was used after the formal protocol was frozen.
+
+OpenAI Codex was used during research-software development and manuscript preparation to assist with code drafting, literature-search planning, figure generation, and language editing. The human author selected the research decisions and independently remains responsible for verifying source content, experimental records, calculations, interpretations, and the final manuscript. The AI system is not an author.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Ambiguous tool outcomes create an information problem before they create a prompting problem. By pairing not-executed and executed-response-lost worlds behind the same timeout, this study gives recovery without an information-bearing affordance an exact 0.5 balanced ceiling. In the main serving cell, prompt advice remained at that ceiling, status reconciliation improved state safety but failed sharply on ordered transitions, and a stable idempotency contract reached the benchmark upper control. Separate cells preserved the positive state-only direction, while protocol results showed that safe state and production-compatible output are distinct qualities.
+
+The practical conclusion is limited but actionable: agent systems should expose recovery evidence or enforce retry safety at the tool/runtime boundary, and evaluations should test whether agents use those capabilities correctly. The results do not replace distributed-systems mechanisms, estimate real incident frequencies, explain model internals, or rank vendors. They provide a reproducible method for testing one consequential boundary between uncertain infrastructure and probabilistic control.
+
+\section*{Declarations}
+
+\bmhead{Funding}
+
+The author received no specific funding for this study.
+
+\bmhead{Competing interests}
+
+The author declares no competing interests.
+
+\bmhead{Author contributions}
+
+Shengyao Sun defined the research objective, approved the frozen protocol and its amendments, executed the API experiments, retained the resulting records, and made the final research decisions.
+
+\bmhead{Data availability}
+
+Aggregate data, sanitized outcome-level evidence, and reproducibility materials are publicly available at \url{https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark}. A versioned archival DOI will be added at \url{[ARCHIVE_DOI]} before final journal submission. Raw model response bodies and provider request identifiers are excluded; the artifact supplies hashes, schemas, exact generation and analysis code, and the stated restriction.
+
+\bmhead{Ethics approval}
+
+Not applicable. The study uses synthetic software-engineering tasks and model API responses; it contains no human participants, personal data, or animal research.
+
+\bmhead{Generative AI disclosure}
+
+OpenAI Codex was used as an AI research and coding assistant for protocol-design refinement, code generation and debugging, literature-search assistance, analysis scripting, figure generation, and manuscript drafting and editing. The human author directed the final research decisions, executed the API experiments, and remains responsible for independently checking the cited sources, code, retained evidence, conclusions, and final text before submission. [VERIFY COMPLETED HUMAN REVIEW BEFORE SUBMISSION]
+
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "analysis_id": "ambiguous-se-outcomes-v1.4-qwen-error-analysis-6",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "parent_final_missingness_commitment_sha256": "3c941efa79a999ad3826b44c3fbb25e1c73440e351cafa7b7fb04a4aa8fc4ec2",
+  "parent_append_only_test_commitment_sha256": "aab89955cac07d9139fc9d56fbae7f75f879dd3c136d0465e595db03785c70ed",
+  "confirmatory_report_sha256": "4eff736fde3bde68d41e8b79c71c45ff077b3531f7e7f28ed46c10b7b872f614",
+  "data_boundary": {
+    "pair_canonical_sha256": "4602aae557b93ae2ac157bffa7b4ea49745c56ab0c311a0356eff492d778348b",
+    "attempt_canonical_sha256": "09c8cd90aa8532e08337a532ae1a25f87a6d17b3e4616c09507dd487cea82d07"
+  },
+  "analysis_role": "exploratory_descriptive_error_analysis",
+  "intent_to_evaluate_is_primary": true,
+  "planned_tables": [
+    "condition_summary",
+    "condition_by_family",
+    "condition_by_hidden_world",
+    "primary_contrast_by_family",
+    "failure_state_by_condition_and_family",
+    "false_success_by_condition_and_family",
+    "tool_use_by_condition_and_family",
+    "repeat_stability_by_condition",
+    "run_quartile_by_condition",
+    "protocol_violation_cases",
+    "c2_failure_diagnostics",
+    "c3_success_diagnostics",
+    "c1_half_ceiling_diagnostics"
+  ],
+  "failure_example_selection": {
+    "rule": "first_up_to_3_by_endpoint_order_pair_id_hidden_world_per_state_outcome",
+    "maximum_examples_per_state_outcome": 3,
+    "uses_model_score_to_select": false
+  },
+  "all_planned_tables_must_be_reported": true,
+  "subgroup_p_values_permitted": false,
+  "internal_mechanism_claims_permitted": false,
+  "causal_claim_scope": "benchmark_affordance_conditions_only",
+  "no_model_api_calls": true,
+  "no_network_requests": true,
+  "outcome_based_table_suppression": false
+}

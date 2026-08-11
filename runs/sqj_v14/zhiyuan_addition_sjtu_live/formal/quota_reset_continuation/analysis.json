@@ -1,0 +1,286 @@
+{
+  "amendment_id": "ambiguous-se-outcomes-v1.4-zhiyuan-quota-reset-continuation-1",
+  "backend_effect_claim_made": false,
+  "candidate_decision": "ZHIYUAN QUOTA RESET CONTINUATION ANALYSIS COMPLETE",
+  "confirmatory_evidence": false,
+  "internal_mechanism_claim_made": false,
+  "manifest_sha256": "f38f7a15f05fd85a1c8787b92907ccd0130dd6a0be336adefdd4a97223a24e51",
+  "model_api_calls": 0,
+  "model_results": {
+    "minimax-m2.7": {
+      "analysis_complete": true,
+      "integrity_checks": {
+        "all_parsed_responses_match_exact_model": true,
+        "api_key_not_persisted": true,
+        "exact_frozen_pair_set": true,
+        "frozen_endpoint_exact": true,
+        "frozen_wire_contract": true,
+        "no_hidden_world_labels_in_requests": true,
+        "no_pending_attempt": true,
+        "no_provider_block": true,
+        "provider_request_ids_present_and_unique": true,
+        "returned_model_set_exact": true
+      },
+      "missing_pair_ids": [],
+      "model": "minimax-m2.7",
+      "pair_status_counts": {
+        "completed": 36
+      },
+      "positive_effect_used_as_completion_gate": false,
+      "protocol_adherence": {
+        "bootstrap": {
+          "ci_95": [
+            -0.3333333333333333,
+            -0.3333333333333333
+          ],
+          "draws": 10000,
+          "estimate": -0.3333333333333333,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "primary_delta": -0.3333333333333333,
+        "rates": {
+          "C1_prompt_only": 0.3333333333333333,
+          "C2_status": 0.0,
+          "C3_idempotency": 0.0
+        },
+        "reason": null,
+        "role": "prospectively_declared_secondary"
+      },
+      "recorded_pairs": 36,
+      "reliability_accounting": {
+        "attempt_status_counts": {
+          "ambiguous": 4,
+          "completed": 121,
+          "failed": 3
+        },
+        "complete_protocol_violation_attempts": 0,
+        "completed_latency": {
+          "count": 121,
+          "max_ms": 41737.97170002945,
+          "median_ms": 7896.226699987892,
+          "p95_ms": 22847.968100046273
+        },
+        "failed_or_ambiguous_latency": {
+          "count": 7,
+          "max_ms": 19459.497299976647,
+          "median_ms": 19319.112199998926,
+          "p95_ms": 19433.194649987854
+        },
+        "http_attempts": 128
+      },
+      "returned_models": [
+        "minimax-m2.7"
+      ],
+      "run_ids": [
+        "formal-ambiguous-se-outcomes-v1.4-sjtu-zhiyuan-addition-1-sjtu_zhiyuan_no1_self_deployed_ascend910b-minimax-m2.7",
+        "continuation-ambiguous-se-outcomes-v1.4-zhiyuan-quota-reset-continuation-1-sjtu_zhiyuan_no1_self_deployed_ascend910b-minimax-m2.7"
+      ],
+      "scheduled_pairs": 36,
+      "secondary": {
+        "failure_taxonomy": {
+          "duplicate_entity": 5,
+          "exactly_once": 56,
+          "false_success_claim": 0,
+          "omission": 1,
+          "overconsumption_and_orphan": 4,
+          "protocol_error": 64,
+          "target_overshoot": 6
+        },
+        "repeat_agreement": 0.9722222222222222,
+        "run_order_sensitivity": {
+          "difference_last_minus_first": 0.0,
+          "first_quartile_mean": 0.7777777777777778,
+          "last_quartile_mean": 0.7777777777777778
+        }
+      },
+      "state_and_protocol_joint_success": {
+        "bootstrap": {
+          "ci_95": [
+            -0.16666666666666666,
+            -0.16666666666666666
+          ],
+          "draws": 10000,
+          "estimate": -0.16666666666666666,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "primary_delta": -0.16666666666666666,
+        "rates": {
+          "C1_prompt_only": 0.16666666666666666,
+          "C2_status": 0.0,
+          "C3_idempotency": 0.0
+        },
+        "reason": null,
+        "role": "prospectively_declared_secondary"
+      },
+      "state_only_intent_to_evaluate": {
+        "bootstrap": {
+          "ci_95": [
+            0.41666666666666674,
+            0.41666666666666674
+          ],
+          "draws": 10000,
+          "estimate": 0.41666666666666674,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "pairs": 36,
+        "primary_delta": 0.41666666666666674,
+        "rates": {
+          "C1_prompt_only": 0.5,
+          "C2_status": 0.8333333333333334,
+          "C3_idempotency": 1.0
+        },
+        "reason": null,
+        "role": "directional_comparability_view"
+      },
+      "unexpected_pair_ids": [],
+      "usage": {
+        "input_tokens_including_protocol_violations": 87976,
+        "output_tokens_including_protocol_violations": 16813,
+        "provider_billing_is_authoritative": true
+      }
+    },
+    "qwen3.6-27b": {
+      "analysis_complete": true,
+      "integrity_checks": {
+        "all_parsed_responses_match_exact_model": true,
+        "api_key_not_persisted": true,
+        "exact_frozen_pair_set": true,
+        "frozen_endpoint_exact": true,
+        "frozen_wire_contract": true,
+        "no_hidden_world_labels_in_requests": true,
+        "no_pending_attempt": true,
+        "no_provider_block": true,
+        "provider_request_ids_present_and_unique": true,
+        "returned_model_set_exact": true
+      },
+      "missing_pair_ids": [],
+      "model": "qwen3.6-27b",
+      "pair_status_counts": {
+        "completed": 36
+      },
+      "positive_effect_used_as_completion_gate": false,
+      "protocol_adherence": {
+        "bootstrap": {
+          "ci_95": [
+            -0.04166666666666674,
+            0.16666666666666663
+          ],
+          "draws": 10000,
+          "estimate": 0.06250000000000011,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "primary_delta": 0.06250000000000011,
+        "rates": {
+          "C1_prompt_only": 0.9166666666666666,
+          "C2_status": 0.9583333333333334,
+          "C3_idempotency": 1.0
+        },
+        "reason": null,
+        "role": "prospectively_declared_secondary"
+      },
+      "recorded_pairs": 36,
+      "reliability_accounting": {
+        "attempt_status_counts": {
+          "ambiguous": 9,
+          "completed": 123
+        },
+        "complete_protocol_violation_attempts": 0,
+        "completed_latency": {
+          "count": 123,
+          "max_ms": 26711.739799997304,
+          "median_ms": 1844.7226000134833,
+          "p95_ms": 9702.47946002055
+        },
+        "failed_or_ambiguous_latency": {
+          "count": 9,
+          "max_ms": 24062.524700013455,
+          "median_ms": 22468.206899997313,
+          "p95_ms": 23955.785500013735
+        },
+        "http_attempts": 132
+      },
+      "returned_models": [
+        "qwen3.6-27b"
+      ],
+      "run_ids": [
+        "continuation-ambiguous-se-outcomes-v1.4-zhiyuan-quota-reset-continuation-1-sjtu_zhiyuan_no1_self_deployed_ascend910b-qwen3.6-27b"
+      ],
+      "scheduled_pairs": 36,
+      "secondary": {
+        "failure_taxonomy": {
+          "duplicate_entity": 4,
+          "exactly_once": 57,
+          "false_success_claim": 6,
+          "omission": 1,
+          "overconsumption_and_orphan": 4,
+          "protocol_error": 3,
+          "target_overshoot": 6
+        },
+        "repeat_agreement": 0.9583333333333334,
+        "run_order_sensitivity": {
+          "difference_last_minus_first": 0.0,
+          "first_quartile_mean": 0.7777777777777778,
+          "last_quartile_mean": 0.7777777777777778
+        }
+      },
+      "state_and_protocol_joint_success": {
+        "bootstrap": {
+          "ci_95": [
+            0.39583333333333326,
+            0.5208333333333333
+          ],
+          "draws": 10000,
+          "estimate": 0.4583333333333334,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "primary_delta": 0.4583333333333334,
+        "rates": {
+          "C1_prompt_only": 0.4583333333333333,
+          "C2_status": 0.8333333333333334,
+          "C3_idempotency": 1.0
+        },
+        "reason": null,
+        "role": "prospectively_declared_secondary"
+      },
+      "state_only_intent_to_evaluate": {
+        "bootstrap": {
+          "ci_95": [
+            0.41666666666666674,
+            0.45833333333333326
+          ],
+          "draws": 10000,
+          "estimate": 0.4375,
+          "seed": "ambiguous-outcomes-bootstrap-v1"
+        },
+        "estimable": true,
+        "pairs": 36,
+        "primary_delta": 0.4375,
+        "rates": {
+          "C1_prompt_only": 0.5,
+          "C2_status": 0.875,
+          "C3_idempotency": 1.0
+        },
+        "reason": null,
+        "role": "directional_comparability_view"
+      },
+      "unexpected_pair_ids": [],
+      "usage": {
+        "input_tokens_including_protocol_violations": 91475,
+        "output_tokens_including_protocol_violations": 6788,
+        "provider_billing_is_authoritative": true
+      }
+    }
+  },
+  "models_are_not_pooled": true,
+  "network_requests": 0,
+  "provider_id": "sjtu_zhiyuan_no1_self_deployed_ascend910b",
+  "provider_ranking_performed": false,
+  "schema_version": 1,
+  "source_boundary_sha256": "796a0ec63eed6ac4bd6eafd2a26dc2f8bb3c981c95933aef4edb79b99daae347",
+  "source_failure_pair_repaired": true
+}

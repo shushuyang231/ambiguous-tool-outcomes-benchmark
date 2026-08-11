@@ -1,0 +1,4 @@
+Solve the task from the public instruction and schema.
+Return strict JSON with exactly one string field: {"candidate":"..."}.
+Do not include explanation, markdown, tests, labels, or file paths.
+

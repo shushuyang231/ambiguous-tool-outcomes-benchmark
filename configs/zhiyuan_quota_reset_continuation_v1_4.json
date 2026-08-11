@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_NOT_FROZEN",
+  "amendment_id": "ambiguous-se-outcomes-v1.4-zhiyuan-quota-reset-continuation-1",
+  "parent_manifest": "protocol/frozen_manifest_zhiyuan_addition_v1_4.json",
+  "parent_policy": "configs/zhiyuan_addition_proposal_v1_4.json",
+  "parent_formal_progress": "runs/sqj_v14/zhiyuan_addition_sjtu_live/formal/sjtu_zhiyuan_no1_self_deployed_ascend910b/progress.json",
+  "parent_ledger": "runs/sqj_v14/zhiyuan_addition_sjtu_live/live/live.sqlite3",
+  "provider_id": "sjtu_zhiyuan_no1_self_deployed_ascend910b",
+  "repair_model": "minimax-m2.7",
+  "qwen_model": "qwen3.6-27b",
+  "formal_models": [
+    "minimax-m2.7",
+    "qwen3.6-27b"
+  ],
+  "source_pair_rule": {
+    "required_source_status": "infrastructure_failure",
+    "required_source_error_class": "InferenceTransportExhausted",
+    "required_source_error_text_contains": "HTTP 429",
+    "exactly_one_source_failure": true,
+    "completed_source_pairs_carried_forward": 35,
+    "source_qwen_pairs_required": 0
+  },
+  "continuation_rule": {
+    "repair_exactly_one_source_pair": true,
+    "repair_is_outcome_blind": true,
+    "completed_source_pairs_are_never_resampled": true,
+    "qwen_schedule_pairs": 36,
+    "qwen_is_started_only_after_repair_success": true,
+    "maximum_attempts_per_logical_request": 3,
+    "request_rate_limit_per_minute": 10,
+    "initial_local_cooldown_seconds": 70,
+    "formal_api_authorized": false
+  },
+  "analysis": {
+    "pooling_permitted": false,
+    "provider_ranking_permitted": false,
+    "outcome_based_selection": false,
+    "internal_mechanism_claims_permitted": false,
+    "backend_effect_claim_permitted": false
+  }
+}

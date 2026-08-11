@@ -1,0 +1,38 @@
+{
+  "candidate_decision": "PASS WITH EXPLICIT SYNTHETIC-REALISM BOUNDARY",
+  "checks": {
+    "affordances_not_attributed_to_every_context": true,
+    "all_context_sources_https": true,
+    "context_ids_match": true,
+    "context_ids_unique": true,
+    "contexts_exactly_27": true,
+    "endpoint_replay_not_claimed": true,
+    "experimental_contract_boundary_explicit": true,
+    "generated_templates_exactly_81": true,
+    "mechanism_set_exact": true,
+    "mechanism_sources_official_allowlist": true,
+    "no_provider_or_hardware_inference": true,
+    "production_representativeness_not_claimed": true,
+    "schema_version_exact": true
+  },
+  "contexts": 27,
+  "generated_templates": 81,
+  "mechanism_exemplars": 5,
+  "model_api_calls": 0,
+  "network_requests": 0,
+  "source_groups": {
+    "Flyway Documentation": 1,
+    "GitHub REST API": 6,
+    "GitLab REST API": 6,
+    "Google SRE Workbook": 1,
+    "HCP Terraform API": 2,
+    "Kubernetes API": 5,
+    "OCI Image Specification": 1,
+    "OpenFeature Specification": 1,
+    "OpenTelemetry Specification": 1,
+    "PyPI API": 1,
+    "SLSA Specification": 1,
+    "npm Registry": 1
+  },
+  "state_topologies": 3
+}

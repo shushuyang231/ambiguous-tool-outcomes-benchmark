@@ -1,0 +1,5 @@
+Review the initial candidate using only the supplied visible-validator feedback.
+Correct it only if necessary.
+Return strict JSON with exactly one string field: {"candidate":"..."}.
+Do not invent or request hidden tests.
+

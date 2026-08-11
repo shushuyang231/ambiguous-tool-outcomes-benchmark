@@ -1,0 +1,74 @@
+{
+  "candidate_decision": "GO TO HUMAN FREEZE REVIEW",
+  "checks": {
+    "all_rows_bind_design": true,
+    "formal_model_api_calls_zero": true,
+    "formal_pairs_exact": true,
+    "formal_provider_pairs_exact": true,
+    "pair_ids_unique": true,
+    "pilot_pairs_exact": true,
+    "pilot_provider_pairs_exact": true,
+    "prism_never_confirmatory": true,
+    "qwen_model_exact": true,
+    "world_pairs_never_split": true
+  },
+  "design_binding_sha256": "ec0f45147ff5e4b9545be53ed3a9e28962ec77533b5722f15a4b0ecc00204569",
+  "formal_episodes": 1728,
+  "formal_model_api_calls": 0,
+  "formal_pairs": 864,
+  "formal_provider_pairs": {
+    "aliyun_qwen_beijing": 756,
+    "deepseek_official": 36,
+    "moonshot_kimi_official": 36,
+    "prism_alias_gpt_5_5": 18,
+    "prism_alias_sonnet_5": 18
+  },
+  "formal_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "generated_at_utc": "2026-08-08T05:58:48.110334+00:00",
+  "network_used": false,
+  "pilot_episodes": 198,
+  "pilot_pairs": 99,
+  "pilot_provider_pairs": {
+    "aliyun_qwen_beijing": 63,
+    "deepseek_official": 9,
+    "moonshot_kimi_official": 9,
+    "prism_alias_gpt_5_5": 9,
+    "prism_alias_sonnet_5": 9
+  },
+  "pilot_schedule_sha256": "9c2c6543c73ee7a42f3daf10eec63e1d81ca6d1fa45400c1a36a71beff6b5322",
+  "pilot_subset_ids": [
+    "dev_create_dependency_update_pr",
+    "dev_advance_pull_request_review",
+    "dev_reserve_test_environment"
+  ],
+  "probe_complete": true,
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "provider_order": [
+    "aliyun_qwen_beijing",
+    "moonshot_kimi_official",
+    "deepseek_official",
+    "prism_alias_gpt_5_5",
+    "prism_alias_sonnet_5"
+  ],
+  "qwen_c0_subset_ids": [
+    "confirm_se17_kubernetes_storage_create_once",
+    "confirm_se04_github_actions_job_create_once",
+    "confirm_se15_kubernetes_rollout_create_once",
+    "confirm_se03_github_check_run_ordered_transition",
+    "confirm_se09_gitlab_pipeline_ordered_transition",
+    "confirm_se05_github_deployment_ordered_transition",
+    "confirm_se11_gitlab_environment_reserve_then_link",
+    "confirm_se14_kubernetes_deployment_reserve_then_link",
+    "confirm_se05_github_deployment_reserve_then_link"
+  ],
+  "replication_subset_ids": [
+    "confirm_se01_github_issue_create_once",
+    "confirm_se05_github_deployment_create_once",
+    "confirm_se25_incident_response_ordered_transition",
+    "confirm_se22_terraform_run_ordered_transition",
+    "confirm_se25_incident_response_reserve_then_link",
+    "confirm_se13_kubernetes_job_reserve_then_link"
+  ],
+  "schedule_seed": "ambiguous-se-outcomes-v1.4-schedule",
+  "schema_version": 1
+}

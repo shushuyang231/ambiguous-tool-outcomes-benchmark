@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy_id": "ambiguous-se-outcomes-v1.4-tokenrhythm-model-discovery-11",
+  "status": "frozen_before_authenticated_account_inventory",
+  "frozen_at_utc": "2026-08-09T06:00:00Z",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "serving_source": "Token Rhythm (基元律动) third-party aggregation gateway",
+  "base_url": "https://tokenrhythm.studio/v1",
+  "model_list_url": "https://tokenrhythm.studio/v1/models",
+  "credential_environment": "TOKENRHYTHM_API_KEY",
+  "authenticated_directory_requests_allowed": 1,
+  "model_inference_requests_allowed": 0,
+  "raw_directory_response_persisted": false,
+  "api_key_or_hash_persisted": false,
+  "documentation_observed_before_freeze": true,
+  "documentation_snapshot": {
+    "access_date": "2026-08-09",
+    "overview": "https://tokenrhythm.studio/docs/overview",
+    "api_integration": "https://tokenrhythm.studio/docs/api-integration",
+    "model_catalog": "https://tokenrhythm.studio/models",
+    "public_catalog_count": 18
+  },
+  "evidence_role": "aggregator_served_exploratory_directional_replication",
+  "identity_policy": {
+    "requested_and_returned_ids_must_match": true,
+    "upstream_weight_identity_claim_permitted": false,
+    "official_model_provider_claim_permitted": false,
+    "independent_provider_generalization_claim_permitted": false,
+    "provider_ranking_permitted": false
+  },
+  "selection_rule": {
+    "number_of_models": 1,
+    "selection_is_outcome_blind": true,
+    "existing_model_families_excluded": [
+      "qwen",
+      "glm",
+      "deepseek"
+    ],
+    "public_status_required": "online",
+    "text_modality_required": true,
+    "authenticated_listing_required": true,
+    "tool_compatibility_smoke_required_after_selection": true,
+    "fixed_candidate_order": [
+      "minimax-m2.7",
+      "mimo-v2.5-pro",
+      "kimi-k2.6",
+      "kimi-k2.7-code",
+      "kimi-k2.5"
+    ],
+    "rule": "Choose the first authenticated-listed candidate in the fixed order. If and only if a separately frozen technical smoke proves the endpoint cannot complete the required tool protocol, advance to the next fixed candidate. Never advance because of benchmark performance."
+  },
+  "formal_experiment_status": {
+    "tokenrhythm_rows_are_part_of_original_confirmatory_analysis": false,
+    "existing_qwen_glm_deepseek_results_remain_immutable": true,
+    "formal_inference_authorized_by_this_policy": false,
+    "new_results_must_be_reported_separately": true
+  }
+}

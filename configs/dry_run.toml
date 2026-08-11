@@ -1,0 +1,39 @@
+[study]
+study_id = "offline-dry-run-v1"
+protocol_status = "draft"
+seed = 20260730
+conditions = ["c0_initial", "c1_blind", "c2_one_visible", "c3_three_visible"]
+primary_metric = "hidden_semantic_correctness"
+max_revisions = 1
+
+[provider]
+kind = "fake"
+endpoint_id = "fake-local"
+base_url = "fake://local"
+requested_model = "fake-deterministic-v1"
+
+[paths]
+public_items = "data/public/mock_items.jsonl"
+gold_items = "data/gold/mock_gold.jsonl"
+database = "runs/dry_run.sqlite3"
+raw_dir = "runs/raw"
+report = "runs/dry_run_report.json"
+prompts_dir = "prompts"
+protocol = "protocol/protocol_draft.md"
+
+[coverage]
+c0_initial = 0
+c1_blind = 0
+c2_one_visible = 1
+c3_three_visible = 3
+
+[budget]
+max_requests = 100
+max_input_tokens = 50000
+max_output_tokens = 10000
+max_cost_cny = 0.0
+
+[safety]
+allow_network = false
+allow_real_provider = false
+sql_max_virtual_machine_steps = 10000

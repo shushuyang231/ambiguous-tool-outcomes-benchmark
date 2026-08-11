@@ -1,0 +1,50 @@
+{
+  "amendment_id": "ambiguous-se-outcomes-v1.4-sjtu-zhiyuan-addition-1",
+  "attribution_text_zh": "上海交通大学“致远一号”提供智算服务",
+  "authenticated_smoke_is_confirmatory_evidence": false,
+  "base_url": "https://models.sjtu.edu.cn/api/v1",
+  "condition_counts": {
+    "C1_prompt_only": 24,
+    "C2_status": 24,
+    "C3_idempotency": 24
+  },
+  "conditions": [
+    "C1_prompt_only",
+    "C2_status",
+    "C3_idempotency"
+  ],
+  "credential_environment": "SJTU_ZHIYUAN_API_KEY",
+  "deployment_type": "institution_operated_self_deployed_inference_service",
+  "derived_schedule_sha256": "9b5e6f327569e9f9d21d92139e5275fdb61f97e7b87523b28e39d7300f7f454a",
+  "family_counts": {
+    "create_once": 24,
+    "ordered_transition": 24,
+    "reserve_then_link": 24
+  },
+  "formal_api_authorized": false,
+  "formal_models": [
+    "minimax-m2.7",
+    "qwen3.6-27b"
+  ],
+  "formal_pairs": 72,
+  "formal_pairs_per_model": 36,
+  "formal_schedule": "protocol/execution_schedules_sqj_v1_4_zhiyuan/formal_schedule.jsonl",
+  "formal_schedule_sha256": "624eb1b06cd747ab65690344c19b0d80ec4eed2bfc5779135091ebf0d70f5597",
+  "freeze_boundary": "No credential was read and no smoke or formal inference was sent. A later smoke gate must pass before any formal request.",
+  "frozen_at_utc": "2026-08-10T04:30:53.841735+00:00",
+  "hardware_backend": "Huawei Ascend 910B NPU",
+  "model_api_calls_at_freeze": 0,
+  "network_requests_at_freeze": 0,
+  "parent_manifest": "protocol/frozen_manifest_sqj_v1_4.json",
+  "parent_manifest_sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745",
+  "parent_schedule": "protocol/execution_schedules_sqj_v1_4/formal_schedule.jsonl",
+  "parent_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "proposal_policy": "configs/zhiyuan_addition_proposal_v1_4.json",
+  "proposal_policy_sha256": "99e55cc65ee0d5ae1978c2c0f86d14a666e10955e2f51aeafaf77f40812ef6c1",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "provider_id": "sjtu_zhiyuan_no1_self_deployed_ascend910b",
+  "schema_version": 1,
+  "serving_source": "Shanghai Jiao Tong University self-deployed Zhiyuan No. 1 Ascend-backed inference service",
+  "software_backend": "Ascend CANN (exact version must be recorded during smoke)",
+  "status": "FROZEN_BEFORE_ZHIYUAN_SMOKE"
+}

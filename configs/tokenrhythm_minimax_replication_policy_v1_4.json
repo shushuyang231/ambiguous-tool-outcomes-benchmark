@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "execution_id": "ambiguous-se-outcomes-v1.4-tokenrhythm-minimax-exploratory-12",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "status": "frozen_before_tokenrhythm_model_inference",
+  "evidence_role": "aggregator_served_exploratory_directional_replication",
+  "serving_source": "Token Rhythm (基元律动) third-party aggregation gateway",
+  "provider_id": "tokenrhythm_minimax_m27",
+  "requested_model": "minimax-m2.7",
+  "base_url": "https://tokenrhythm.studio/v1",
+  "credential_environment": "TOKENRHYTHM_API_KEY",
+  "identity_gate": "retained_authenticated_gateway_directory_plus_exact_returned_model_on_every_response",
+  "identity_limit": "The retained directory and returned ID prove only an account-visible aggregator-served ID, not official MiniMax weights or an official MiniMax endpoint.",
+  "discovery_policy_sha256": "353d51cc26a8dd3c0167009616d7d93264956c33b562e0dc8389771f6503bd6c",
+  "discovery_commitment_sha256": "85d636001a1011d166af60e10590a3469f14552ec65438f4fde454e3bcbe0448",
+  "authenticated_inventory_sha256": "f680a41e4b7aeed8fb2004fb40f79665d66752c7cf07aa9a61df6c9e0cb747ce",
+  "parent_manifest_sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745",
+  "parent_formal_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "schedule_source_provider": "deepseek_official",
+  "derived_schedule_sha256": "7bfa3583159b93294d6b2a9d73aa3f69b92b07667402593f67c4b80f57aad9a6",
+  "formal_pairs": 36,
+  "request_contract": {
+    "api_style": "OpenAI-compatible chat completions",
+    "path": "/chat/completions",
+    "stream": false,
+    "tool_choice": "auto",
+    "max_tokens": 1024,
+    "thinking_or_search_flags": "omitted",
+    "maximum_attempts_per_logical_request": 3,
+    "retry_backoff_seconds": [1.0, 4.0]
+  },
+  "smoke": {
+    "template_id": "dev_reserve_test_environment",
+    "condition_id": "C2_status",
+    "repetition": 1,
+    "maximum_http_attempts": 18,
+    "confirmatory_evidence": false,
+    "positive_beosr_required": false,
+    "strict_final_json_is_behavioral_and_nonblocking": true,
+    "blocking_checks": [
+      "retained_inventory_exact_and_selected_model_present",
+      "returned_model_identity_exact",
+      "wire_contract_exact",
+      "valid_multi_turn_tool_followup",
+      "one_completed_pair",
+      "no_infrastructure_exhaustion",
+      "no_api_key_persisted"
+    ]
+  },
+  "formal": {
+    "maximum_batch_pairs": 36,
+    "maximum_formal_http_attempts": 220,
+    "hard_total_token_cap": 500000,
+    "maximum_consecutive_exhausted_pairs": 3,
+    "complete_model_responses_are_never_retried": true,
+    "complete_protocol_violations_are_retried": false,
+    "complete_protocol_violation_rule": "fail_closed_execute_zero_tools_and_score",
+    "infrastructure_failure_primary_assignment": 0,
+    "outcome_based_selection": false,
+    "provider_substitution_after_behavior": false
+  },
+  "budget": {
+    "documentation_checked_date": "2026-08-09",
+    "list_price_cny_per_million_input": 2.1,
+    "list_price_cny_per_million_output": 8.4,
+    "current_user_reported_balance_cny": 60,
+    "user_authorized_absolute_ceiling_cny": 200,
+    "design_expected_to_require_ceiling_increase": false,
+    "provider_billing_is_authoritative": true,
+    "pricing_source": "https://tokenrhythm.studio/models"
+  },
+  "analysis": {
+    "primary_conditions": [
+      "C1_prompt_only",
+      "C2_status",
+      "C3_idempotency"
+    ],
+    "primary_contrast": "mean(C2_status,C3_idempotency)-C1_prompt_only",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": "ambiguous-outcomes-bootstrap-v1",
+    "state_only_beosr_is_directional_comparability_view": true,
+    "protocol_adherence_rate_is_prospectively_declared": true,
+    "state_and_protocol_joint_success_is_prospectively_declared": true,
+    "protocol_clean_conditional_state_view_is_diagnostic_only": true,
+    "existing_provider_results_are_reanalyzed_or_pooled": false,
+    "provider_ranking_permitted": false,
+    "official_upstream_identity_claim_permitted": false,
+    "independent_provider_generalization_claim_permitted": false,
+    "internal_mechanism_claim_permitted": false,
+    "positive_effect_is_completion_gate": false
+  },
+  "authorization": {
+    "user_authorized_model_inference": true,
+    "authorization_date": "2026-08-09",
+    "authenticated_smoke_required_before_formal": true,
+    "one_fixed_36_pair_block_only": true
+  },
+  "official_documentation": [
+    "https://tokenrhythm.studio/docs/api-integration",
+    "https://tokenrhythm.studio/models"
+  ]
+}

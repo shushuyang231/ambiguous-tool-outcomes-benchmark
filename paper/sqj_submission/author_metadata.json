@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "orcid": "0009-0008-9175-8226",
+  "orcid_url": "https://orcid.org/0009-0008-9175-8226",
+  "orcid_checksum_valid": true,
+  "given_name": "Shengyao",
+  "family_name": "Sun",
+  "email": "sthfornothing@sjtu.edu.cn",
+  "department": "SJTU Paris Elite Institute of Technology",
+  "institution": "Shanghai Jiao Tong University",
+  "street": "800 Dongchuan Road, Minhang District",
+  "postal_code": "200240",
+  "city": "Shanghai",
+  "country": "China",
+  "funding_statement_confirmed": true,
+  "funding_statement": "The author received no specific funding for this study.",
+  "competing_interests_statement_confirmed": true,
+  "competing_interests_statement": "The author declares no competing interests.",
+  "author_contribution_statement_confirmed": true,
+  "author_contribution_statement": "Shengyao Sun defined the research objective, approved the frozen protocol and its amendments, executed the API experiments, retained the resulting records, and made the final research decisions.",
+  "release_identity": {
+    "github_username": "shushuyang231",
+    "github_profile_url": "https://github.com/shushuyang231",
+    "github_public_profile_verified": true,
+    "github_public_profile_verified_on": "2026-08-11",
+    "planned_repository_name": "ambiguous-tool-outcomes-benchmark",
+    "planned_repository_url": "https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark",
+    "repository_status": "public",
+    "zenodo_account_available": false,
+    "archive_doi_status": "not_available"
+  },
+  "provenance": {
+    "name_and_education": "ORCID public API record retrieved 2026-08-11",
+    "email_funding_competing_interests": "explicitly supplied or confirmed by the author on 2026-08-11",
+    "institution_spelling_and_postal_address": "official SJTU/SPEIT contact page retrieved 2026-08-11",
+    "github_and_zenodo_status": "explicitly supplied by the author on 2026-08-11; the public GitHub profile returned HTTP 200 and the public reproducibility repository was created on the same date"
+  },
+  "note": "The factual sole-author contribution statement was confirmed by the author on 2026-08-11. Completed independent review of the final compiled manuscript remains required before submission."
+}

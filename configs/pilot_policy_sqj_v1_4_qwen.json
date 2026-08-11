@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "parent_manifest_sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745",
+  "pilot_schedule_sha256": "9c2c6543c73ee7a42f3daf10eec63e1d81ca6d1fa45400c1a36a71beff6b5322",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "scheduled_pairs": 63,
+  "scheduled_episodes": 126,
+  "default_chunk_pairs": 9,
+  "maximum_chunk_pairs": 9,
+  "pilot_http_attempt_cap": 220,
+  "pilot_aggregate_qwen_token_cap_including_smoke": 600000,
+  "transport_failure_rate_stop": 0.10,
+  "provider_block_window_days": 7,
+  "positive_effect_required": false,
+  "pilot_is_confirmatory_evidence": false,
+  "formal_authorized": false,
+  "required_billing_attestation": "runs/sqj_v14/billing/qwen_smoke_resource_pack_confirmation.json"
+}

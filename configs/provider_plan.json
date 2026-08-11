@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-07-31",
+  "formal_api_authorized": false,
+  "token_assumptions_per_request": {
+    "input_tokens": 1200,
+    "nonthinking_output_tokens": 200,
+    "kimi_thinking_output_tokens": 1000
+  },
+  "providers": [
+    {
+      "provider_id": "aliyun_qwen_beijing",
+      "role": "main",
+      "serving_source": "Alibaba Cloud Model Studio",
+      "source_type": "model_developer_cloud",
+      "model_developer": "Alibaba Cloud Qwen",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "requested_model": "qwen3.7-plus-2026-05-26",
+      "mode": {"parameter": "enable_thinking", "value": false},
+      "max_output_tokens": 512,
+      "formal_episodes": 2520,
+      "maximum_requests": 5985,
+      "pricing": {"currency": "CNY", "input_per_million": 2.0, "output_per_million": 8.0},
+      "cash_policy": "use existing plan or promotional quota; stop before any unapproved top-up",
+      "documentation": [
+        "https://help.aliyun.com/zh/model-studio/qwen3-7-plus",
+        "https://help.aliyun.com/zh/model-studio/qwen-function-calling",
+        "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "https://help.aliyun.com/zh/model-studio/deep-thinking"
+      ]
+    },
+    {
+      "provider_id": "aliyun_glm_beijing",
+      "role": "platform_cross_model",
+      "serving_source": "Alibaba Cloud Model Studio",
+      "source_type": "documented_third_party_model_on_alibaba_cloud",
+      "model_developer": "Zhipu AI",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "requested_model": "glm-5.2",
+      "mode": {"parameter": "reasoning_effort", "value": "none"},
+      "max_output_tokens": 512,
+      "formal_episodes": 180,
+      "maximum_requests": 430,
+      "pricing": {"currency": "CNY", "input_per_million": 8.0, "output_per_million": 28.0},
+      "cash_policy": "promotional balance only; stop before paid top-up",
+      "documentation": [
+        "https://help.aliyun.com/en/model-studio/glm",
+        "https://help.aliyun.com/en/model-studio/model-pricing",
+        "https://help.aliyun.com/zh/model-studio/what-is-model-studio"
+      ]
+    },
+    {
+      "provider_id": "aliyun_kimi_beijing",
+      "role": "platform_cross_model",
+      "serving_source": "Alibaba Cloud Model Studio",
+      "source_type": "documented_third_party_model_on_alibaba_cloud",
+      "model_developer": "Moonshot AI",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "requested_model": "kimi-k2.7-code",
+      "mode": {"parameter": "thinking", "value": "required_enabled"},
+      "max_output_tokens": 1024,
+      "formal_episodes": 180,
+      "maximum_requests": 430,
+      "pricing": {"currency": "CNY", "input_per_million": 6.5, "output_per_million": 27.0},
+      "cash_policy": "promotional balance only; stop before paid top-up",
+      "documentation": [
+        "https://help.aliyun.com/zh/model-studio/kimi-api",
+        "https://help.aliyun.com/zh/model-studio/kimi-k2-7-code",
+        "https://help.aliyun.com/en/model-studio/model-pricing"
+      ]
+    },
+    {
+      "provider_id": "deepseek_official",
+      "role": "independent_replication",
+      "serving_source": "DeepSeek official API",
+      "source_type": "model_developer_official_api",
+      "model_developer": "DeepSeek",
+      "base_url": "https://api.deepseek.com",
+      "requested_model": "deepseek-v4-pro",
+      "mode": {"parameter": "thinking.type", "value": "disabled"},
+      "max_output_tokens": 512,
+      "formal_episodes": 180,
+      "maximum_requests": 430,
+      "pricing": {"currency": "USD", "input_per_million": 0.435, "output_per_million": 0.87},
+      "cash_policy": "use current balance up to CNY 15; no automatic use of the optional CNY 30 top-up",
+      "documentation": [
+        "https://api-docs.deepseek.com/quick_start/pricing",
+        "https://api-docs.deepseek.com/guides/tool_calls",
+        "https://api-docs.deepseek.com/guides/thinking_mode"
+      ]
+    }
+  ],
+  "subset_rules": {
+    "pilot_smoke_templates_per_family": 1,
+    "pilot_smoke_seed": "official-pilot-smoke-v1",
+    "qwen_c0_templates_per_family": 3,
+    "qwen_c0_seed": "qwen-c0-secondary-v1",
+    "replication_templates_per_family": 2,
+    "replication_seed": "official-replication-v1",
+    "formal_schedule_seed": "ambiguous-outcomes-formal-v1"
+  },
+  "excluded_from_confirmatory": [
+    {
+      "provider_id": "prism_gateway",
+      "reason": "third-party alias identity is not independently verifiable and does not improve the primary causal contrast"
+    }
+  ]
+}

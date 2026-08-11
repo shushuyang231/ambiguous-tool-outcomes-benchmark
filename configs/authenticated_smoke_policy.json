@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ambiguous-outcomes-v1.3",
+  "run_kind": "smoke",
+  "template_id": "reserve_lab_instrument",
+  "condition_id": "C2_status",
+  "repetition": 1,
+  "maximum_http_attempts_per_provider": 18,
+  "maximum_attempts_per_logical_request": 3,
+  "providers": [
+    "aliyun_qwen_beijing",
+    "aliyun_glm_beijing",
+    "aliyun_kimi_beijing",
+    "deepseek_official"
+  ],
+  "evidence_role": "wire-format, authentication, identity, accounting, and multi-turn tool capability only; never confirmatory evidence",
+  "success_does_not_require_positive_beosr": true
+}

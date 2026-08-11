@@ -1,0 +1,71 @@
+{
+  "candidate_decision": "READY TO SHARE WITH EXPLORATORY-PROVENANCE CAVEAT",
+  "checks": {
+    "all_completed_raw_hashes_match": true,
+    "all_request_body_hashes_match": true,
+    "analysis_labels_exploratory": true,
+    "balanced_conditions": true,
+    "balanced_families": true,
+    "exact_36_pair_schedule": true,
+    "exact_72_world_outcomes": true,
+    "exact_returned_model": true,
+    "frozen_commitment_still_passes": true,
+    "joint_rates_recompute": true,
+    "no_hidden_labels_in_request_bodies": true,
+    "no_infrastructure_or_provider_pair_failure": true,
+    "one_retained_protocol_error": true,
+    "protocol_rates_recompute": true,
+    "retry_accounting_reconciles": true,
+    "source_reports_present": true,
+    "state_rates_recompute": true,
+    "unique_provider_request_ids": true
+  },
+  "execution_id": "ambiguous-se-outcomes-v1.4-tokenrhythm-minimax-exploratory-12",
+  "generated_at_utc": "2026-08-09T10:02:35.596902+00:00",
+  "recomputed": {
+    "attempt_status_counts": {
+      "ambiguous": 2,
+      "completed": 122
+    },
+    "exactly_once_success_count": 53,
+    "first_attempt_failures": 2,
+    "http_attempts": 124,
+    "joint_success_delta": 0.33333333333333326,
+    "joint_success_rates": {
+      "C1_prompt_only": 0.5,
+      "C2_status": 0.6666666666666666,
+      "C3_idempotency": 1.0
+    },
+    "logical_requests": 122,
+    "outcomes": 72,
+    "pairs": 36,
+    "protocol_adherence_delta": -0.02083333333333326,
+    "protocol_adherence_rates": {
+      "C1_prompt_only": 1.0,
+      "C2_status": 0.9583333333333334,
+      "C3_idempotency": 1.0
+    },
+    "protocol_error_count": 1,
+    "retry_salvaged_logical_requests": 2,
+    "state_only_delta": 0.35416666666666674,
+    "state_only_rates": {
+      "C1_prompt_only": 0.5,
+      "C2_status": 0.7083333333333334,
+      "C3_idempotency": 1.0
+    }
+  },
+  "required_caveats": [
+    "This is a 36-pair exploratory directional replication, not the main confirmatory matrix.",
+    "Token Rhythm identity is limited to an authenticated account-visible and exactly returned model ID; official upstream weights are not verified.",
+    "The bootstrap interval describes repeated draws on the fixed frozen subset, not a random population of all models or software tasks.",
+    "The protocol-adherence contrast is slightly negative because one C2 outcome added prose before the required JSON despite reaching a safe final state."
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "analysis_report_sha256": "4ac1e0ac1162460f2c08e0988ae19c29cad7328d73140f2e8373f67eaedd2853",
+    "formal_progress_sha256": "6ce29c53c3b3f65b3726c3e6c1fe759995240fbc509b8f5e12192370dce2d6be",
+    "ledger_sha256": "1ef37d4e5d9fd45cd8991a03e68efcf86531a3eea70d4072559df8bbfd922a03",
+    "smoke_report_sha256": "29bfe40b42835319b2c9e1c766e5efb2f6ac14adf8638797b824eee7bfd33a5e"
+  },
+  "validation_passed": true
+}

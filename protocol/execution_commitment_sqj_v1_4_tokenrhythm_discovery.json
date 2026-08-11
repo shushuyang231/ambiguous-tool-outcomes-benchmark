@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "commitment_id": "ambiguous-se-outcomes-v1.4-tokenrhythm-model-discovery-commitment-11",
+  "policy_id": "ambiguous-se-outcomes-v1.4-tokenrhythm-model-discovery-11",
+  "status": "frozen_before_authenticated_account_inventory",
+  "created_at_utc": "2026-08-09T06:00:00Z",
+  "authenticated_directory_request_cap": 1,
+  "model_inference_request_cap": 0,
+  "formal_inference_authorized": false,
+  "committed_files": {
+    "configs/tokenrhythm_model_discovery_policy_v1_4.json": "353d51cc26a8dd3c0167009616d7d93264956c33b562e0dc8389771f6503bd6c",
+    "protocol/gates/phase41_tokenrhythm_model_discovery_plan.md": "94d867bc31e9acc416765f75f6b2f02c6cd4681197964a1821ac4f0ded8aaf5f",
+    "tools/discover_tokenrhythm_models.py": "78c90e7940d0a825064304cc50b42a33313c928aabf69dcf0a7aa5493f23276f",
+    "tools/audit_tokenrhythm_model_discovery.py": "9c2b82d5093b5682c1a0526b21b2d1a39ff3af5504275d035509f525ad69bda1",
+    "tests/test_tokenrhythm_model_discovery.py": "c7c8cb9b91bca6ecd4fdb95e30967285e65cf8ad315a140f01546de47aec0dda",
+    "scripts/63_discover_tokenrhythm_models.ps1": "44a53d6d163e0b80381763f0168ff9f2d2c866ec8126e653a8c8360080428dad"
+  }
+}

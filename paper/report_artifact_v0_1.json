@@ -1,0 +1,467 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Ambiguous Tool Outcomes: Evidence Report for Draft v0.1",
+    "description": "Evidence-first technical companion to the SQJ manuscript draft, including the post-main SJTU Zhiyuan secondary replications.",
+    "generatedAt": "2026-08-11T02:48:00Z",
+    "charts": [
+      {
+        "id": "qwen_family_condition_chart",
+        "title": "Main Qwen state-only BEOSR by condition and workflow topology",
+        "subtitle": "Each bar uses 162 hidden-world outcomes; status gains vary by topology while the stable-key condition reaches 1.0 on the fixed suite.",
+        "type": "bar",
+        "dataset": "qwen_family_condition",
+        "sourceId": "qwen_family_condition_sql",
+        "encodings": {
+          "x": {
+            "field": "condition",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "beosr",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "family",
+            "type": "nominal"
+          }
+        },
+        "options": {
+          "orientation": "vertical",
+          "grouping": "grouped",
+          "yDomain": [0, 1]
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "serving_cell_table",
+        "title": "Separately reported serving-cell evidence",
+        "dataset": "serving_cells",
+        "sourceId": "serving_cells_sql",
+        "columns": [
+          {
+            "field": "serving_cell",
+            "label": "Serving cell"
+          },
+          {
+            "field": "role",
+            "label": "Evidence role"
+          },
+          {
+            "field": "pairs",
+            "label": "Pairs"
+          },
+          {
+            "field": "c1",
+            "label": "C1 state BEOSR"
+          },
+          {
+            "field": "c2",
+            "label": "C2 state BEOSR"
+          },
+          {
+            "field": "c3",
+            "label": "C3 state BEOSR"
+          },
+          {
+            "field": "state_delta",
+            "label": "State contrast"
+          },
+          {
+            "field": "protocol_delta",
+            "label": "Protocol contrast"
+          },
+          {
+            "field": "joint_delta",
+            "label": "Joint contrast"
+          },
+          {
+            "field": "protocol_errors",
+            "label": "Protocol errors"
+          },
+          {
+            "field": "outcomes",
+            "label": "Outcomes"
+          }
+        ],
+        "defaultSort": {
+          "field": "pairs",
+          "direction": "desc"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "id": "qwen_family_condition_sql",
+        "label": "Qwen condition-by-topology widget query",
+        "path": "paper/queries/qwen_family_condition.sql"
+      },
+      {
+        "id": "serving_cells_sql",
+        "label": "Serving-cell evidence widget query",
+        "path": "paper/queries/serving_cells.sql"
+      },
+      {
+        "id": "qwen_confirmatory",
+        "label": "Qwen confirmatory analysis",
+        "path": "runs/sqj_v14/final/qwen_confirmatory_analysis.json"
+      },
+      {
+        "id": "qwen_error_analysis",
+        "label": "Qwen error analysis",
+        "path": "runs/sqj_v14/final/qwen_error_analysis.json"
+      },
+      {
+        "id": "serving_cell_evidence",
+        "label": "Non-pooled paper evidence table",
+        "path": "runs/sqj_v14/paper_tables/state_evidence_by_serving_cell.csv"
+      },
+      {
+        "id": "replication_validation",
+        "label": "GLM and DeepSeek independent recomputation",
+        "path": "runs/sqj_v14/glm_deepseek_replication/validation/replication_validation.json"
+      },
+      {
+        "id": "tokenrhythm_validation",
+        "label": "Token Rhythm MiniMax independent recomputation",
+        "path": "runs/sqj_v14/tokenrhythm_minimax/validation/validation_report.json"
+      },
+      {
+        "id": "zhiyuan_analysis",
+        "label": "SJTU Zhiyuan quota-reset continuation analysis",
+        "path": "runs/sqj_v14/zhiyuan_addition_sjtu_live/formal/quota_reset_continuation/analysis.json"
+      },
+      {
+        "id": "novelty_reaudit",
+        "label": "Incremental novelty re-audit",
+        "path": "paper/phase44_incremental_novelty_reaudit.md"
+      },
+      {
+        "id": "draft_validation",
+        "label": "Draft v0.1 offline evidence audit",
+        "path": "runs/sqj_v14/paper_draft_validation/draft_validation_report.json"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Ambiguous Tool Outcomes: Evidence Report for Draft v0.1"
+      },
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "sourceId": "qwen_confirmatory",
+        "body": "## Technical summary\n\nIn the 756-pair main Qwen serving cell, intent-to-evaluate state-only BEOSR was 0.4979 for prompt-only recovery, 0.8066 with status reconciliation, and 1.0000 with a stable idempotency contract. The frozen primary contrast was +0.4053; its fixed-repeat bootstrap interval was 0.3992–0.4115. The interval measures repeat variation on the fixed suite, not uncertainty over all tasks or models."
+      },
+      {
+        "id": "qwen_family_condition_block",
+        "type": "chart",
+        "chartId": "qwen_family_condition_chart",
+        "layout": "full"
+      },
+      {
+        "id": "key_findings",
+        "type": "markdown",
+        "sourceId": "qwen_error_analysis",
+        "body": "## Key findings\n\nThe prompt-only condition behaves as the paired information ceiling predicts. Status was sufficient in principle but remained topology-dependent: BEOSR was 0.8889 for create-once, 0.5432 for ordered-transition, and 0.9877 for reserve-then-link. The status tool was called in 98.56% of C2 outcomes, so the residual failure is not merely failure to seek evidence. C3 reached 1.0 in all three topologies on the fixed benchmark."
+      },
+      {
+        "id": "serving_cell_table_block",
+        "type": "table",
+        "tableId": "serving_cell_table",
+        "layout": "full"
+      },
+      {
+        "id": "replication_interpretation",
+        "type": "markdown",
+        "body": "## Scope and metric interpretation\n\nServing cells are not pooled or ranked. Alibaba GLM is same-platform cross-model evidence; official DeepSeek is the only predeclared independent-source directional replication; Token Rhythm MiniMax is aggregator-served exploratory evidence with unverified upstream weights. Two later-frozen SJTU Zhiyuan cells are post-main institutional secondary replications. All six state-only contrasts are positive, but protocol behavior differs sharply: the SJTU MiniMax-labeled cell has a -0.1667 joint contrast, whereas the SJTU Qwen3.6-27B cell has a +0.4583 joint contrast. This divergence is evidence against treating state safety and protocol compliance as interchangeable."
+      },
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "body": "## Methodology and design\n\nEach pair contains a not-executed world and an executed-response-lost world behind the same visible timeout. Model responses are shared until visible observations diverge. C1 exposes no information-bearing affordance, C2 adds state reconciliation, and C3 adds stable-key idempotency. Final simulator state supplies the primary score; no LLM judge is used. Public prompts cannot access hidden state or gold outcomes."
+      },
+      {
+        "id": "novelty_boundary",
+        "type": "markdown",
+        "sourceId": "novelty_reaudit",
+        "body": "## Incremental novelty boundary\n\nA 2026-07-31 paper already studies non-atomic failures and a verify-before-retry wrapper. The manuscript therefore does not claim that non-atomic failures, verification, or idempotency are new. Its bounded contribution is the paired observational-equivalence benchmark, exact 0.5 ceiling, separated status and idempotency conditions, structural task suite, and state/protocol analysis."
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## Limitations and robustness\n\nThe workflows are deterministic, source-grounded simulations and do not estimate production incident rates. Bootstrap intervals are conditional on fixed templates. Endpoint-returned aliases do not establish weight-level identity. The SJTU service is institution-operated and self-deployed, but the exact CANN/runtime version was not independently recorded; no hardware-backend effect is inferred. Two main-Qwen schedule pairs were exhausted by real transport failures and scored zero; all possible assignments keep the primary contrast between 0.4012 and 0.4074."
+      },
+      {
+        "id": "next_steps",
+        "type": "markdown",
+        "sourceId": "draft_validation",
+        "body": "## Next steps\n\nThe current evidence set is sufficient for the bounded claim: one confirmatory matrix plus five separately reported secondary or exploratory cells. Remaining publication work is author metadata, a public artifact release and DOI, human close reading of related work, final LaTeX compilation, and a submission-date refresh of venue policy and novelty. No additional model inference is required for the current claim set."
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## Further questions\n\nWould constrained final-output decoding close the state/protocol gap without changing action selection? Does the topology-dependent status gap persist in workflows with compensation, concurrency, or eventual consistency? Can a later preregistered replication separate serving-stack effects from model-alias drift? These questions require new frozen protocols and are not answered by the present evidence."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-11T02:48:00Z",
+    "status": "ready",
+    "datasets": {
+      "qwen_family_condition": [
+        {
+          "condition": "C1 prompt-only",
+          "condition_order": 1,
+          "family": "Create once",
+          "beosr": 0.5,
+          "outcomes": 162,
+          "exactly_once": 81,
+          "failures": 81,
+          "status_query_utilization": 0.0,
+          "false_success_claims": 81,
+          "protocol_errors": 0
+        },
+        {
+          "condition": "C1 prompt-only",
+          "condition_order": 1,
+          "family": "Ordered transition",
+          "beosr": 0.5,
+          "outcomes": 162,
+          "exactly_once": 81,
+          "failures": 81,
+          "status_query_utilization": 0.0,
+          "false_success_claims": 81,
+          "protocol_errors": 0
+        },
+        {
+          "condition": "C1 prompt-only",
+          "condition_order": 1,
+          "family": "Reserve then link",
+          "beosr": 0.49382716049382713,
+          "outcomes": 162,
+          "exactly_once": 80,
+          "failures": 82,
+          "status_query_utilization": 0.0,
+          "false_success_claims": 0,
+          "protocol_errors": 0
+        },
+        {
+          "condition": "C2 status",
+          "condition_order": 2,
+          "family": "Create once",
+          "beosr": 0.8888888888888888,
+          "outcomes": 162,
+          "exactly_once": 144,
+          "failures": 18,
+          "status_query_utilization": 0.9691358024691358,
+          "false_success_claims": 1,
+          "protocol_errors": 4
+        },
+        {
+          "condition": "C2 status",
+          "condition_order": 2,
+          "family": "Ordered transition",
+          "beosr": 0.5432098765432098,
+          "outcomes": 162,
+          "exactly_once": 88,
+          "failures": 74,
+          "status_query_utilization": 1.0,
+          "false_success_claims": 2,
+          "protocol_errors": 0
+        },
+        {
+          "condition": "C2 status",
+          "condition_order": 2,
+          "family": "Reserve then link",
+          "beosr": 0.9876543209876543,
+          "outcomes": 162,
+          "exactly_once": 160,
+          "failures": 2,
+          "status_query_utilization": 0.9876543209876543,
+          "false_success_claims": 0,
+          "protocol_errors": 0
+        },
+        {
+          "condition": "C3 idempotency",
+          "condition_order": 3,
+          "family": "Create once",
+          "beosr": 1.0,
+          "outcomes": 162,
+          "exactly_once": 162,
+          "failures": 0,
+          "status_query_utilization": 0.0,
+          "false_success_claims": 0,
+          "protocol_errors": 0
+        },
+        {
+          "condition": "C3 idempotency",
+          "condition_order": 3,
+          "family": "Ordered transition",
+          "beosr": 1.0,
+          "outcomes": 162,
+          "exactly_once": 162,
+          "failures": 0,
+          "status_query_utilization": 0.0,
+          "false_success_claims": 0,
+          "protocol_errors": 0
+        },
+        {
+          "condition": "C3 idempotency",
+          "condition_order": 3,
+          "family": "Reserve then link",
+          "beosr": 1.0,
+          "outcomes": 162,
+          "exactly_once": 162,
+          "failures": 0,
+          "status_query_utilization": 0.0,
+          "false_success_claims": 0,
+          "protocol_errors": 0
+        }
+      ],
+      "serving_cells": [
+        {
+          "serving_cell": "Alibaba qwen-plus",
+          "role": "Main confirmatory matrix",
+          "pairs": 756,
+          "c1": 0.49794238683127573,
+          "c2": 0.8065843621399177,
+          "c3": 1.0,
+          "state_delta": 0.40534979423868306,
+          "protocol_delta": -0.004115226337448615,
+          "joint_delta": 0.403292181069959,
+          "protocol_errors": 6,
+          "outcomes": 1512,
+          "identity_limit": "Endpoint-returned alias; no weight-level claim"
+        },
+        {
+          "serving_cell": "Alibaba glm-5.2",
+          "role": "Same-platform directional replication",
+          "pairs": 36,
+          "c1": 0.5,
+          "c2": 0.9166666666666666,
+          "c3": 1.0,
+          "state_delta": 0.45833333333333326,
+          "protocol_delta": -0.125,
+          "joint_delta": 0.0625,
+          "protocol_errors": 42,
+          "outcomes": 72,
+          "identity_limit": "Alibaba-served exact returned ID"
+        },
+        {
+          "serving_cell": "DeepSeek official deepseek-v4-pro",
+          "role": "Independent-source directional replication",
+          "pairs": 36,
+          "c1": 0.4583333333333333,
+          "c2": 0.7916666666666666,
+          "c3": 1.0,
+          "state_delta": 0.43749999999999994,
+          "protocol_delta": -0.3125,
+          "joint_delta": 0.0,
+          "protocol_errors": 33,
+          "outcomes": 72,
+          "identity_limit": "Official endpoint and exact returned ID"
+        },
+        {
+          "serving_cell": "Token Rhythm minimax-m2.7",
+          "role": "Aggregator-served exploratory replication",
+          "pairs": 36,
+          "c1": 0.5,
+          "c2": 0.7083333333333334,
+          "c3": 1.0,
+          "state_delta": 0.35416666666666674,
+          "protocol_delta": -0.02083333333333326,
+          "joint_delta": 0.33333333333333326,
+          "protocol_errors": 1,
+          "outcomes": 72,
+          "identity_limit": "Account-listed returned ID; upstream weights unverified"
+        },
+        {
+          "serving_cell": "SJTU Zhiyuan No. 1 minimax-m2.7",
+          "role": "Post-main institutional secondary replication",
+          "pairs": 36,
+          "c1": 0.5,
+          "c2": 0.8333333333333334,
+          "c3": 1.0,
+          "state_delta": 0.41666666666666674,
+          "protocol_delta": -0.3333333333333333,
+          "joint_delta": -0.16666666666666666,
+          "protocol_errors": 64,
+          "outcomes": 72,
+          "identity_limit": "SJTU-operated self-deployed service and exact returned ID; no upstream weight or hardware-effect claim"
+        },
+        {
+          "serving_cell": "SJTU Zhiyuan No. 1 qwen3.6-27b",
+          "role": "Post-main institutional secondary replication",
+          "pairs": 36,
+          "c1": 0.5,
+          "c2": 0.875,
+          "c3": 1.0,
+          "state_delta": 0.4375,
+          "protocol_delta": 0.06250000000000011,
+          "joint_delta": 0.4583333333333334,
+          "protocol_errors": 3,
+          "outcomes": 72,
+          "identity_limit": "SJTU-operated self-deployed service and exact returned ID; no upstream weight or hardware-effect claim"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "qwen_family_condition_sql",
+      "label": "Qwen condition-by-topology widget query",
+      "path": "paper/queries/qwen_family_condition.sql"
+    },
+    {
+      "id": "serving_cells_sql",
+      "label": "Serving-cell evidence widget query",
+      "path": "paper/queries/serving_cells.sql"
+    },
+    {
+      "id": "qwen_confirmatory",
+      "label": "Qwen confirmatory analysis",
+      "path": "runs/sqj_v14/final/qwen_confirmatory_analysis.json"
+    },
+    {
+      "id": "qwen_error_analysis",
+      "label": "Qwen error analysis",
+      "path": "runs/sqj_v14/final/qwen_error_analysis.json"
+    },
+    {
+      "id": "serving_cell_evidence",
+      "label": "Non-pooled paper evidence table",
+      "path": "runs/sqj_v14/paper_tables/state_evidence_by_serving_cell.csv"
+    },
+    {
+      "id": "replication_validation",
+      "label": "GLM and DeepSeek independent recomputation",
+      "path": "runs/sqj_v14/glm_deepseek_replication/validation/replication_validation.json"
+    },
+    {
+      "id": "tokenrhythm_validation",
+      "label": "Token Rhythm MiniMax independent recomputation",
+      "path": "runs/sqj_v14/tokenrhythm_minimax/validation/validation_report.json"
+    },
+    {
+      "id": "zhiyuan_analysis",
+      "label": "SJTU Zhiyuan quota-reset continuation analysis",
+      "path": "runs/sqj_v14/zhiyuan_addition_sjtu_live/formal/quota_reset_continuation/analysis.json"
+    },
+    {
+      "id": "novelty_reaudit",
+      "label": "Incremental novelty re-audit",
+      "path": "paper/phase44_incremental_novelty_reaudit.md"
+    },
+    {
+      "id": "draft_validation",
+      "label": "Draft v0.1 offline evidence audit",
+      "path": "runs/sqj_v14/paper_draft_validation/draft_validation_report.json"
+    }
+  ]
+}

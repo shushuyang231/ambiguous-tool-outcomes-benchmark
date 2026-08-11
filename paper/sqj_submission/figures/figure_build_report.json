@@ -1,0 +1,49 @@
+{
+  "candidate_decision": "SUBMISSION FIGURES BUILT OFFLINE",
+  "model_api_calls": 0,
+  "network_requests": 0,
+  "figure_width_mm": 174,
+  "png_dpi": 300,
+  "outputs": {
+    "paper/sqj_submission/figures/Fig1_qwen_beosr_by_topology.pdf": {
+      "bytes": 20718,
+      "sha256": "37d5943fd02cb49bcb11bd682d9fe56241e0f5549a6493fe8e57b32b4f90a95d"
+    },
+    "paper/sqj_submission/figures/Fig1_qwen_beosr_by_topology.eps": {
+      "bytes": 110144,
+      "sha256": "b195f35a8c1be070a28a4cc1adef4073d3067f99cb1115d7ba7293c67ecc9e37"
+    },
+    "paper/sqj_submission/figures/Fig1_qwen_beosr_by_topology.png": {
+      "bytes": 98218,
+      "sha256": "50f6676c717db7c8d1ef0be466ccfc6fc5b4a23bf4ad713855b841660f86c42f"
+    },
+    "paper/sqj_submission/figures/Fig2_serving_cell_contrasts.pdf": {
+      "bytes": 3083,
+      "sha256": "dd6828d41ce2ab7062731b1f30942c938d23f5d66feffb1546c409ee79b4a750"
+    },
+    "paper/sqj_submission/figures/Fig2_serving_cell_contrasts.eps": {
+      "bytes": 8841,
+      "sha256": "82a99396e94b0498ecdbe7c3b15fc1eadb58164ce034f1c38452fe990513bba1"
+    },
+    "paper/sqj_submission/figures/Fig2_serving_cell_contrasts.png": {
+      "bytes": 160235,
+      "sha256": "60c3dd6cdb0032be6288ad1dd34bf3960f6da4950aed1e0c5c33d751aab35619"
+    },
+    "paper/sqj_submission/figures/Fig3_status_use_vs_success.pdf": {
+      "bytes": 28129,
+      "sha256": "839e124f404c3e44be738af24541677ca14af4b05100bf14d063beb1fe506e38"
+    },
+    "paper/sqj_submission/figures/Fig3_status_use_vs_success.eps": {
+      "bytes": 151981,
+      "sha256": "ef44cfc527e811818944d281a68d01ea27f568b8e2d6118649c9df3e541bd7f6"
+    },
+    "paper/sqj_submission/figures/Fig3_status_use_vs_success.png": {
+      "bytes": 89872,
+      "sha256": "019974d640540e5dd0b5e595c2ef9ccf40e0e34eb1b0a67c0bb66298bcfc2d02"
+    },
+    "paper/sqj_submission/figures/figure_data.json": {
+      "bytes": 5651,
+      "sha256": "fdc161e1458ffbd839ee07b97241aab24d00779c9ba48f7b50c9c8be0723d088"
+    }
+  }
+}

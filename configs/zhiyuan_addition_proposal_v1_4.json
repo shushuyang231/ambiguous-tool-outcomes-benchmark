@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_NOT_FROZEN",
+  "proposal_id": "ambiguous-se-outcomes-v1.4-sjtu-zhiyuan-addition-1",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "parent_manifest": "protocol/frozen_manifest_sqj_v1_4.json",
+  "parent_schedule": "protocol/execution_schedules_sqj_v1_4/formal_schedule.jsonl",
+  "provider_id": "sjtu_zhiyuan_no1_self_deployed_ascend910b",
+  "serving_source": "Shanghai Jiao Tong University self-deployed Zhiyuan No. 1 Ascend-backed inference service",
+  "attribution_text_zh": "上海交通大学“致远一号”提供智算服务",
+  "base_url": "https://models.sjtu.edu.cn/api/v1",
+  "credential_environment": "SJTU_ZHIYUAN_API_KEY",
+  "deployment_type": "institution_operated_self_deployed_inference_service",
+  "hardware_backend": "Huawei Ascend 910B NPU",
+  "software_backend": "Ascend CANN (exact version must be recorded during smoke)",
+  "identity_boundary": "Institution-operated self-deployed inference service confirmed by the author; exact returned IDs and backend metadata are required; no vendor-weight provenance claim",
+  "formal_models_default": [
+    {
+      "model_id": "minimax-m2.7",
+      "role": "institution-operated self-deployed source replication of the previously aggregator-served MiniMax-labeled cell"
+    },
+    {
+      "model_id": "qwen3.6-27b",
+      "role": "institution-operated self-deployed cross-family directional replication"
+    }
+  ],
+  "smoke_only_model": {
+    "model_id": "deepseek-reasoner",
+    "role": "compatibility check by default; formal block requires an all-three pre-freeze amendment"
+  },
+  "smoke": {
+    "template_id": "dev_reserve_test_environment",
+    "condition_id": "C2_status",
+    "repetition": 1,
+    "maximum_http_attempts": 18
+  },
+  "formal_pairs_per_model": 36,
+  "conditions": ["C1_prompt_only", "C2_status", "C3_idempotency"],
+  "schedule_source": "same fixed 36-pair directional-replication subset as v1.4 GLM/DeepSeek and Token Rhythm cells",
+  "formal_pairs_default": 72,
+  "max_output_tokens": 1024,
+  "formal_http_attempt_cap_per_model": 220,
+  "maximum_attempts_per_logical_request": 3,
+  "retry_backoff_seconds": [1.0, 2.0],
+  "request_rate_limit_per_minute": 10,
+  "reported_platform_token_rate_limit_per_minute": 3000000,
+  "reported_platform_weekly_token_limit": 1000000000,
+  "hard_total_token_cap_default": 500000,
+  "analysis": {
+    "primary_contrast": "mean(C2_status,C3_idempotency)-C1_prompt_only",
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": "ambiguous-outcomes-bootstrap-v1",
+    "pooling_permitted": false,
+    "provider_ranking_permitted": false,
+    "internal_mechanism_claims_permitted": false,
+    "positive_result_is_stopping_rule": false,
+    "outcome_based_model_selection": false,
+    "evidence_role": "secondary_deployment_robustness_replication",
+    "backend_effect_claim_permitted": false,
+    "same_checkpoint_cuda_ascend_comparison": false
+  },
+  "smoke_gate": {
+    "confirmatory_evidence": false,
+    "requires_exact_returned_model_id": true,
+    "requires_tools": true,
+    "requires_multiturn_followup": true,
+    "requires_strict_final_json_parse": true,
+    "requires_two_hidden_worlds": true,
+    "positive_beosr_is_not_required": true,
+    "provider_attribution_must_be_retained": true
+  },
+  "security": {
+    "key_is_read_only_from_environment": true,
+    "key_persisted": false,
+    "raw_response_release_requires_terms_review": true,
+    "no_key_in_logs_or_figures": true
+  }
+}

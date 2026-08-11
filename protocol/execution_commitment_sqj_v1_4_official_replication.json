@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "frozen_at_utc": "2026-08-08T16:55:58Z",
+  "execution_id": "ambiguous-se-outcomes-v1.4-official-replication-7",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "parent_manifest_sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745",
+  "formal_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "parent_qwen_error_analysis_commitment_sha256": "aea8f761c9e4df2ad2b00a8ea3efac61a5ecb72ef9df63394d50c72a2479008e",
+  "provider_order": [
+    "moonshot_kimi_official",
+    "deepseek_official"
+  ],
+  "requested_models": {
+    "moonshot_kimi_official": "kimi-k2.6",
+    "deepseek_official": "deepseek-v4-pro"
+  },
+  "formal_pairs_each": 36,
+  "maximum_attempts_per_inference": 3,
+  "infrastructure_failure_primary_assignment": 0,
+  "complete_protocol_violations_are_retried": false,
+  "providers_are_pooled": false,
+  "prism_authorized": false,
+  "official_provider_outcomes_observed_before_freeze": false,
+  "official_model_api_calls_before_freeze": 0,
+  "committed_files": {
+    "configs/official_replication_policy_v1_4.json": "29a4663fa10f0cb339fc3ff172983f01dc80f5b07beadabc85a7c5d1b3ac6333",
+    "configs/provider_plan_sqj_v1_4.json": "26189eb52764ca3c8f6c62c8cea251fb81af6db4d55a1f8a58ba4839f3c28859",
+    "protocol/gates/phase37_official_replication_execution_plan.md": "7a18ea72b2d318deb99295e3c3988a39176f8f59ff9cb8560484f2c80b7340cd",
+    "protocol/execution_schedules_sqj_v1_4/formal_schedule.jsonl": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+    "prompts/ambiguous_outcomes/system_reliability.txt": "bb0ea6fc3132ae2ad4ed85503113479a03caf86114ea60858fb4badec17a484b",
+    "data/public/ambiguous_outcomes_se_v1_4/catalog.jsonl": "87e60c6a6ce1ede2a3354c15955e6bd529f96eb834edca25792ac6113871d6b0",
+    "src/ambiguous_agents/analysis.py": "8dc6720629350e85e37338c780dbb99508200e3fb7d51c82a5c2f3c14650b8fd",
+    "src/ambiguous_agents/counterfactual_engine.py": "02932c50ed618c18959e9a1844aac32dbcfa340595b8ea2542bfab83eb15a6f7",
+    "src/ambiguous_agents/live_runtime.py": "de56a3f779880ba3ee47763a382edc1ecb6ccdc489ac7632f982d2a38d079c46",
+    "src/ambiguous_agents/live_runtime_v14.py": "e3c64a65c4690a7636353d1b7bca3aa36474e279f752114667e9601b72f23078",
+    "src/ambiguous_agents/live_runtime_transport_retry_v14.py": "7cc68eb7cb690ba7cc1a619f5fc3af0898fa510bed9c1e025782f8d15d085970",
+    "src/ambiguous_agents/live_runtime_protocol_v14.py": "af4425864d20f3b6eddf6900079d67f50aec0a6cf0b530504b532629fc8eba7f",
+    "src/ambiguous_agents/live_runtime_complete_response_v14.py": "e0f9eec375ec4a241c38eb8fbbc557ccf09da1c505f42ad33f8430419157a404",
+    "src/ambiguous_agents/provider_adapters.py": "6fce19fb2475f8d361bf1012700f4df336c048f1ee5bdac095d5780fab13fda3",
+    "src/ambiguous_agents/provider_adapters_v14.py": "de0296de0a2082a164d7629ff9878f8fb836290919701fdf25481bbc85c9eef2",
+    "src/ambiguous_agents/provider_identity_v14.py": "28a0ff001ed643caba7b3fbe3b796b3e21ca1b72e7d740dac220873870dfdf5e",
+    "tools/run_sqj_v14_official_replication_smoke.py": "0cde8e35107cd054c448e0c5d0ecb3486d18064713ee9fc52415a2042019a696",
+    "tools/run_sqj_v14_official_replication_formal.py": "0947e4ee24870c39863b6aefad8496451e33a0e6a8329e9aea86628fbc9904a0",
+    "tools/analyze_sqj_v14_official_replications.py": "707a92a5afa48d1a08237e18abb7ab6adf3beea7aa3992f1a5ec8521003aa99b",
+    "tools/audit_sqj_v14_official_replication_commitment.py": "66f200a96888221fdfe62f740d18031dda6cd52e8af2221463731f1c8b87d4de",
+    "tests/test_sqj_v14_official_replication.py": "fed6b039e7e7bd1eecaa42705df83473c4af003e64423c873b4f8baadb2fbf82",
+    "scripts/52_verify_sqj_v14_official_replication_offline.ps1": "44da0b18dca8464a72a9c6612b3f4b578513b44d844b49b751b1d0dcd66671ef",
+    "scripts/53_run_sqj_v14_official_smoke.ps1": "9b422614c642ab6c9c0d89507df62a66c9a16a07941d22c54a3cc4a47d62946f",
+    "scripts/54_run_sqj_v14_official_formal.ps1": "ee0edcf96d348e0a2547c52343a93c1ac13fe46a24e57cdf7509a30d17d64aa4",
+    "scripts/55_run_sqj_v14_official_replications.ps1": "a701678a671c4580d9af1e940d556bf08215f59b3677b304a47d88f4a8bf17bf"
+  }
+}

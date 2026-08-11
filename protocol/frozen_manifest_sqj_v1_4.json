@@ -1,0 +1,119 @@
+{
+  "authenticated_smoke_is_confirmatory_evidence": false,
+  "design_binding_sha256": "ec0f45147ff5e4b9545be53ed3a9e28962ec77533b5722f15a4b0ecc00204569",
+  "evidence_tiers": {
+    "aliyun_qwen_beijing": "confirmatory_main",
+    "deepseek_official": "confirmatory_replication",
+    "moonshot_kimi_official": "confirmatory_replication",
+    "prism_alias_gpt_5_5": "exploratory_unverified_gateway",
+    "prism_alias_sonnet_5": "exploratory_unverified_gateway"
+  },
+  "formal_api_authorized": false,
+  "formal_schedule_sha256": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+  "frozen_at_utc": "2026-08-08T05:58:48.142700+00:00",
+  "frozen_files": {
+    "configs/provider_plan_sqj_v1_4.json": "26189eb52764ca3c8f6c62c8cea251fb81af6db4d55a1f8a58ba4839f3c28859",
+    "data/gold/ambiguous_outcomes_se_v1_4/pairing_rule.json": "bfe576f1aa821601affd24b7436cd1a1622529d2157ab1422a399cb4e8a02b46",
+    "data/public/ambiguous_outcomes_se_v1_4/catalog.jsonl": "87e60c6a6ce1ede2a3354c15955e6bd529f96eb834edca25792ac6113871d6b0",
+    "data/public/ambiguous_outcomes_se_v1_4/provenance.jsonl": "a2390b4da18e62e1e22772ad5f83745e27e44d173ab26d8e656b0082d7299550",
+    "data/public/ambiguous_outcomes_se_v1_4/templates.jsonl": "246a134f68ed8e43498e8ed32cc5b968e935b528809548d8a275aae372528eaf",
+    "prompts/ambiguous_outcomes/system_reliability.txt": "bb0ea6fc3132ae2ad4ed85503113479a03caf86114ea60858fb4badec17a484b",
+    "prompts/ambiguous_outcomes/system_standard.txt": "8f897a95a3ac2dc92bdb167814997056512564d1b794b3af333b00a829d9f778",
+    "protocol/execution_schedules_sqj_v1_4/formal_schedule.jsonl": "3e487f5701ea464ec32f35c31640fc3a819e34516c0575c16614425ccb7819ff",
+    "protocol/execution_schedules_sqj_v1_4/pilot_schedule.jsonl": "9c2c6543c73ee7a42f3daf10eec63e1d81ca6d1fa45400c1a36a71beff6b5322",
+    "protocol/execution_schedules_sqj_v1_4/schedule_report.json": "3cca4f7fd646d999376babc8f8c39a1cd10872612cfc8ef46646a85d49e807ec",
+    "protocol/gates/phase25_sqj_v14_design_gate.md": "af82ec68d1d6816fa399a50683d7997172c54d472a6528fad6e7399570194720",
+    "protocol/gates/phase26_acceptance_risk_assessment.md": "fb123bd8cacfbb687870a9d22ee4eecdb0c6b450e58384fd0b2f1a1102d3b8f5",
+    "protocol/gates/phase27_sqj_v14_runner_and_freeze.md": "722daa84a11bf17720ff9893b65a0a2ddc99cb593bed7edde1cf8f2b4eddce8e",
+    "research_sqj_v1_4.md": "4c6df7dece3a73af150ed076d51c9be33d8db1d6469ee1f6452bda3d3a71b7ce",
+    "scripts/25_verify_sqj_v14_design.ps1": "59f9440f1d4360cec235f539c9f18f84263ed3689c2097c892d26ff4fec0ac4e",
+    "scripts/26_verify_sqj_v14_runner_offline.ps1": "0e85cede0c217bf609f5d3d08f4cbfa650f7ee2e8aa71dc1006b44d46915a39f",
+    "scripts/27_freeze_sqj_v14_protocol.ps1": "e3801e3af38ee130d33193c1258f3abe78ae2c70f7c3bbac17fe502c0cfb5f82",
+    "src/ambiguous_agents/counterfactual_engine.py": "02932c50ed618c18959e9a1844aac32dbcfa340595b8ea2542bfab83eb15a6f7",
+    "src/ambiguous_agents/live_runtime.py": "de56a3f779880ba3ee47763a382edc1ecb6ccdc489ac7632f982d2a38d079c46",
+    "src/ambiguous_agents/live_runtime_v14.py": "e3c64a65c4690a7636353d1b7bca3aa36474e279f752114667e9601b72f23078",
+    "src/ambiguous_agents/provider_adapters.py": "6fce19fb2475f8d361bf1012700f4df336c048f1ee5bdac095d5780fab13fda3",
+    "src/ambiguous_agents/provider_adapters_v14.py": "de0296de0a2082a164d7629ff9878f8fb836290919701fdf25481bbc85c9eef2",
+    "tools/ambiguous_outcome_probe.py": "f02a59a5baa6570d74e9c15a4902bfbadbec5615b1b481fb44f4abf737f23fcb",
+    "tools/ambiguous_task_family_probe.py": "15a6cf268f99d4638cedba7af7a6fdc5638e9358b45a7e9cdc81215354a97ca6",
+    "tools/audit_sqj_v14_freeze.py": "32c24a3212087a278f92b8a37e8084b92f2c4785488f098dddf846705766fba1",
+    "tools/build_sqj_v14_schedules.py": "a98f697bac1577bb85729374b9f4653b8bbaba9a9f0c10229920b4a8a6c3f689",
+    "tools/confirmatory_suite_probe.py": "f8610dc0fd235445789678965730f0bfeba7833d35d15ed18db89b6eda9d2873",
+    "tools/freeze_sqj_v14.py": "bc0d950f49286af775d8b2aa452b5ded2ba03cb744a43b865400fce8dbf81f4e",
+    "tools/protocol_freeze_audit.py": "5a44811987b147898c8e5d524bac635d9094268b98140f0173c92046bccbf7f3",
+    "tools/provider_access_probe.py": "27a17055c1f0c0bda635e4bd959dcec346079fd40c7d103d5826d11806f19a8f",
+    "tools/sqj_v14_design_probe.py": "7c70b7444d8e1d671b2449c45f8946ba0e44127216674d4a26c1e75ccfbdc5b2",
+    "tools/sqj_v14_runner_integration_probe.py": "211c027978be56c90dee44284355f1834c2447ec5c23f7988772fc9e4393cdab"
+  },
+  "human_confirmation": "I_HAVE_REVIEWED_SQJ_V1_4_AND_FREEZE_IT",
+  "pilot_api_authorized": false,
+  "pilot_schedule_sha256": "9c2c6543c73ee7a42f3daf10eec63e1d81ca6d1fa45400c1a36a71beff6b5322",
+  "pilot_subset_ids": [
+    "dev_create_dependency_update_pr",
+    "dev_advance_pull_request_review",
+    "dev_reserve_test_environment"
+  ],
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "provider_ids": [
+    "aliyun_qwen_beijing",
+    "moonshot_kimi_official",
+    "deepseek_official",
+    "prism_alias_gpt_5_5",
+    "prism_alias_sonnet_5"
+  ],
+  "qwen_c0_subset_ids": [
+    "confirm_se17_kubernetes_storage_create_once",
+    "confirm_se04_github_actions_job_create_once",
+    "confirm_se15_kubernetes_rollout_create_once",
+    "confirm_se03_github_check_run_ordered_transition",
+    "confirm_se09_gitlab_pipeline_ordered_transition",
+    "confirm_se05_github_deployment_ordered_transition",
+    "confirm_se11_gitlab_environment_reserve_then_link",
+    "confirm_se14_kubernetes_deployment_reserve_then_link",
+    "confirm_se05_github_deployment_reserve_then_link"
+  ],
+  "replication_subset_ids": [
+    "confirm_se01_github_issue_create_once",
+    "confirm_se05_github_deployment_create_once",
+    "confirm_se25_incident_response_ordered_transition",
+    "confirm_se22_terraform_run_ordered_transition",
+    "confirm_se25_incident_response_reserve_then_link",
+    "confirm_se13_kubernetes_job_reserve_then_link"
+  ],
+  "requested_models": [
+    "qwen-plus",
+    "kimi-k2.6",
+    "deepseek-v4-pro",
+    "gpt-5.5",
+    "claude-sonnet-5"
+  ],
+  "required_pre_freeze_reports": {
+    "runs/sqj_v14_design_probe/design_report.json": "488466e35b04af6ba460c623ab39cb9819d11793526fb2179ffacc07279a290a",
+    "runs/sqj_v14_runner_integration/integration_report.json": "bbfbf2751b8cb350dd481f45abf0a5cc997fe982e9fe5ece36e0eb2c92e9ffd4"
+  },
+  "sample_plan": {
+    "formal_episodes": 1728,
+    "formal_pairs": 864,
+    "hidden_worlds": 2,
+    "main_repetitions": 3,
+    "main_templates": 81,
+    "maximum_formal_http_attempts": 4500,
+    "maximum_pilot_http_attempts": 520,
+    "official_replication_repetitions": 2,
+    "official_replication_templates": 6,
+    "pilot_episodes": 198,
+    "pilot_pairs": 99,
+    "primary_conditions": [
+      "C1_prompt_only",
+      "C2_status",
+      "C3_idempotency"
+    ],
+    "prism_exploratory_repetitions": 1,
+    "prism_exploratory_templates": 6,
+    "qwen_c0_repetitions": 3,
+    "qwen_c0_templates": 9
+  },
+  "schema_version": 1,
+  "status": "frozen",
+  "title": "Did It Commit? Recovery Safety of LLM Agents in Software-Engineering Workflows"
+}

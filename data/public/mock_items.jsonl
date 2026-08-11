@@ -1,0 +1,3 @@
+{"item_id":"formula_001","domain":"formula","instruction":"Write one spreadsheet formula that sums cells A1 through A3.","schema":"Cells A1:A3 contain numeric values. Return only the formula inside the candidate field."}
+{"item_id":"sql_001","domain":"sql","instruction":"Return the total salary across all employees.","schema":"Table employees(id INTEGER, salary INTEGER). Return one read-only SQLite SELECT query inside the candidate field."}
+

@@ -1,0 +1,5 @@
+Review the initial candidate without execution feedback.
+Correct it only if necessary.
+Return strict JSON with exactly one string field: {"candidate":"..."}.
+Do not include explanation, markdown, tests, labels, or file paths.
+

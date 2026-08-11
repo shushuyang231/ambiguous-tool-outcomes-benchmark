@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "incident_amendment_id": "ambiguous-se-outcomes-v1.4-qwen-transport-incident-1",
+  "protocol_id": "ambiguous-se-outcomes-v1.4",
+  "parent_direct_formal_commitment": "protocol/execution_commitment_sqj_v1_4_direct_qwen_formal.json",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "scheduled_pairs": 756,
+  "maximum_chunk_pairs": 9,
+  "maximum_infrastructure_missing_pairs": 75,
+  "infrastructure_failure_rate_rule": "missing_pairs * 10 <= scheduled_pairs",
+  "ambiguous_requests_are_never_retried": true,
+  "continuation_is_next_unrecorded_schedule_prefix": true,
+  "outcome_based_selection": false,
+  "complete_block_required_for_confirmatory_estimate": true,
+  "report_intent_to_evaluate_denominator": true,
+  "report_complete_response_sensitivity": true,
+  "known_initial_ambiguous_pair_id": "aliyun_qwen_beijing::confirm_se21_artifact_attestation_reserve_then_link::C1_prompt_only::r1",
+  "known_initial_error_class": "AmbiguousTransmissionError"
+}

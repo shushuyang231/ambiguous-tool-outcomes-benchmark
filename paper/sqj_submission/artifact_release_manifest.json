@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "status": "PUBLIC REPOSITORY AVAILABLE; ARCHIVE DOI AND HUMAN REVIEW PENDING",
+  "model_api_calls": 0,
+  "network_requests": 0,
+  "release_sources": {
+    "protocol/frozen_manifest_sqj_v1_4.json": {
+      "bytes": 7125,
+      "sha256": "e264d1b884bdbce4edda5e5b417bb2bac3ce9b52fee7f9b120f65a4331d3a745"
+    },
+    "runs/sqj_v14/final/qwen_condition_family_summary.csv": {
+      "bytes": 1880,
+      "sha256": "f0453662fa7bf6311bc217a408ec308d53960308aa487ebb64d26e509b916ced"
+    },
+    "runs/sqj_v14/final/qwen_confirmatory_analysis.json": {
+      "bytes": 9472,
+      "sha256": "4eff736fde3bde68d41e8b79c71c45ff077b3531f7e7f28ed46c10b7b872f614"
+    },
+    "runs/sqj_v14/glm_deepseek_replication/analysis/replication_analysis.json": {
+      "bytes": 9235,
+      "sha256": "aa9e29a1af53a4ea635bda13962fd2787a47bd93dce729c526605c943cbce051"
+    },
+    "runs/sqj_v14/tokenrhythm_minimax/analysis/tokenrhythm_minimax_analysis.json": {
+      "bytes": 6342,
+      "sha256": "4ac1e0ac1162460f2c08e0988ae19c29cad7328d73140f2e8373f67eaedd2853"
+    },
+    "runs/sqj_v14/zhiyuan_addition_sjtu_live/formal/quota_reset_continuation/analysis.json": {
+      "bytes": 9467,
+      "sha256": "26d79fc4c7fe06073f58d0bf13bf15653df309ead2ddced6b764452cf5bfa833"
+    },
+    "paper/sqj_submission/zhiyuan_service_attribution.txt": {
+      "bytes": 183,
+      "sha256": "2a12e822e2e40bedfbd9eacdbac8a6f59327ba423e706dfc8f1287e2d8893057"
+    },
+    "paper/novelty_reaudit_2026-08-11.md": {
+      "bytes": 3614,
+      "sha256": "9fc9ed4a04ada0589e80c3a2e4bbd5cf14a968512b55f9d0c1edd1650175a674"
+    },
+    "paper/realism_audit_2026-08-11.md": {
+      "bytes": 3270,
+      "sha256": "5fa110b161d790ee0cbbc9db00c0ea952bc4e730c1087ca9af8482a3236ad763"
+    },
+    "paper/external_validity_audit_v0_1.json": {
+      "bytes": 3529,
+      "sha256": "6c6957bf9fde022e25b32e3b9ba888fd7d3eea9d86fafbfdd9cced3278112e50"
+    },
+    "runs/sqj_v14/external_validity_audit/report.json": {
+      "bytes": 1200,
+      "sha256": "0a0c9e82d141aa857352c90c5f93b4431750e5de29f131f9076c672a51528ce2"
+    },
+    "paper/sqj_submission/author_metadata.json": {
+      "bytes": 2230,
+      "sha256": "5a24e0326124a5f4075d1def7f4685f3b2509b9366e9448dc040310e86239946"
+    },
+    "paper/sqj_submission/venue_policy_audit_2026-08-11.md": {
+      "bytes": 5304,
+      "sha256": "476e934a8254cb435c5134c0e0b535e3be9333cc845b728b8f41f05cdf786bdc"
+    },
+    "paper/sqj_submission/artifact_data/sanitized_outcomes.csv": {
+      "bytes": 662978,
+      "sha256": "6aec4f707497a9318f1cf9ac511cb1f1aa6f682b7def20923ef754ff3aa13315"
+    },
+    "paper/sqj_submission/artifact_data/sanitized_outcomes_report.json": {
+      "bytes": 839,
+      "sha256": "647f0f40774193eb2d5dc8e278e149a4d3ca350d0c3b5097a1cf810799f854c1"
+    },
+    "LICENSE": {
+      "bytes": 1069,
+      "sha256": "53e1db9f4e3627de4e3e9eaa0bf861e596e72e9d50747ef9d812d8d0602c6503"
+    },
+    "LICENSE-DATA.md": {
+      "bytes": 1172,
+      "sha256": "540a532270ef23a3b2c21fef66fb38afe419f41087518a5d9829532957d498ba"
+    },
+    "tools/build_sqj_v14_submission_figures.py": {
+      "bytes": 15541,
+      "sha256": "1d6e4d6f7740052002993152200a0cc0dd2eda053e4eed1dcab3af2698e023e9"
+    },
+    "tools/validate_sqj_submission_package.py": {
+      "bytes": 18701,
+      "sha256": "8e5d5c8ac5e44c63c970efa117ff6339b58b1cb6027847dbc9895cec597bf892"
+    },
+    "paper/sqj_submission/package/manuscript.tex": {
+      "bytes": 40123,
+      "sha256": "37a1573b33fb2b634623f10466951280510f584278b7dabed66b0b39fe004972"
+    },
+    "paper/sqj_submission/package/references.bib": {
+      "bytes": 13043,
+      "sha256": "3f23f58966e921425b04e10bdff234c1dee0429f22de79bbe3f88d9626da8c15"
+    },
+    "paper/sqj_submission/figures/figure_data.json": {
+      "bytes": 5651,
+      "sha256": "fdc161e1458ffbd839ee07b97241aab24d00779c9ba48f7b50c9c8be0723d088"
+    },
+    "paper/sqj_submission/figures/figure_build_report.json": {
+      "bytes": 2026,
+      "sha256": "97d8ba527329cc4ba1a6d78345443e92cdd5ad7417066feec8dc298be546f76f"
+    }
+  },
+  "include_categories": [
+    "frozen protocol, schedules, and amendments",
+    "public task templates and prompts",
+    "deterministic simulator, scorer, analyses, and tests",
+    "aggregate evidence used by tables and figures",
+    "dependency locks and offline validation instructions"
+  ],
+  "excluded_category": "raw model response bodies, final-state payloads, model-input audit text, and provider request identifiers",
+  "always_exclude": [
+    "API keys",
+    ".env files",
+    "account identifiers",
+    "billing screenshots",
+    "local virtual environments"
+  ],
+  "unresolved_release_fields": [
+    "ARCHIVE_DOI",
+    "completed independent human review"
+  ]
+}

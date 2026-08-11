@@ -1,0 +1,25 @@
+{
+  "ambiguous_requests_are_never_retried": true,
+  "committed_files": {
+    "configs/qwen_formal_incident_recovery_policy_v1_4.json": "53e73690fa88c783a169d8a2bff38ab7249301fd0cfecba4ecd466f9e3b835a6",
+    "protocol/gates/phase31_qwen_transport_incident_amendment.md": "61ae65a47ad25b56b5cda050dbdfb6333dab9b538222acda1cd51b12d5aca3b5",
+    "scripts/44_continue_sqj_v14_after_qwen_ambiguity.ps1": "647c9c358c51c756886e7cf3f1437e122d9465eab181891b07679f594681d085",
+    "tools/analyze_sqj_v14_qwen_formal_incident.py": "9a02e90b3678f2e6c27f14cae0fdd39a8a43a3cbd9095457b2daa901dcc5d556",
+    "tools/audit_sqj_v14_incident_recovery_commitment.py": "c87b25a1f997d79352f3beab187a282d9e4fa6b8c4f013ea394141a0180b1c04",
+    "tools/create_sqj_v14_incident_recovery_commitment.py": "1bcc8cf34b5181e87d9354573301e7486d19a3c4ea8cababbc90474a9c32da2b"
+  },
+  "complete_block_required_for_confirmatory_estimate": true,
+  "created_at_utc": "2026-08-08T07:17:37.274259+00:00",
+  "execution_commitment_id": "ambiguous-se-outcomes-v1.4-qwen-transport-incident-1",
+  "human_confirmation": "I_HAVE_REVIEWED_AND_COMMIT_QWEN_TRANSPORT_INCIDENT_RECOVERY",
+  "incident_amendment_id": "ambiguous-se-outcomes-v1.4-qwen-transport-incident-1",
+  "maximum_chunk_pairs": 9,
+  "maximum_infrastructure_missing_pairs": 75,
+  "outcome_based_selection": false,
+  "parent_direct_formal_commitment_sha256": "01f1f03831e56589aad14fe197ebab3fe5783633a89edc4597a2c1a46fbbd2ad",
+  "provider_id": "aliyun_qwen_beijing",
+  "requested_model": "qwen-plus",
+  "scheduled_pairs": 756,
+  "schema_version": 1,
+  "status": "frozen"
+}
