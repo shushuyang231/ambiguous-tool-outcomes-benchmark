@@ -159,7 +159,7 @@ def main() -> int:
 
     manifest = {
         "schema_version": 1,
-        "status": "PRIVATE RELEASE CANDIDATE; PUBLICATION AUTHORIZATION PENDING",
+        "status": "POST-ARCHIVE SUBMISSION CANDIDATE; HUMAN REVIEW PENDING",
         "generated_on": "2026-08-11",
         "model_api_calls": 0,
         "network_requests": 0,
@@ -168,10 +168,15 @@ def main() -> int:
         "contains_api_credentials": False,
         "file_count_excluding_manifest": len(entries),
         "files": entries,
-        "unresolved_before_public_release": [
+        "public_release": {
+            "version": "v0.1.0",
+            "repository": "https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark",
+            "doi": "10.5281/zenodo.21888869",
+            "doi_url": "https://doi.org/10.5281/zenodo.21888869",
+        },
+        "unresolved_before_journal_submission": [
             "complete independent human review of final compiled manuscript",
-            "create public repository URL",
-            "create archival DOI",
+            "compile and visually inspect the final PDF",
         ],
     }
     payloads["ARTIFACT_CANDIDATE_MANIFEST.json"] = (

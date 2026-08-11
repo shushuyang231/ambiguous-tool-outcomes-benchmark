@@ -1,5 +1,7 @@
 # Ambiguous side-effect outcomes in tool-using LLM agents
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21888869.svg)](https://doi.org/10.5281/zenodo.21888869)
+
 This repository contains an offline-first, auditable empirical study of how
 tool-using language-model agents recover after an ambiguous timeout. The same
 visible timeout is generated from two hidden worlds: the side effect did not
@@ -96,6 +98,7 @@ does not alter the frozen schedules, scores, or released aggregate evidence.
 The scientific package is locally validated, and author/affiliation, funding,
 and competing-interest metadata are filled. The public reproducibility
 repository is available at
-https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark. Journal
-upload remains blocked until the author completes independent final review,
-creates an archival DOI, and visually checks the compiled PDF in Overleaf.
+https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark, and release
+v0.1.0 is archived at https://doi.org/10.5281/zenodo.21888869. Journal upload
+remains blocked until the author completes independent final review and
+visually checks the compiled PDF in Overleaf.

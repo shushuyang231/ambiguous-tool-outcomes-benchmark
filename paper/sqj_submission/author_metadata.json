@@ -26,14 +26,18 @@
     "planned_repository_name": "ambiguous-tool-outcomes-benchmark",
     "planned_repository_url": "https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark",
     "repository_status": "public",
-    "zenodo_account_available": false,
-    "archive_doi_status": "not_available"
+    "zenodo_account_available": true,
+    "archive_doi_status": "public",
+    "archive_version": "v0.1.0",
+    "archive_doi": "10.5281/zenodo.21888869",
+    "archive_doi_url": "https://doi.org/10.5281/zenodo.21888869",
+    "zenodo_record_url": "https://zenodo.org/records/21888869"
   },
   "provenance": {
     "name_and_education": "ORCID public API record retrieved 2026-08-11",
     "email_funding_competing_interests": "explicitly supplied or confirmed by the author on 2026-08-11",
     "institution_spelling_and_postal_address": "official SJTU/SPEIT contact page retrieved 2026-08-11",
-    "github_and_zenodo_status": "explicitly supplied by the author on 2026-08-11; the public GitHub profile returned HTTP 200 and the public reproducibility repository was created on the same date"
+    "github_and_zenodo_status": "explicitly supplied by the author on 2026-08-11; the public GitHub profile and repository were verified, GitHub release v0.1.0 was published, and Zenodo record 21888869 was independently retrieved through the public API"
   },
   "note": "The factual sole-author contribution statement was confirmed by the author on 2026-08-11. Completed independent review of the final compiled manuscript remains required before submission."
 }

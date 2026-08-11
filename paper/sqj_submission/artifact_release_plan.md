@@ -41,16 +41,14 @@ nonredistributed raw provider records are not part of the runnable public test
 set. The public artifact instead supplies the tests whose complete inputs can
 be released, plus hashes and aggregate evidence for the retained experiments.
 
-## Unresolved release fields
+## Remaining submission field
 
-- `[ARCHIVE_DOI]`
+- completed independent human review of the final compiled manuscript
 
-These are legitimate pre-submission placeholders. They are not experimental
-gaps and must be filled before final upload or described as an availability
-restriction.
+This is a human-only submission requirement, not an experimental gap.
 
 The public repository is
-`https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark`. The author
-currently has no Zenodo account. See
+`https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark`. Release
+`v0.1.0` is archived at `https://doi.org/10.5281/zenodo.21888869`. See
 `github_zenodo_release_plan_2026-08-11.md` for the controlled publication
-sequence.
+record.

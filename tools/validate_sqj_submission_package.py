@@ -129,6 +129,13 @@ def main() -> int:
             "author_contribution_statement_confirmed",
         )
     )
+    checks["public_archive_doi_substituted"] = (
+        author_metadata.get("release_identity", {}).get("archive_doi_status") == "public"
+        and author_metadata.get("release_identity", {}).get("archive_doi")
+        == "10.5281/zenodo.21888869"
+        and manuscript.count("https://doi.org/10.5281/zenodo.21888869") >= 2
+        and "[ARCHIVE_DOI]" not in manuscript
+    )
     checks["release_licenses_are_explicit_and_scoped"] = (
         "MIT License" in SOFTWARE_LICENSE.read_text(encoding="utf-8")
         and "Copyright (c) 2026 Shengyao Sun" in SOFTWARE_LICENSE.read_text(encoding="utf-8")
@@ -400,7 +407,7 @@ def main() -> int:
     ]
     artifact_manifest = {
         "schema_version": 1,
-        "status": "PUBLIC REPOSITORY AVAILABLE; ARCHIVE DOI AND HUMAN REVIEW PENDING",
+        "status": "PUBLIC V0.1.0 ARCHIVE AVAILABLE; HUMAN REVIEW PENDING",
         "model_api_calls": 0,
         "network_requests": 0,
         "release_sources": {
@@ -419,7 +426,10 @@ def main() -> int:
         ],
         "excluded_category": "raw model response bodies, final-state payloads, model-input audit text, and provider request identifiers",
         "always_exclude": ["API keys", ".env files", "account identifiers", "billing screenshots", "local virtual environments"],
-        "unresolved_release_fields": ["ARCHIVE_DOI", "completed independent human review"],
+        "archive_version": "v0.1.0",
+        "archive_doi": "10.5281/zenodo.21888869",
+        "archive_doi_url": "https://doi.org/10.5281/zenodo.21888869",
+        "unresolved_release_fields": ["completed independent human review"],
     }
     (ROOT / "paper/sqj_submission/artifact_release_manifest.json").write_text(
         json.dumps(artifact_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

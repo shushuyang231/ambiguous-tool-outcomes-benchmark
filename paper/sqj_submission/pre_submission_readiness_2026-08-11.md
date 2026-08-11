@@ -5,9 +5,9 @@ Date: **2026-08-11**
 ## Decision
 
 **Scientifically ready for final human completion; not yet upload-ready.** The
-remaining blockers are completed independent human review, a public artifact URL
-and archival DOI, and a compiled-PDF visual check. No further model experiment
-is justified before initial submission.
+remaining blockers are completed independent human review and a compiled-PDF
+visual check. The public repository and versioned Zenodo DOI are now available.
+No further model experiment is justified before initial submission.
 
 ## Subjective acceptance estimate
 

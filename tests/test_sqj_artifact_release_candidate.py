@@ -15,6 +15,11 @@ class SqjArtifactReleaseCandidateTests(unittest.TestCase):
             relatives,
         )
 
+    def test_citation_metadata_names_public_version_doi(self) -> None:
+        citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        self.assertIn('version: 0.1.0', citation)
+        self.assertIn('doi: "10.5281/zenodo.21888869"', citation)
+
     def test_public_tests_do_not_require_nonredistributed_live_ledgers(self) -> None:
         relatives = {path.relative_to(ROOT).as_posix() for path in collect_files()}
         self.assertIn("tests/test_counterfactual_engine.py", relatives)

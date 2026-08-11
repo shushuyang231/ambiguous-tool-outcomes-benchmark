@@ -16,11 +16,13 @@
 - 已明确模型身份、网关、网络失败、协议违规、生成式 AI 使用和硬件推断边界。
 - 已创建公开复现仓库：
   `https://github.com/shushuyang231/ambiguous-tool-outcomes-benchmark`。
+- 已发布 GitHub `v0.1.0`，并由 Zenodo 归档：
+  `https://doi.org/10.5281/zenodo.21888869`。
 
 ## 作者必须提供或确认
 
 1. 在真正理解全文后完成独立复核。
-2. 后续 Zenodo/其他归档 DOI。
+2. 在 Overleaf 编译后逐页检查最终 PDF。
 
 当前贡献声明不会声称作者独立完成全部软件实现。生成式 AI 声明会如实记录
 Codex 对协议细化、代码生成与调试、检索辅助、分析脚本、制图和初稿写作的参与。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "PUBLIC REPOSITORY AVAILABLE; ARCHIVE DOI AND HUMAN REVIEW PENDING",
+  "status": "PUBLIC V0.1.0 ARCHIVE AVAILABLE; HUMAN REVIEW PENDING",
   "model_api_calls": 0,
   "network_requests": 0,
   "release_sources": {
@@ -49,8 +49,8 @@
       "sha256": "0a0c9e82d141aa857352c90c5f93b4431750e5de29f131f9076c672a51528ce2"
     },
     "paper/sqj_submission/author_metadata.json": {
-      "bytes": 2230,
-      "sha256": "5a24e0326124a5f4075d1def7f4685f3b2509b9366e9448dc040310e86239946"
+      "bytes": 2487,
+      "sha256": "e3b80b0cc619fcc25938a7996d653399aa68e18512e9a3c5672227c416b5e3f4"
     },
     "paper/sqj_submission/venue_policy_audit_2026-08-11.md": {
       "bytes": 5304,
@@ -77,12 +77,12 @@
       "sha256": "1d6e4d6f7740052002993152200a0cc0dd2eda053e4eed1dcab3af2698e023e9"
     },
     "tools/validate_sqj_submission_package.py": {
-      "bytes": 18701,
-      "sha256": "8e5d5c8ac5e44c63c970efa117ff6339b58b1cb6027847dbc9895cec597bf892"
+      "bytes": 19211,
+      "sha256": "342f2575293ec341f9b386fc69767521fffcc665eaf3b63fe39fa2f4ba9974d9"
     },
     "paper/sqj_submission/package/manuscript.tex": {
-      "bytes": 40123,
-      "sha256": "37a1573b33fb2b634623f10466951280510f584278b7dabed66b0b39fe004972"
+      "bytes": 40103,
+      "sha256": "1c51cf4b85adedef1ed10eaa6b9376a4e735863695a61cef99875ca09d274736"
     },
     "paper/sqj_submission/package/references.bib": {
       "bytes": 13043,
@@ -112,8 +112,10 @@
     "billing screenshots",
     "local virtual environments"
   ],
+  "archive_version": "v0.1.0",
+  "archive_doi": "10.5281/zenodo.21888869",
+  "archive_doi_url": "https://doi.org/10.5281/zenodo.21888869",
   "unresolved_release_fields": [
-    "ARCHIVE_DOI",
     "completed independent human review"
   ]
 }

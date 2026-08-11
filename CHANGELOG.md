@@ -2,6 +2,8 @@
 
 ## Unreleased -- SQJ submission preparation
 
+- Published the audited public repository and GitHub release `v0.1.0`; Zenodo
+  archived the release as `10.5281/zenodo.21888869`.
 - Added the 2026-08-11 novelty re-audit and closest-work matrix.
 - Added a machine-checkable construct-grounding and realism audit.
 - Added official mechanism exemplars for observable state, reserve--bind
